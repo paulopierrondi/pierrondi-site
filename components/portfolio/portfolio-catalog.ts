@@ -204,6 +204,20 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     status: localized('Produto web e mobile publicado', 'Published web and mobile product'), technologies: ['Next.js', 'Capacitor', 'Firebase', 'Swift'], href: 'https://faithschool.app/homeschool-planner', external: true, cta: localized('Abrir FaithSchool', 'Open FaithSchool'),
   }),
   item({
+    id: 'assistejus', name: 'AssisteJus', shortCode: 'AJ', category: 'products-saas',
+    summary: localized('Assistente jurídico para advogados que preparam apelações cíveis.', 'Legal workflow assistant for lawyers preparing civil appeals.'),
+    proof: localized('Site público com exemplo fictício, página de segurança e lista de espera.', 'Public website with a fictional example, a security page, and a waitlist.'),
+    status: localized('Site público · acesso por convite', 'Public website · invitation-only access'),
+    technologies: ['Python', 'FastAPI', 'Word'], href: 'https://assistejus.com.br/', external: true, cta: localized('Conhecer o AssisteJus', 'Explore AssisteJus'),
+  }),
+  item({
+    id: 'pata-na-tela', name: 'Pata na Tela', shortCode: 'PT', category: 'commerce-sites',
+    summary: localized('Retratos personalizados de animais de estimação a partir de fotos.', 'Custom portraits of pets based on their photos.'),
+    proof: localized('O site apresenta exemplos de retratos e opções de quadro A4.', 'The public site shows portrait examples and an A4 framed option.'),
+    status: localized('Loja pública', 'Public storefront'),
+    technologies: ['Web', 'Comércio eletrônico', 'Imagem digital'], href: 'https://www.patanatela.com.br/', external: true, cta: localized('Visitar Pata na Tela', 'Visit Pata na Tela'),
+  }),
+  item({
     id: 'luar-do-campo', name: 'Luar do Campo', shortCode: 'LC', category: 'commerce-sites', featured: true,
     summary: localized('Storefront de moda com catálogo, variantes, busca, favoritos, carrinho e operação conectada.', 'Fashion storefront with catalog, variants, search, wishlists, cart, and connected operations.'),
     proof: localized('Entrega contratada com 50 produtos e identidade pública conceitual para preservar o cliente.', 'Contracted delivery with 50 products and a conceptual public identity that protects the client.'),
