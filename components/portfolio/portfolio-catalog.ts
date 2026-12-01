@@ -335,8 +335,8 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
   item({
     id: 'calmaria-sounds', name: 'Calmaria Sounds', shortCode: 'CAL', category: 'products-saas',
     summary: localized('Paisagens sonoras brasileiras para sono, foco e desaceleração.', 'Brazilian soundscapes for sleep, focus, and winding down.'),
-    proof: localized('Produto público com experiência web própria e catálogo de ambientes sonoros.', 'Public product with its own web experience and soundscape catalog.'),
-    status: localized('Produto público', 'Public product'), technologies: ['Web audio', 'Product UX', 'Content', 'PWA'], href: 'https://calmaria.app', external: true, cta: localized('Abrir Calmaria', 'Open Calmaria'),
+    proof: localized('Projeto de paisagens sonoras documentado no nosso catálogo de produtos.', 'A soundscape project documented in our product catalog.'),
+    status: localized('Projeto em desenvolvimento', 'Project in development'), technologies: ['Web audio', 'Product UX', 'Content'],
   }),
   item({
     id: 'runledger', name: 'RunLedger', shortCode: 'RL', category: 'automation-ops',
