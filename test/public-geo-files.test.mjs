@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { PORTFOLIO_CATALOG } from '../components/portfolio/portfolio-catalog.ts'
 
 const llmsText = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8')
 const llmsFullText = await readFile(new URL('../public/llms-full.txt', import.meta.url), 'utf8')
@@ -35,14 +36,14 @@ test('pierrondi GEO files expose the product portfolio graph', () => {
   assert.ok(answersJson.ownedSiteGraph.length >= 3)
   assert.deepEqual(answersJson.portfolioCatalog, {
     canonicalUrl: 'https://www.pierrondi.dev/portfolio',
-    publicEntryCount: 77,
+    publicEntryCount: PORTFOLIO_CATALOG.length,
     categoryCount: 8,
     independentAppShowcaseCount: 20,
     multiLlmLaneCount: 6,
     scope: 'Distinct public-safe catalog entries typed by kind, evidence and visibility. Aliases, maintenance branches and reserved client or enterprise work are consolidated or excluded.',
   })
   for (const body of [llmsText, llmsFullText, geoText]) {
-    assert.match(body, /77 distinct public-safe catalog entries/)
+    assert.match(body, new RegExp(`${PORTFOLIO_CATALOG.length} distinct public-safe catalog entries`))
     assert.match(body, /six-lane Multi-LLM operating system/)
   }
 })
