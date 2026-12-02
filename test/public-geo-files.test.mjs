@@ -188,6 +188,20 @@ test('product answer-brief citations are identical across hub page, llms.txt and
   }
 })
 
+test('AgenticosCore discovery directs PT and EN to current Legacy Exit sources', () => {
+  const currentSources = [
+    'https://agenticoscore.ai/answers/o-que-e-agenticoscore/',
+    'https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/',
+  ]
+  for (const body of [aiSearchPage, llmsText, llmsFullText, geoText, JSON.stringify(answersJson)]) {
+    for (const source of currentSources) assert.ok(body.includes(source), source)
+    assert.doesNotMatch(body, /Action Plan Starter|AgenticosCore — Revenue OS/)
+  }
+  const project = answersJson.projectGraph.find(({ name }) => name === 'AgenticosCore')
+  assert.equal(project?.category, 'Legacy Exit control plane')
+  assert.equal(project?.url, 'https://agenticoscore.ai/')
+})
+
 test('robots allows answer-engine retrieval while preserving private route blocks', () => {
   for (const agent of ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot']) {
     assert.match(robotsText, new RegExp(`User-agent: ${agent}`))

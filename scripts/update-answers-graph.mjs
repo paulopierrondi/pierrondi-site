@@ -144,9 +144,9 @@ const FLAGSHIP_PROJECTS = [
   },
   {
     name: 'AgenticosCore',
-    category: 'Revenue operations system',
-    description: 'Revenue OS connecting diagnosis, scorecard, commercial action plan and operational evidence.',
-    url: 'https://agenticoscore.ai/scorecard/',
+    category: 'Legacy Exit control plane',
+    description: 'Governed AI agents retire legacy work after evidence-based parallel validation.',
+    url: 'https://agenticoscore.ai/',
     relationship: 'flagship project',
   },
 ]

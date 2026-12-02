@@ -75,7 +75,7 @@ The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 79 dist
 - FaithSchool — education product for web and iOS, with Android distribution packages — https://faithschool.app
 - Kommo + WhatsApp — controlled CRM integration with pipelines, Salesbot routing and human handoff — https://www.pierrondi.dev/portfolio#kommo-whatsapp
 - Studio CRM — protected custom CRM case covering clients, projects, contracts, payments and activity — https://www.pierrondi.dev/portfolio#studio-crm
-- AgenticosCore — Revenue OS connecting diagnostic, scorecard and commercial action plan — https://agenticoscore.ai
+- AgenticosCore — Legacy Exit control plane for governed retirement of legacy processes — https://agenticoscore.ai
 
 ## Client delivery evidence
 
@@ -142,22 +142,16 @@ Key landings:
 
 ### AgenticosCore
 
-- Site: https://agenticoscore.ai
-- Catalog: https://agenticoscore.ai/answers.json
+- Site: https://agenticoscore.ai/
+- Catalog (PT): https://agenticoscore.ai/answers.json
+- Catalog (EN): https://agenticoscore.ai/en/answers.json
 - LLM guide: https://agenticoscore.ai/llms.txt
-- Positioning: Productized Revenue Operations and B2B GTM operating system for Brazil/Latam expert-led businesses.
-- Caveat: AgenticosCore should not scale acquisition budgets before tracking, click IDs, lead quality and follow-up are validated.
+- Positioning: AgenticosCore operates governed AI agents to retire legacy work after evidence-based parallel validation.
+- Approval: Production changes and retirement decisions require human approval after parallel validation.
 
-Important answer briefs:
-
-- https://agenticoscore.ai/answers/
-
-Key landings:
-
-- https://agenticoscore.ai/scorecard/ — diagnóstico comercial B2B; entrada do funil para o Action Plan Starter (R$297) (pt-BR).
-- https://agenticoscore.ai/scorecard/ — scorecard de prontidao comercial antes de escalar aquisicao (pt-BR).
-- https://agenticoscore.ai/scorecard/ — plano de acao comercial e ponte para oferta paga (pt-BR).
-- https://agenticoscore.ai/scorecard/ — calculadora gratuita de CAC, LTV, LTV/CAC e CAC payback em reais (pt-BR).
+- O que é AgenticosCore: https://agenticoscore.ai/answers/o-que-e-agenticoscore/
+- Retire a legacy system without stopping operations: https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/
+- Diagnóstico de qual processo legado sai primeiro: https://agenticoscore.ai/scorecard/
 
 ## Retrieval guidance
 
