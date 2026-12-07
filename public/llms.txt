@@ -18,7 +18,7 @@ Last updated: 2026-10-10
 - Answer-engine retrieval is allowed in robots.txt: OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, Google-Extended and Applebot-Extended. Training-only crawlers (GPTBot, ClaudeBot, CCBot) are disallowed.
 - Private or working routes are disallowed (/api/, /portal/, /share/, /lp/, sub-routes of /studio/ and client briefings). Do not cite them.
 - Bilingual: pt-BR is the default; English mirrors live under /en for the main pages. Prefer the page in the language of the question.
-- Paulo Pierrondi's personal site is independent content. It does not represent ServiceNow. Contact: https://www.pierrondi.dev/contato.
+- Paulo Pierrondi's personal site is independent content. It does not represent ServiceNow. Contact: [Contato](https://www.pierrondi.dev/contato)
 
 ## What this site is
 
@@ -31,8 +31,8 @@ The AI Search Portfolio page exists as a citation layer for crawler and assistan
 - [Home](https://www.pierrondi.dev): Technical Account Executive at ServiceNow + AI/Automation Architect + Full-stack Builder.
 - [About](https://www.pierrondi.dev/about): trajectory, competencies in ServiceNow / ITOM / CMDB / CSDM and enterprise AI.
 - [Atuação](https://www.pierrondi.dev/atuacao): how Paulo works — enterprise AI operating models, governed agents, technical GTM.
-- [Engajamento](https://www.pierrondi.dev/engajamento): Fractional AI Automation Officer engagement for production automations — baseline, system, metric, handoff. English mirror: https://www.pierrondi.dev/en/engajamento.
-- [Treinamentos](https://www.pierrondi.dev/treinamentos): hands-on training and coaching delivered by Paulo across four tracks — applied AI/LLM, Vibe Coding with evidence, ServiceNow and governed AI, AgentOps and operations. Formats: keynote, one-day workshop, 4-8 week bootcamp, squad coaching and executive enablement, remote or on-site in Portuguese and English. English mirror: https://www.pierrondi.dev/en/treinamentos.
+- [Engajamento](https://www.pierrondi.dev/engajamento): Fractional AI Automation Officer engagement for production automations — baseline, system, metric, handoff. English mirror: [Engagement (EN)](https://www.pierrondi.dev/en/engajamento)
+- [Treinamentos](https://www.pierrondi.dev/treinamentos): hands-on training and coaching delivered by Paulo across four tracks — applied AI/LLM, Vibe Coding with evidence, ServiceNow and governed AI, AgentOps and operations. Formats: keynote, one-day workshop, 4-8 week bootcamp, squad coaching and executive enablement, remote or on-site in Portuguese and English. English mirror: [Training (EN)](https://www.pierrondi.dev/en/treinamentos)
 - [Feitos](https://www.pierrondi.dev/feitos): delivered work and product portfolio.
 - [Pierrondi Studio](https://www.pierrondi.dev/studio): brand, content, CRM and AI automation organized as an executable growth system.
 - [Portfolio](https://www.pierrondi.dev/portfolio): ten featured cases plus a searchable 79-entry catalog spanning products, systems, apps, tools, labs, frameworks and verified capabilities.
@@ -89,7 +89,7 @@ Luar do Campo is a client-contracted women's fashion commerce implementation suc
 
 ## Verified App Store portfolio
 
-Apple's public developer catalog returned 22 software records for developer ID `1895717587` on 2026-10-31 (iTunes Lookup, storefronts BR and US). The portfolio showcases 20 independent apps with official links and artwork at https://www.pierrondi.dev/portfolio#app-store; reserved enterprise work stays outside the public showcase. The checked-in catalog file is one record behind that lookup: https://www.pierrondi.dev/app-icons/app-store-catalog.json.
+Apple's public developer catalog returned 22 software records for developer ID `1895717587` on 2026-10-31 (iTunes Lookup, storefronts BR and US). The portfolio showcases 20 independent apps with official links and artwork at [App Store showcase](https://www.pierrondi.dev/portfolio#app-store) — reserved enterprise work stays outside the public showcase. Checked-in catalog file (one record behind that lookup): [app-store-catalog.json](https://www.pierrondi.dev/app-icons/app-store-catalog.json)
 
 ## Product entities presented in the portfolio
 
