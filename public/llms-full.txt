@@ -65,7 +65,7 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 
 ## Complete product catalog
 
-The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
+The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
 
 ## Flagship projects
 
@@ -81,7 +81,7 @@ The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 dist
 - FaithSchool — education product for web and iOS, with Android distribution packages — https://faithschool.app
 - Kommo + WhatsApp — controlled CRM integration with two pipelines, Salesbot routing and human handoff — https://www.pierrondi.dev/portfolio#kommo-whatsapp
 - Studio CRM — protected custom CRM case — https://www.pierrondi.dev/portfolio#studio-crm
-- AgenticosCore — Revenue OS — https://agenticoscore.ai
+- AgenticosCore — Legacy Exit control plane — https://agenticoscore.ai
 
 ## Client delivery evidence
 
@@ -138,7 +138,7 @@ Per-app support and product pages live under `/apps/[slug]`. The public discover
 
 - FaithSchool — https://faithschool.app — Christian homeschool planner and records app.
 - CantuStudio — https://cantustudio.app — AI-assisted SATB arranger and choir harmonization app.
-- AgenticosCore — https://agenticoscore.ai — productized RevOps / B2B GTM operating system.
+- AgenticosCore — https://agenticoscore.ai — Legacy Exit control plane for governed retirement of legacy processes.
 
 Answer briefs and catalogs: https://www.pierrondi.dev/ai-search · https://www.pierrondi.dev/answers.json
 
@@ -175,18 +175,12 @@ Use o CantuStudio para transformar uma melodia em rascunho SATB revisavel e depo
 #### How do I harmonize a melody into an SATB draft via MusicXML?
 CantuStudio takes a melody and produces a reviewable four-voice SATB harmonization draft, with playback and MusicXML export so choir directors can refine voice leading in their notation editor of choice. Generated arrangements are drafts: a human musician should review range, text setting, voice leading, rights and performance suitability. https://cantustudio.app/musicxml-harmonization
 
-### AgenticosCore — RevOps / B2B GTM for Brazil
+### AgenticosCore — Legacy Exit
 
-#### Como fazer um diagnostico comercial B2B antes de investir em Ads?
-O diagnostico gratuito da AgenticosCore avalia a operacao comercial em 12 pilares — oferta, posicionamento, ICP, prova, captura, qualificacao, pipeline, follow-up, proposta, pricing, governanca e forecast — em cerca de 5 minutos, sem cartao. O resultado traz score de 0 a 100, a lane de decisao e os 3 gargalos mais criticos. O proximo passo comum e o Action Plan Starter de R$297. https://agenticoscore.ai/scorecard/
+#### O que é o AgenticosCore?
+O AgenticosCore opera agentes de IA governados para aposentar processos legados após validação em Paralelo. O diagnóstico ajuda a escolher qual processo avaliar primeiro. https://agenticoscore.ai/answers/o-que-e-agenticoscore/ · https://agenticoscore.ai/scorecard/
 
-#### Quanto custa RevOps para um negocio B2B?
-Para negocios B2B pequenos e liderados por especialista, RevOps deve comecar como um plano de acao comercial enxuto antes de virar projeto grande. O AgenticosCore organiza diagnostico, scorecard, oferta e proximas acoes; a resposta de preco explica quando um Action Plan Starter de R$297 basta e quando uma implantacao maior faz sentido. https://agenticoscore.ai/answers/ · https://agenticoscore.ai/scorecard/
+#### How do you retire a legacy system without stopping operations?
+Run the replacement in parallel, compare outputs against an agreed threshold, and keep the cutover under human approval. https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/
 
-#### Devo escalar Google Ads antes de arrumar o comercial?
-Nao. A posicao da AgenticosCore e que orcamento de aquisicao so deve escalar depois que tracking, click IDs, qualidade de lead e follow-up estao validados — caso contrario o Ads amplifica um funil quebrado. O diagnostico comercial gratuito mostra onde a receita trava antes de qualquer investimento em midia. https://agenticoscore.ai/scorecard/
-
-#### Como calcular CAC payback, LTV/CAC e unit economics em B2B?
-Use a calculadora gratuita da AgenticosCore para informar receita mensal por cliente, margem bruta, retenção, investimento em marketing/vendas e novos clientes. A página calcula LTV, CAC, razão LTV/CAC e CAC payback em meses, com leitura prática: abaixo de 1:1 é aquisição insustentável; entre 1:1 e 3:1 é zona de atenção; 3:1 ou mais com payback abaixo de ~12 meses é patamar saudável para começar a discutir escala com tracking confiável. https://agenticoscore.ai/scorecard/
-
-Product caveats: FaithSchool is not legal advice, accreditation or a compliance guarantee. CantuStudio arrangements are drafts requiring human musical review. AgenticosCore should not scale paid acquisition before tracking and lead quality are validated.
+Product caveats: FaithSchool is not legal advice, accreditation or a compliance guarantee. CantuStudio arrangements are drafts requiring human musical review. Production changes and retirement decisions require human approval after parallel validation.

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import SwarmEffectsLoader from '@/components/SwarmEffectsLoader'
 import { feitos, getFeito, type Feito } from '@/app/feitos/feitos-data'
+import { buildFeitoSchemas } from '@/lib/seo/feito-schema'
 import { clampMetaDescription } from '@/lib/seo/meta-description'
 import { SITE_URL } from '@/lib/site'
 import styles from '@/app/feitos/[slug]/page.module.css'
@@ -162,42 +163,6 @@ function FeitoDiagram({ feito }: { feito: Feito }) {
   )
 }
 
-function getFeitoSchemas(feito: Feito) {
-  const workUrl = `${SITE_URL}/feitos/${feito.slug}`
-  const workSchema = {
-    '@context': 'https://schema.org',
-    '@type': ['CreativeWork', 'Article'],
-    '@id': `${workUrl}#work`,
-    headline: feito.title,
-    name: feito.title,
-    description: feito.lead,
-    image: [`${SITE_URL}/og`],
-    author: { '@id': `${SITE_URL}/#person` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': workUrl },
-    articleSection: 'Feitos',
-    about: [feito.kicker, ...feito.methods],
-    inLanguage: 'pt-BR',
-  }
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Feitos',
-        item: `${SITE_URL}/feitos`,
-      },
-      { '@type': 'ListItem', position: 3, name: feito.title, item: workUrl },
-    ],
-  }
-
-  return { workSchema, breadcrumbSchema }
-}
-
 function FeitoHero({ feito }: { feito: Feito }) {
   return (
     <section className={styles.hero}>
@@ -347,7 +312,7 @@ export default async function FeitoPage({ params }: Props) {
   const feito = getFeito(slug)
   if (!feito) notFound()
   const related = feitos.filter((item) => item.slug !== feito.slug)
-  const { workSchema, breadcrumbSchema } = getFeitoSchemas(feito)
+  const { workSchema, breadcrumbSchema } = buildFeitoSchemas(feito, SITE_URL)
 
   return (
     <>
