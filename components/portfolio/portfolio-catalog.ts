@@ -277,7 +277,7 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     id: 'cotapulse', name: 'CotaPulse', shortCode: 'CP', category: 'products-saas', recent: true,
     summary: localized('Sistema para coleta incremental, diferenças, saúde de sessão e exportação operacional.', 'System for incremental collection, diffs, session health, and operational exports.'),
     proof: localized('Arquitetura fixture-first com dados sintéticos e jornada documentada; a URL pública direciona para autenticação.', 'Fixture-first architecture with synthetic data and a documented journey; the public URL routes to authentication.'),
-    status: localized('Produto funcional · acesso protegido', 'Functional product · protected access'), technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'Operations'], href: 'https://cotapulse-app.vercel.app', external: true, cta: localized('Abrir acesso protegido', 'Open protected access'),
+    status: localized('Funcional · acesso protegido', 'Functional · protected access'), technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'Operations'], href: 'https://cotapulse-app.vercel.app', external: true, cta: localized('Abrir acesso protegido', 'Open protected access'),
   }),
   item({
     id: 'navigation-cockpit', name: 'Navigation Cockpit', shortCode: 'NAV', category: 'products-saas', recent: true,
