@@ -204,6 +204,7 @@ export function evidenceOf(failure) {
 }
 
 function formatReview(llm, review, failures) {
+  if (llm.status === 'skipped') return ['- No new validator failure, so the LLM was not called.']
   if (!review) return [`- LLM triage not available (${llm.status}).`]
   if (review.unparsable) return ['- LLM answer was not valid JSON; raw text kept in the -llm.txt file.']
   const byId = new Map(failures.map((item) => [item.id, item]))
