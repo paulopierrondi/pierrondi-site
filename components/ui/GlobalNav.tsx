@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import styles from './GlobalNav.module.css'
 
 export interface GlobalNavLink {
@@ -15,6 +16,17 @@ export interface GlobalNavProps {
   actions?: React.ReactNode
   mobileMenuContent?: React.ReactNode
   className?: string
+}
+
+function useCloseMenuOnDesktop(setMenuOpen: React.Dispatch<React.SetStateAction<boolean>>) {
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 835px)')
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [setMenuOpen])
 }
 
 export function GlobalNav({
@@ -41,6 +53,8 @@ export function GlobalNav({
     }
   }, [menuOpen])
 
+  useCloseMenuOnDesktop(setMenuOpen)
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape' && menuOpen) setMenuOpen(false)
@@ -64,13 +78,13 @@ export function GlobalNav({
           <ul className={styles.links} role="list">
             {links.map(({ label, href, active }) => (
               <li key={href}>
-                <a
+                <Link
                   href={href}
                   className={[styles.link, active ? styles.linkActive : ''].filter(Boolean).join(' ')}
                   aria-current={active ? 'page' : undefined}
                 >
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -116,7 +130,7 @@ export function GlobalNav({
         >
           {mobileMenuContent ?? (
             links?.map(({ label, href, active }) => (
-              <a
+              <Link
                 key={href}
                 href={href}
                 className={styles.overlayLink}
@@ -124,7 +138,7 @@ export function GlobalNav({
                 aria-current={active ? 'page' : undefined}
               >
                 {label}
-              </a>
+              </Link>
             ))
           )}
         </div>

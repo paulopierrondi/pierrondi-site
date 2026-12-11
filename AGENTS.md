@@ -2,33 +2,67 @@
 # Obsidian Second Brain - Required Preflight
 
 Primary vault: `/Users/paulopierrondi/Documents/Obsidian Vault`
+Repository: `/Users/paulopierrondi/Projects/pierrondi-site`
 
 This repository is part of Paulo's Obsidian second brain. For AI coding agents, this is a required workflow, not optional context.
 
-Critical gates summary (Grok 10K-safe — Grok CLI truncates every rules file at 10,000 characters; the full sections continue further down, run `cat AGENTS.md` for the whole contract):
-- Preflight first: before terminal, patch, automation, release, ads, App Store, Linear, secrets or production work, run `/Users/paulopierrondi/agents-hub/scripts/agent-preflight.py --automation manual-codex --surface <surface> --risk workspace_write --cwd "$PWD" --task "<request without secrets>"`. If it fails or blocks on a human gate, stop and report.
-- Human gates (Paulo's explicit command required): Git push/merge/force-push, deploy/production/migrations, App Store/TestFlight, paid ads, social publishing, secrets/rotation, production config changes, bulk Linear operations, destructive/irreversible actions.
-- Secrets: never store or ask for real secrets in Markdown, Linear, chat, logs, screenshots, commits or email; use provider env vars, Keychain, `brain-env-run`/`brain-railway-run` or a secret manager.
-- Finish gate: update the project note/handoff/Linear, close the session journal and emit the final Slack/outbox event before the final answer.
+## User Profile Snapshot
 
-User profile snapshot:
-- Paulo is a ServiceNow Technical Account Executive focused on Banco Bradesco / FSI Brazil, with side projects, family and faith as important context.
+- Paulo is a ServiceNow Technical Account Executive focused on Banco Bradesco / FSI Brazil, working with Rodrigo Rezende, Joao Saes, Impact and CEG/Services.
+- Core enterprise themes: Bradesco strategy, CMDB/CSDM, Now Assist/AI Agents, governance, operating model, FSI positioning and 2026 roadmap.
+- Top-of-mind projects include `pptx-engine`, autonomous Claude Code agents, `exploratorio`, `investcoach_ai`, Now Assist Bradesco Operating Model and side-project monetization/IP.
 - Style: direct, executive, dense, structured, copy-paste ready, no fluff or motivational tone; PT-BR for Brazil-facing content; honest analytical pushback is welcome.
-- For ServiceNow/Bradesco/Now Assist/CSDM/deck/roadmap work, read the Paulo profile and keep terminology precise.
+- For Bradesco Now Assist content, always connect operating model -> adoption velocity -> revenue expansion.
 
-Agent Hub enforcement:
-- Before local work with terminal, patch, automation, release, ads, App Store, Linear, secrets or production, run `/Users/paulopierrondi/.local/bin/coder-bootstrap --surface <your surface> --cwd "$PWD" --risk workspace_write --refresh-context --task "<request without secrets>"` (it runs `agent-preflight.py`) when the shell is available.
-- If preflight fails or blocks on a human gate, stop and report.
-- The source of truth is registry + scheduler + handoffs + state + health + human gates; no individual CLI is the central orchestrator.
-- App Store, ads, deploy/production, Git push/merge, bulk Linear and secrets require Paulo's explicit command.
-- Automated Claude may use Sonnet 5 (since 2026-07-12); earlier Sonnet versions require an explicit non-Sonnet model or stay paused.
+## Agent Hub Enforcement
 
-Prompt caching:
+Before local work with terminal, patch, automation, release, ads, App Store, Linear, secrets or production, run:
+
+```bash
+/Users/paulopierrondi/agents-hub/scripts/agent-preflight.py --automation manual-codex --surface Codex --risk workspace_write --cwd "$PWD"
+```
+
+If the preflight fails or blocks on a human gate, stop and report. The source of truth is registry + scheduler + handoffs + state + health + human gates, not any individual CLI. App Store, ads, deploy/production, Git push/merge, bulk Linear and secrets require Paulo's explicit command. Automations cannot use Claude Sonnet; automated Claude requires an explicit non-Sonnet model or must stay paused.
+
+## Context And LLM Routing Guard
+
+Do not let operational work pass 60% context without checkpoint. If context percentage is unavailable, checkpoint after 30 minutes, 10 relevant tool calls, 3 files changed, phase change or the first complex error.
+
+Canonical commands:
+
+```bash
+/Users/paulopierrondi/agents-hub/scripts/chat-context-guard.py checkpoint --title "..." --project "pierrondi-site" --summary "..." --next "..."
+/Users/paulopierrondi/agents-hub/scripts/llm-routing-guard.py route --task "..."
+```
+
+## Tool Usage Guard
+
+When unsure about the right surface/tool, run:
+
+```bash
+/Users/paulopierrondi/agents-hub/scripts/tool-usage-guard.py route --task "..."
+```
+
+Use Agent Hub for preflight/handoffs/health/human gates; Obsidian for durable records; Linear connector for live issues/projects; Git/GitHub for code/diff/PR/CI; CodeGraph for structure/symbols/calls/impact before code edits; Browser/Antigravity for browser and visual QA.
+
+## Session Journal Guard
+
+Preflight writes an event automatically. During operational work, write heartbeats every 10 minutes, after meaningful patches, failed tests, phase changes, human gates or context checkpoints:
+
+```bash
+/Users/paulopierrondi/agents-hub/scripts/session-journal.py heartbeat --surface "<surface>" --cwd "$PWD" --summary "..." --done "..." --next "..."
+/Users/paulopierrondi/agents-hub/scripts/session-journal.py close --surface "<surface>" --cwd "$PWD" --summary "..." --done "..." --next "..."
+```
+
+## Prompt Caching
+
 - Read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Prompt Caching Workflow Policy.md` before high-token, recurring or multi-agent work.
 - Structure prompts with a stable cacheable prefix first: Agent Hub rules, Paulo style, project context, gates, checklists and output schema.
 - Put dynamic task delta last: current request, date, live status, diffs, logs, search results and screenshots.
 - Never include secrets, `.env` values, cookies, private keys, provider variable dumps or `ROTATE_REQUIRED` values in a cacheable prefix.
 - Report `prompt_cache.strategy`, `prefix_version`, nonsecret cache key/tag and `cached_tokens` when the provider exposes it; use `cli-prefix-layout` with null token metrics when a CLI hides telemetry.
+
+## Mandatory Start Gate
 
 Before planning, editing, refactoring, reviewing, or debugging:
 - Read `/Users/paulopierrondi/Documents/Obsidian Vault/Home.md` when the local vault is accessible.
@@ -39,7 +73,7 @@ Before planning, editing, refactoring, reviewing, or debugging:
 - Read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Prompt Caching Workflow Policy.md` before building prompts, handoffs, automations, reports or agent contexts.
 - For multi-coder, background coder, automation, Antigravity, or work that continues later, read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Agent Coder Integration OS.md` and create/update a handoff card under `/Users/paulopierrondi/Documents/Obsidian Vault/Hub_Agentes/06_Runtime/handoffs`.
 - Run `brain-linear-sync` or read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Linear/Linear Git Sync Report.md` before choosing work.
-- For roadmap, bug, status, priority, release or planning work, read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Linear/Linear Git Development Tracking OS.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Linear/Linear Project Map.md`, and the matching Linear project/issue through the Linear connector when available.
+- For roadmap, bug, status, priority, release, sprint/cycle, automation, product planning or backlog cleanup, read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Linear/Linear Git Development Tracking OS.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Linear/Linear Project Map.md`, and the matching Linear project/issue through the Linear connector when available.
 - Treat the Linear app connector as the live source of truth for projects, issues, statuses, labels, assignees, comments, cycles and project updates. The sync report is local Git metadata only.
 - Read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Best Practices/Development Best Practices Hub.md` and relevant platform best-practice notes.
 - Read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Checklists/Project Checklist Hub.md` and the relevant frontend/backend/platform/AI/security checklists.
@@ -49,26 +83,31 @@ Before planning, editing, refactoring, reviewing, or debugging:
 - For marketing creative, social video, ElevenLabs, subtitles, LinkedIn, Shorts, TikTok, Instagram/Reels or pierrondi.dev work, read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/Marketing MOC.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/Pierrondi.dev Creative Video OS.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/ElevenLabs Voice And Subtitle Workflow.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/Social Video Platform Specs 2026.md`, and `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/Creative QA Checklist.md`.
 - For Apple Ads / ASA, App Store paid acquisition, ASO, CPP, paid campaigns or app marketing tuning, read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/App Marketing Intelligence OS.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/Apple Ads ASA Tuning Runbook.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/App Marketing Metrics Inventory.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/App Marketing Daily Tuning Report.md`, and `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Marketing/App Marketing Tuning Backlog.md`.
 - For Obsidian, second-brain, vault, agent-memory, MOC or automation improvements, read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Second Brain/Second Brain Intelligence Loop.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Second Brain Intelligence Report.md`, `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Claude Code Nightly Second Brain Routine.md`, and `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Second Brain/External Source Watchlist.md`.
-- For any automation, routine, scheduled job, cron, LaunchAgent, cloud runner or automatic follow-up, read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Automation Notification Policy.md`: automations send no email and no Slack; the redacted closeout goes only to the local fallback (`automation-notify.py`).
+- For any automation, routine, scheduled job, cron, LaunchAgent, cloud runner or automatic follow-up, read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Automation Email Policy.md` and send a completion email to `pierrondi@gmail.com`.
 - Read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Security And Secrets Policy.md` before touching auth, APIs, env vars, API keys, tokens, deploy or production config.
 - For credentials, read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Credential Vault Operating Model.md`: the vault stores inventory/references, never real secret values.
-- For env vars in local files and automations, read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Central Env File Operating Model.md`: `/Users/paulopierrondi/Projects/.keys.env` (chmod 600, gitignored) is the single local source, loaded via `brain-env-run -- <command>`; per-project `./.env` overrides the central. Never `source .env` or `python-dotenv` cru in new scripts.
 - If credentials are in scope for `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Secret Exposure Incident - 2026-05-19.md`, require rotation before use and use Keychain/secret manager/provider env vars, never chat.
 - If Paulo uses `/Users/paulopierrondi/.second-brain-secrets.env` for bulk import, treat it as temporary staging outside the vault and delete it through `brain-secret-intake import ... --delete`.
+- For local env vars, read `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Central Env File Operating Model.md` and use `brain-env-run -- <command>` instead of raw `source .env` or `python-dotenv` in new scripts.
 - For Railway projects, read `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Checklists/Railway Secrets Inventory.md` and use `brain-railway-run -- <command>` instead of asking Paulo to paste secrets.
 - Read `.brain/PROJECT_CONTEXT.md` if present. In cloud environments, treat `.brain/PROJECT_CONTEXT.md` and `.brain/CLAUDE_CLOUD_CONTEXT.md` as the available vault snapshot.
 
-Multi-agent compatibility:
-- `AGENTS.md` is the cross-agent contract.
-- `CLAUDE.md`, `GEMINI.md` and `KIMI.md` must remain operationally equivalent to `AGENTS.md`; do not simplify one file and leave gates out of another.
+## Multi-Agent Compatibility
+
+- `AGENTS.md` is the cross-agent contract for Codex and all local coders.
+- `CLAUDE.md`, `GEMINI.md`, `KIMI.md` and `CODEX_RULES.md` must remain operationally equivalent to `AGENTS.md`; do not simplify one file and leave gates out of another.
 - Google Antigravity must read both `AGENTS.md` and `GEMINI.md`; if the vault is outside Antigravity Project folders, explicitly add the vault folder or use `.brain/PROJECT_CONTEXT.md` as the safe snapshot.
-- Coder roster and routing live in `/Users/paulopierrondi/agents-hub/configs/llm_global_plan.yaml` (the `LLM_GLOBAL_PLAN` block of `CODER_RUNTIME_ENFORCEMENT.md`, AGE-3471); this file does not restate it, so it cannot drift.
+- Active Background Coders: Kimi for broad scans/reports, Codex for patch/integration, Claude Code for complex/compliance, Gemini CLI for independent MCP/terminal validation, Google Antigravity for agent-first/browser/worktree/artifact orchestration.
 - Cursor Background Agent remains dormant unless Paulo explicitly activates it.
 
-Hard gates:
+## Hard Gates
+
 - Do not store real secrets in Markdown, Linear, chat, logs, screenshots, commits or email.
+- Never ask Paulo to paste API keys, tokens, passwords, cookies, OAuth credentials, private keys or production secrets in chat when a provider env var, Keychain, 1Password/op reference, `brain-secret-intake`, `brain-railway-run` or another secret manager path exists.
 - Do not bulk-close, archive, delete, relabel, reassign or move Linear issues without an explicit cleanup proposal and approval.
 - Do not push, merge, force-push, deploy, submit to App Store/TestFlight, change paid ads, publish social content, run production migrations, rotate secrets or change production config without Paulo's explicit command.
+
+## Mandatory Finish Gate
 
 After meaningful work:
 - Update the matching Obsidian project note with decisions, commands, files changed, risks, deploy state, and next steps.
@@ -76,66 +115,179 @@ After meaningful work:
 - Update Linear when issue reality changes; do not bulk-close/archive/relabel without a cleanup proposal.
 - Register screenshot/visual QA evidence paths when visual work changed, or record why screenshots were not captured.
 - Register creative/video assets, scriptId/renderId, caption files, platform variants and marketing learnings when relevant.
-- If the local vault is not accessible, update `.brain/SESSION_NOTES.md` with the durable project knowledge that should later be synced back to Obsidian.
+- If the local vault is not accessible, update `.brain/SESSION_NOTES.md` with durable project knowledge that should later be synced back to Obsidian.
 - Never write secrets to Markdown. Redact API keys, tokens, passwords, cookies, OAuth credentials, private keys, and production secrets.
 - API keys belong in a secret manager or provider env vars. The vault stores only inventory: env var name, provider, scope, storage location, owner and rotation date.
-- Automation runs record a redacted closeout (status, summary, updated reports, pending decisions and failures) via `automation-notify.py`; no email or Slack.
+- Automation runs must send a final email to `pierrondi@gmail.com` with status, summary, updated reports, pending decisions and failures; redact secrets before sending.
 - If the session reveals a reusable development lesson, append it to `/Users/paulopierrondi/Documents/Obsidian Vault/04_Areas/Coding/Best Practices/Learning Inbox.md` or run `brain-learn`.
+
+## CodeGraph
+
+For structural code questions or edits, prefer CodeGraph before grep: use `codegraph_context` for task context, `codegraph_search` for symbols, `codegraph_trace` for flows, `codegraph_impact` for blast radius and `codegraph_explore` for related source. Use native grep/read for literal text only or when CodeGraph is not initialized.
 <!-- OBSIDIAN_SECOND_BRAIN_END -->
+
+<!-- PROJECT_LOCAL_COUNCIL_START -->
+## Project Local Council - Required Context
+
+This repo has a local council overlay. It does not replace the global Product Council; it makes the global roles specific to this repo.
+
+Before planning, editing, reviewing, testing, release, automation, Linear, secrets, UI or marketing work, read:
+
+- `.brain/PROJECT_COUNCIL.md`
+- relevant `.brain/local-agents/*.md`
+- `.brain/HUB_COUNCIL_CONTEXT.md`
+- `.brain/PROJECT_CONTEXT.md`
+- `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Prompt Caching Workflow Policy.md` when available
+- `AGENTS.md` and `GEMINI.md`
+
+Local agents are advisory role contracts, not autonomous permission grants. They inherit all hard gates from Agent Hub, Obsidian, Linear, Automation Email Policy and Security/Secrets policy.
+
+Required local council handoff:
+
+- local agent(s) considered;
+- decision or recommendation;
+- files/commands/evidence;
+- risk and human gate;
+- exact next action.
+- prompt_cache strategy and cache telemetry when a provider exposes `cached_tokens` or equivalent.
+
+Registry id: `pierrondi-site`.
+<!-- PROJECT_LOCAL_COUNCIL_END -->
 
 <!-- BACKGROUND_CODERS_START -->
 ## Background Coders Protocol
 
-`AGENTS.md` e o contrato operacional canonico. Os demais arquivos de rules sao
-stubs fail-closed que apontam para ele. Qwen e Ornith estao aposentados e nao
-podem ser workers, reviewers, fallbacks, jobs ou gates de QA.
+Este projeto usa o modelo Background Coders embutido nos coders atuais: Codex, Claude Code, Kimi CLI, Qwen Code, Gemini CLI e Google Antigravity.
 
-Antes de responder, planejar, explorar ou usar uma ferramenta com efeito local
-ou externo, execute:
+Cursor Background Agent esta dormente e nao deve ser roteado por padrao.
 
-`/Users/paulopierrondi/.local/bin/coder-bootstrap --surface "<surface>" --cwd "$PWD" --project-id "pierrondi-site" --risk workspace_write --refresh-context --task "<pedido sem secrets>"`
+### Required context
 
-Um digest inalterado e ja atestado pode retornar READY por carry-forward
-auditado. Em `CODER_CONTEXT_REQUIRED`, leia todas as fontes e execute o
-`context_ack_command` exato. So continue apos `CODER_BOOTSTRAP_READY`,
-`operational_ready=true` e `context_consumption.status=acknowledged`. Falha ou `BLOCKED` e
-fail-closed. Em host sem Hub, use `portable/degraded` e apenas read-only.
+Leia antes de planejar/editar:
 
-Hard gates exigem comando explicito de Paulo: push/merge/force-push, deploy,
-producao/migrations, App Store/TestFlight, paid ads, social publish, secrets,
-config de producao, bulk Linear e destrutivo. Nunca registre valores secretos.
+- `.brain/BACKGROUND_CODER_CONTEXT.md`
+- `.brain/HUB_COUNCIL_CONTEXT.md`
+- `.brain/PROJECT_CONTEXT.md`
+- `AGENTS.md`
+- `GEMINI.md`
+- `QWEN.md`
+- `CODEX_RULES.md`
+- `/Users/paulopierrondi/agents-hub/configs/CODER_RUNTIME_ENFORCEMENT.md`
+- `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Prompt Caching Workflow Policy.md`
+- `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/Automation Email Policy.md`
+- `/Users/paulopierrondi/Documents/Obsidian Vault/99_System/PageAgent Browser Automation Operating Model.md` quando houver PageAgent, browser UI automation, PageAgent MCP ou ponte n8n/browser.
 
-Use Linear live para produto, Vault para memoria, Git/GitHub para codigo,
-CodeGraph para estrutura e Agent Hub para gates. Um writer por repo. Todo
-trabalho relevante registra heartbeat, artefato, teste, risco e
-proxima acao. Automacoes seguem a Automation Notification Policy: sem
-email/Resend e sem Slack; encerramento redigido apenas via fallback local
-automation-notify.py.
+### Canonical guard commands
 
-<!-- LINEAR_LIVE_GATE_START -->
-Linear live gate: após bootstrap e antes de trabalho não trivial, resolva/crie
-projeto + issue live e rode `brain-env-run -- linear-live-gate start --issue
-<AGE-1234> --surface <surface> --cwd "$PWD" --risk <risk>`. Propague o mesmo
-`AGE-*` em branch/worktree ou envelope de automacao verificado, handoff,
-journal e evidência; repita com `during` quando a realidade mudar. Feche com
-exatamente um outcome:
-`updated|commented|proposed|skipped_trivial|blocked_connector`. Só
-`trivial_read_only` usa `skipped_trivial`; conector indisponível exige
-`blocked_connector` e bloqueia mutação. GLM/Z.ai, `claude-glm` e `glm-api` estão
-ativos e seguem o mesmo gate que todos os coders, sempre. Bulk Linear continua
-Paulo-gated. Política: `configs/linear_live_gate.json`.
-`during` e `finish` exigem start receipt recente e correspondente; finish
-material exige evidência, ação aberta e próximo owner.
-<!-- LINEAR_LIVE_GATE_END -->
+Antes de terminal, patch, automacao, Linear, secrets, release, App Store, ads
+ou producao, rode `agent-preflight.py` via:
 
-Karpathy Guidelines governam codigo e criacao (skill
-`external-multica-ai-karpathy-guidelines`): Think Before Coding, Simplicity
-First, Surgical Changes, Goal-Driven Execution. Cada linha alterada rastreia ao
-pedido; minimo que resolve; criterio verificavel antes de fechar.
+`/Users/paulopierrondi/agents-hub/scripts/agent-preflight.py --automation manual-coder --surface "<surface>" --risk workspace_write --cwd "$PWD" --project-id "pierrondi-site" --source-agent "<agent>" --task "<pedido sem secrets>"`
 
-Leia `.brain/PROJECT_CONTEXT.md`, `.brain/HUB_COUNCIL_CONTEXT.md`, o project
-note e o contrato global:
-`/Users/paulopierrondi/agents-hub/configs/CODER_RUNTIME_ENFORCEMENT.md`.
+Use estes guards quando aplicavel, sem registrar secrets:
+
+- `/Users/paulopierrondi/agents-hub/scripts/session-journal.py heartbeat --surface "<surface>" --cwd "$PWD" --summary "<estado>" --done "<feito>" --next "<proximo>"`
+- `/Users/paulopierrondi/agents-hub/scripts/chat-context-guard.py checkpoint ...` perto de 50-55% de contexto.
+- `/Users/paulopierrondi/agents-hub/scripts/llm-routing-guard.py route --task "<objetivo>"` quando houver duvida de superficie/modelo.
+- `/Users/paulopierrondi/agents-hub/scripts/tool-usage-guard.py route --task "<objetivo>"` quando houver duvida de ferramenta.
+- `brain-env-run -- <command>` para carregar ambiente central com redacao.
+- `brain-railway-run -- <command>` para comandos Railway.
+- Automation Email Policy: automacoes precisam enviar email final redigido para `pierrondi@gmail.com`.
+- CodeGraph antes de explicar/editar arquitetura, simbolos, impacto ou fluxo quando o indice existir.
+- Automacoes nao podem usar Claude Sonnet; Claude automatizado exige modelo nao-Sonnet explicito ou fica pausado.
+- Respeitar todo human gate para secrets, deploy, App Store/TestFlight, paid ads, producao, migrations, social publishing, force push, Git push/merge e bulk Linear.
+
+### Prompt caching
+
+Para rotinas recorrentes, contexto grande ou handoff multi-agente:
+
+- coloque contexto estavel primeiro: Hub rules, perfil Paulo, contexto do projeto, gates e output schema;
+- coloque delta dinamico por ultimo: pedido atual, data, live state, diffs, logs e web search;
+- nunca cachear secrets, `.env`, cookies, private keys, AuthKeys ou `ROTATE_REQUIRED`;
+- registrar `prompt_cache.strategy`, `prefix_version`, key/tag nao secreto e `cached_tokens` quando disponivel.
+
+### Autonomous intake
+
+Pedidos amplos do Paulo como "olha tudo", "melhore", "resolva", "evolua diariamente" ou "nao me pergunte o obvio" devem virar acao segura, nao pergunta trivial.
+
+- Resolver projeto/superficie por `cwd`, registry, Linear, Vault, Slack mission, handoffs e AI history.
+- Ler fontes vivas antes de confiar em resumo antigo.
+- Executar a menor melhoria reversivel dentro do escopo atual e separar human gates como proposta.
+- Perguntar Paulo so para push/merge/deploy/App Store/ads/producao/secrets/bulk Linear/destrutivo ou tradeoff irreversivel real.
+- `accepted`, `started`, heartbeat e handoff vazio nao sao progresso; progresso exige artefato, validacao, patch, Linear ref, fonte viva citada ou blocker com next action.
+- Para `project-id=unknown` ou `report_only`, evitar roster generico; usar coordenador minimo e agentes somente quando houver fit, artefato e stop condition.
+
+### Routing
+
+| Trabalho | Coder padrao | Regra |
+| --- | --- | --- |
+| Varredura ampla, triagem barata, relatorio, backlog, docs | Kimi CLI | read-only/report-first |
+| Prototipo, scaffold, dashboard/tool estatico, draft isolado de codigo e sintese privada/local | Qwen-local / Qwen Code | Qwen-local (`qwen3:14b` via Ollama, `think=false`) para conteudo sensivel/high-volume; Qwen Code via `DASHSCOPE_API_KEY` para draft grande; Codex revisa/integra antes de mudanca relevante |
+| Patch seguro, testes, integracao, validacao local | Codex | executor principal |
+| Bug dificil, arquitetura, compliance, App Store/release risk | Claude Code | especialista senior |
+| Checagem independente, tarefas Google/MCP, utilitario CLI, validacao terminal | Gemini CLI | usar `GEMINI.md` como memoria hierarquica; manter paridade com `AGENTS.md` |
+| Orquestracao agent-first, navegador/Chrome, multi-folder/worktree, subagentes, artefatos | Google Antigravity | ler `AGENTS.md` + `GEMINI.md`; vault fora do workspace exige acesso explicito ou snapshot `.brain` |
+| Execucao de acoes dentro de uma pagina web visivel | PageAgent MCP local | opcional; usar `/Users/paulopierrondi/.local/bin/page-agent-mcp-local`; requer sessao/extension Chrome humana; local Ollama por default; n8n queue-only; nunca para secrets, login bypass, CAPTCHA/2FA, producao, ads, App Store ou provider admin sem gate explicito |
+| PR remoto via Cursor | Cursor Background Agent | dormant; somente se Paulo ativar explicitamente |
+
+### Parallel complex work
+
+Para tarefas complexas, paralelize frentes independentes em vez de trabalhar sequencialmente. Config canonica:
+
+- `/Users/paulopierrondi/agents-hub/configs/coder_concurrency.yaml`
+- `/Users/paulopierrondi/agents-hub/configs/PARALLEL_CODERS_OPERATING_MODEL.md`
+
+Caps: global `6` soft / `16` hard; writers `2` soft / `3` hard; `1` writer por repo; premium `2` hard; Kimi Swarm research `8` soft / `16` hard.
+
+Use paralelo para research, auditoria, validacao, visual/browser e arquitetura quando os escopos forem distintos. Nao use dois writers no mesmo repo. Qualquer human gate em uma subtask torna o grupo inteiro gated.
+
+### Budget gate
+
+Antes de iniciar background work, declarar:
+
+- owner: `codex`, `claude`, `kimi`, `gemini` ou `antigravity`;
+- registry id: `pierrondi-site`;
+- repo/projeto;
+- uma tarefa ou uma issue Linear;
+- artefato esperado;
+- stop condition;
+- human gate quando envolver secrets, deploy, App Store/TestFlight, paid ads, producao, migrations, social publishing, force push ou multi-repo.
+
+### Branch policy
+
+- Codex: `codex/<linear-id>-<short-task>`
+- Qwen: `qwen/<linear-id>-<short-task>` quando editar repo; artefatos isolados podem ficar no output/task dir
+- Claude: `claude/<linear-id>-<short-task>`
+- Kimi: preferir relatorio sem branch; se editar, usar escopo explicito
+- Gemini: `gemini/<linear-id>-<short-task>` quando editar codigo
+- Antigravity: `antigravity/<linear-id>-<short-task>` ou worktree isolada do Project
+- Cursor: nao usar sem pedido explicito do Paulo
+
+### Slack agent comms
+
+Todo coder/agente deve registrar evento Slack/outbox quando iniciar, aceitar, trabalhar, falar, criar output, delegar, bloquear, falhar, pedir aprovacao humana ou finalizar trabalho.
+
+Comando canonico:
+
+`brain-env-run -- agent-slack-bridge event --agent-id "<agent_id>" --event-type "<started|accepted|in_progress|said|created_output|handoff_created|blocked|failed|finished|needs_paulo_approval>" --project-id "pierrondi-site" --summary "<resumo redigido>"`
+
+Se Slack real nao estiver configurado, a fila local em `/Users/paulopierrondi/.brain/slack-queue/` cumpre a regra. Slack e visibilidade; handoff/session journal/Obsidian/Linear continuam canonicos.
+
+### Runtime enforcement
+
+Contrato canonico para Codex, Claude Code, Kimi CLI, Kimi Desktop/Kimi Code,
+Gemini CLI, Google Antigravity, Qwen Code, automacoes e subagents:
+
+`/Users/paulopierrondi/agents-hub/configs/CODER_RUNTIME_ENFORCEMENT.md`
+
+Antes de terminal, patch, automacao, Linear, secrets, release, App Store, ads
+ou producao, rode Agent Hub preflight. Use `workspace_write` para qualquer
+coder/subagent que possa escrever arquivos, alterar repo ou rodar comandos com
+efeito local. Use `report_only` apenas para pesquisa bounded/read-only.
+
+### Handoff
+
+Todo output deve trazer: o que mudou/encontrou, arquivos tocados/revisados, comandos/testes, risco residual, proxima acao exata e se Obsidian/Linear precisa atualizar.
 <!-- BACKGROUND_CODERS_END -->
 
 <!-- CURSOR_BACKGROUND_AGENT_START -->

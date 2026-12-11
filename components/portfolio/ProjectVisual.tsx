@@ -1,19 +1,25 @@
 'use client'
 
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Bot, Check, MessageCircleMore, ShieldCheck } from 'lucide-react'
 import ProductLogo from '@/components/ProductLogo'
 import { useHydratedReducedMotion } from '@/lib/use-hydrated-reduced-motion'
 import {
-  APP_STORE_CATALOG,
+  PUBLIC_APP_STORE_APPS,
   type PortfolioCase,
   type PortfolioLang,
 } from './portfolio-data'
+import PropertyPartnerVisual from './PropertyPartnerVisual'
 import styles from './ProjectVisual.module.css'
 
-const APP_WALL = APP_STORE_CATALOG.apps.slice(0, 15)
+const APP_WALL = PUBLIC_APP_STORE_APPS.slice(0, 15)
+const StudioGrowthCore = dynamic(() => import('@/components/studio/StudioGrowthCore'), {
+  ssr: false,
+  loading: () => <div className={styles.studioCoreLoading} aria-hidden="true" />,
+})
 
 export function CaseMark({ item, size = 42 }: { item: PortfolioCase; size?: number }) {
   if (item.logoSlug) return <ProductLogo slug={item.logoSlug} name={item.title} size={size} />
@@ -29,7 +35,7 @@ export function CaseMark({ item, size = 42 }: { item: PortfolioCase; size?: numb
   if (item.visual === 'app-store') {
     return (
       <span className={`${styles.caseMark} ${styles.appMark}`} style={{ width: size + 8, height: size }} aria-hidden="true">
-        {APP_STORE_CATALOG.apps.slice(0, 3).map((app, index) => (
+        {PUBLIC_APP_STORE_APPS.slice(0, 3).map((app, index) => (
           <Image
             key={app.trackId}
             src={app.icon}
@@ -47,6 +53,30 @@ export function CaseMark({ item, size = 42 }: { item: PortfolioCase; size?: numb
     return (
       <span className={`${styles.caseMark} ${styles.kommoMark}`} style={{ width: size, height: size }} aria-hidden="true">
         <MessageCircleMore size={Math.round(size * 0.52)} />
+      </span>
+    )
+  }
+
+  if (item.visual === 'luar-do-campo') {
+    return (
+      <span className={`${styles.caseMark} ${styles.luarMark}`} style={{ width: size, height: size }} aria-hidden="true">
+        LC
+      </span>
+    )
+  }
+
+  if (item.visual === 'pierrondi-studio') {
+    return (
+      <span className={`${styles.caseMark} ${styles.studioMark}`} style={{ width: size, height: size }} aria-hidden="true">
+        PS
+      </span>
+    )
+  }
+
+  if (item.visual === 'property-partner-search') {
+    return (
+      <span className={`${styles.caseMark} ${styles.propertyMark}`} style={{ width: size, height: size }} aria-hidden="true">
+        PPS
       </span>
     )
   }
@@ -75,13 +105,71 @@ export default function ProjectVisual({
   return (
     <div className={className} data-visual={item.visual}>
       <span className={styles.grid} aria-hidden="true" />
+      {item.visual === 'property-partner-search' && <PropertyPartnerVisual lang={lang} />}
       {item.visual === 'cantustudio' && <CantuVisual />}
+      {item.visual === 'luar-do-campo' && <LuarVisual lang={lang} />}
       {item.visual === 'faithschool' && <FaithVisual reduceMotion={reduceMotion} />}
       {item.visual === 'app-store' && <AppStoreVisual lang={lang} reduceMotion={reduceMotion} />}
       {item.visual === 'kommo' && <KommoVisual lang={lang} reduceMotion={reduceMotion} />}
       {item.visual === 'studio-crm' && <CrmVisual lang={lang} reduceMotion={reduceMotion} />}
+      {item.visual === 'pierrondi-studio' && <StudioVisual lang={lang} />}
       {item.visual === 'agenticoscore' && <AgenticosVisual />}
       {item.visual === 'sada' && <SadaVisual lang={lang} reduceMotion={reduceMotion} />}
+    </div>
+  )
+}
+
+function LuarVisual({ lang }: { lang: PortfolioLang }) {
+  return (
+    <div className={styles.luarVisual}>
+      <div className={styles.luarIdentity}>
+        <span>LUAR</span>
+        <small>DO CAMPO</small>
+      </div>
+      <div className={`${styles.luarFrame} ${styles.luarStorefront}`} aria-hidden="true">
+        <div className={styles.luarStoreHeader}>
+          <strong>Luar do Campo</strong>
+          <div><span>{lang === 'pt' ? 'Novidades' : 'New in'}</span><span>{lang === 'pt' ? 'Coleções' : 'Collections'}</span><i /></div>
+        </div>
+        <div className={styles.luarHeroCard}>
+          <small>{lang === 'pt' ? 'COLEÇÃO ESSENCIAIS' : 'ESSENTIALS COLLECTION'}</small>
+          <strong>{lang === 'pt' ? 'Leveza para todos os dias.' : 'Ease for every day.'}</strong>
+          <span>{lang === 'pt' ? 'Explorar coleção' : 'Explore collection'} →</span>
+        </div>
+        <div className={styles.luarProductRail}>
+          {['01', '02', '03'].map((code, index) => (
+            <div key={code} className={styles.luarProductCard}>
+              <i data-tone={index} />
+              <small>LC · {code}</small>
+              <strong>{lang === 'pt' ? ['Vestido Siena', 'Camisa Aurora', 'Calça Oliva'][index] : ['Siena Dress', 'Aurora Shirt', 'Olive Trousers'][index]}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className={`${styles.luarFrame} ${styles.luarOperations}`} aria-hidden="true">
+        <div className={styles.luarOpsHeader}>
+          <span>{lang === 'pt' ? 'OPERAÇÃO' : 'OPERATIONS'}</span>
+          <i />
+        </div>
+        <div className={styles.luarOpsMetrics}>
+          <div><strong>12</strong><small>{lang === 'pt' ? 'na fila' : 'in queue'}</small></div>
+          <div><strong>04</strong><small>{lang === 'pt' ? 'separação' : 'packing'}</small></div>
+        </div>
+        <div className={styles.luarOpsQueue}>
+          {['#1048', '#1047', '#1046', '#1045'].map((order, index) => (
+            <div key={order}>
+              <span>{order}</span>
+              <i style={{ '--queue-width': `${84 - index * 13}%` } as CSSProperties} />
+              <small>{index < 2 ? (lang === 'pt' ? 'PRONTO' : 'READY') : (lang === 'pt' ? 'REVISÃO' : 'REVIEW')}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className={styles.luarProof}>
+        <span>50 {lang === 'pt' ? 'PRODUTOS' : 'PRODUCTS'}</span>
+        <span>{lang === 'pt' ? 'PEDIDO → OPERAÇÃO' : 'ORDER → OPERATIONS'}</span>
+        <span>{lang === 'pt' ? 'PRODUTO FUNCIONAL' : 'FUNCTIONAL PRODUCT'}</span>
+      </div>
     </div>
   )
 }
@@ -143,7 +231,7 @@ function AppStoreVisual({ lang, reduceMotion }: { lang: PortfolioLang; reduceMot
       <div className={styles.appStoreHeadline}>
         <span>{lang === 'pt' ? 'PUBLICADOS NA' : 'PUBLISHED ON THE'}</span>
         <strong>App Store</strong>
-        <small>{APP_STORE_CATALOG.count} {lang === 'pt' ? 'apps públicos' : 'public apps'}</small>
+        <small>{PUBLIC_APP_STORE_APPS.length} {lang === 'pt' ? 'apps independentes' : 'independent apps'}</small>
       </div>
       <div className={styles.appWall} aria-hidden="true">
         {APP_WALL.map((app, index) => (
@@ -275,6 +363,14 @@ function AgenticosVisual() {
         <Image src="/portfolio/agenticoscore/logo.svg" alt="" width={28} height={28} />
         <span>REVENUE OPERATING SYSTEM</span>
       </div>
+    </div>
+  )
+}
+
+function StudioVisual({ lang }: { lang: PortfolioLang }) {
+  return (
+    <div className={styles.studioVisual}>
+      <StudioGrowthCore lang={lang} mode="compact" />
     </div>
   )
 }

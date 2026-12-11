@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import authorityOpsRaw from '@/content/authority/paulo-authority-ops.json'
+import { OFFICIAL_SAME_AS } from '@/lib/contact'
 import { SITE_URL } from '@/lib/site'
 
 export type AuthorityLang = 'pt' | 'en'
@@ -23,6 +24,13 @@ const capabilitySchema = z.object({
   body: z.string(),
 })
 
+const profileSectionSchema = z.object({
+  eyebrow: z.string(),
+  title: z.string(),
+  body: z.string(),
+  items: z.array(capabilitySchema).min(1),
+})
+
 const pageSchema = z.object({
   slug: z.string(),
   metadataTitle: z.string(),
@@ -36,7 +44,9 @@ const pageSchema = z.object({
   }),
   proofStrip: z.array(z.string()).min(1),
   sections: z.array(authoritySectionSchema).min(1),
+  qualities: profileSectionSchema,
   capabilities: z.array(capabilitySchema).min(1),
+  evidence: profileSectionSchema,
   operatingSystem: z.array(z.string()).min(1),
   cta: z.object({
     title: z.string(),
@@ -93,7 +103,9 @@ export const profilePageMainEntity = {
   name: 'Paulo Pierrondi',
   url: SITE_URL,
   image: `${SITE_URL}/og`,
-  sameAs: ['https://br.linkedin.com/in/paulopierrondi'],
+  sameAs: [...OFFICIAL_SAME_AS],
+  disambiguatingDescription:
+    'Official website of Paulo Pierrondi at https://www.pierrondi.dev — Technical Account Executive at ServiceNow. Distinct from freelance marketplace listings.',
 }
 
 export function authorityProfileJsonLd(lang: AuthorityLang) {

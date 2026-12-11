@@ -3,15 +3,18 @@ import appStoreCatalog from '@/public/app-icons/app-store-catalog.json'
 export type PortfolioLang = 'pt' | 'en'
 
 export type PortfolioVisualKind =
+  | 'property-partner-search'
   | 'cantustudio'
+  | 'luar-do-campo'
   | 'faithschool'
   | 'app-store'
   | 'kommo'
   | 'studio-crm'
+  | 'pierrondi-studio'
   | 'agenticoscore'
   | 'sada'
 
-export type PortfolioAccent = 'gold' | 'sand' | 'blue' | 'violet' | 'cyan' | 'green' | 'prism'
+export type PortfolioAccent = 'gold' | 'sand' | 'blue' | 'violet' | 'cyan' | 'green' | 'prism' | 'terracotta'
 
 export interface AppStoreProduct {
   slug: string
@@ -56,14 +59,92 @@ type AppStoreCatalog = {
 
 export const APP_STORE_CATALOG = appStoreCatalog as AppStoreCatalog
 
+export const PUBLIC_APP_STORE_APPS = APP_STORE_CATALOG.apps.filter(
+  (app) => app.slug !== 'superapp-servicenow',
+)
+
 const appStoreUrl = (trackId: string) =>
   APP_STORE_CATALOG.apps.find((app) => app.trackId === trackId)?.url ?? '#app-store'
 
 export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
   pt: [
     {
-      id: 'cantustudio',
+      id: 'property-partner-search',
       index: '01',
+      navLabel: 'Meta Busca',
+      title: 'Meta Busca Parceiros',
+      eyebrow: 'PROPTECH · BUSCA COMPLEMENTAR · PROVENIÊNCIA',
+      headline: 'Busca imobiliária que mostra como chegou ao resultado.',
+      description:
+        'Protótipo funcional que normaliza catálogos parceiros, transforma frases de busca em filtros visíveis e mantém a origem do imóvel até a ficha detalhada.',
+      proof:
+        'Doze imóveis sintéticos em duas fontes demonstrativas, parsing determinístico e nenhuma integração, coleta, lead ou envio real de WhatsApp.',
+      status: 'Protótipo funcional público',
+      accent: 'terracotta',
+      visual: 'property-partner-search',
+      platforms: ['Web', 'Busca', 'Ficha detalhada'],
+      stack: ['TypeScript', 'Rules Engine', 'Search UX', 'Railway'],
+      facts: [
+        { value: '12', label: 'imóveis sintéticos' },
+        { value: '2', label: 'fontes demonstrativas' },
+        { value: 'Texto → filtro', label: 'parsing transparente' },
+      ],
+      href: 'https://meta-busca-parceiros-production.up.railway.app/',
+      cta: 'Testar busca pública',
+      external: true,
+    },
+    {
+      id: 'pierrondi-studio',
+      index: '02',
+      navLabel: 'Pierrondi Studio',
+      title: 'Pierrondi Studio',
+      eyebrow: 'MARCA · CONTEÚDO · CRM · IA',
+      headline: 'Marca, conteúdo e operação como um sistema de crescimento.',
+      description:
+        'Frente autoral que transforma posicionamento, comunicação e operação comercial em sistemas executáveis — da estratégia à implementação.',
+      proof:
+        'Quatro frentes integradas, três cases de aplicação, método em cinco etapas e parceria white-label com escopo e aprovação explícitos.',
+      status: 'Oferta autoral · página pública',
+      accent: 'green',
+      visual: 'pierrondi-studio',
+      platforms: ['Estratégia', 'Conteúdo', 'Automação'],
+      stack: ['Posicionamento', 'Branding', 'Multimídia', 'CRM', 'IA'],
+      facts: [
+        { value: '4', label: 'frentes' },
+        { value: '3', label: 'cases' },
+        { value: '5', label: 'etapas' },
+      ],
+      href: '/studio',
+      cta: 'Conhecer o Pierrondi Studio',
+    },
+    {
+      id: 'luar-do-campo',
+      index: '03',
+      navLabel: 'Luar do Campo',
+      title: 'Luar do Campo',
+      eyebrow: 'E-COMMERCE · MODA · OPERAÇÃO',
+      headline: 'Do editorial ao pedido: uma loja pensada como operação.',
+      description:
+        'Storefront de moda feminina com catálogo de 50 produtos, variações por tamanho e cor, busca, filtros, favoritos, carrinho, checkout simulado e painel operacional.',
+      proof:
+        'Projeto contratado por um cliente confidencial do varejo de moda. “Luar do Campo” é a identidade conceitual pública criada para preservar esse cliente.',
+      status: 'Projeto contratado · produto funcional',
+      accent: 'sand',
+      visual: 'luar-do-campo',
+      platforms: ['Loja', 'Checkout', 'Painel'],
+      stack: ['React', 'TypeScript', 'Vite', 'Commerce UX', 'SEO'],
+      facts: [
+        { value: '50', label: 'produtos' },
+        { value: 'Tamanho + cor', label: 'variantes' },
+        { value: '4', label: 'superfícies conectadas' },
+      ],
+      href: 'https://luar-do-campo-demo.vercel.app',
+      cta: 'Abrir storefront',
+      external: true,
+    },
+    {
+      id: 'cantustudio',
+      index: '04',
       navLabel: 'CantuStudio',
       title: 'CantuStudio',
       eyebrow: 'PRODUTO DE IA · MÚSICA · MULTIPLATAFORMA',
@@ -91,7 +172,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'faithschool',
-      index: '02',
+      index: '05',
       navLabel: 'FaithSchool',
       title: 'FaithSchool',
       eyebrow: 'EDTECH · SAAS · MOBILE',
@@ -119,22 +200,22 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'app-portfolio',
-      index: '03',
-      navLabel: '21 apps',
+      index: '06',
+      navLabel: '20 apps',
       title: 'App portfolio',
       eyebrow: 'APP STORE · PRODUTOS PUBLICADOS',
       headline: 'Apps pequenos, reais e lançados.',
       description:
         'Portfólio público em educação, produtividade, música, finanças, lifestyle, jogos e ferramentas — do conceito à publicação, privacidade, suporte e atualização.',
       proof:
-        'Os 21 produtos e seus artworks foram validados diretamente no storefront público da Apple; cada ícone abre sua página oficial.',
-      status: '21 apps publicados',
+        'Os 20 produtos independentes e seus artworks foram validados diretamente no storefront público da Apple; trabalhos enterprise reservados ficam fora da vitrine.',
+      status: '20 apps independentes exibidos',
       accent: 'blue',
       visual: 'app-store',
       platforms: ['iPhone', 'iPad', 'App Store'],
       stack: ['Swift', 'SwiftUI', 'StoreKit', 'Vision', 'Core ML'],
       facts: [
-        { value: '21', label: 'apps públicos' },
+        { value: '20', label: 'apps independentes' },
         { value: '7+', label: 'categorias' },
         { value: 'BR + US', label: 'storefronts' },
       ],
@@ -143,7 +224,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'kommo-whatsapp',
-      index: '04',
+      index: '07',
       navLabel: 'Kommo + WA',
       title: 'Kommo + WhatsApp',
       eyebrow: 'CRM · AUTOMAÇÃO · HANDOFF HUMANO',
@@ -151,8 +232,8 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
       description:
         'Implantação Kommo com dois funis operacionais, qualificação, Salesbot, roteamento por origem e handoff humano documentado para jornadas distintas.',
       proof:
-        'A integração com WhatsApp foi conectada e validada em fluxo controlado, preservando gates de canal, LGPD e aprovação humana antes da ampliação.',
-      status: 'Integração validada',
+        'A arquitetura e os cenários foram validados com dados sintéticos, preservando gates de canal, LGPD e aprovação humana antes de qualquer conexão oficial.',
+      status: 'Case de CRM validado',
       accent: 'violet',
       visual: 'kommo',
       platforms: ['Kommo', 'WhatsApp', 'Salesbot'],
@@ -167,7 +248,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'studio-crm',
-      index: '05',
+      index: '08',
       navLabel: 'Studio CRM',
       title: 'Studio CRM',
       eyebrow: 'FULL-STACK · OPERAÇÃO · DADOS',
@@ -191,7 +272,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'agenticoscore',
-      index: '06',
+      index: '09',
       navLabel: 'AgenticosCore',
       title: 'AgenticosCore',
       eyebrow: 'REVENUE OS · AGENTES · HUMAN GATES',
@@ -211,13 +292,13 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
         { value: 'Signed', label: 'planos de ação' },
         { value: 'Human gates', label: 'governança' },
       ],
-      href: 'https://agenticoscore.ai/diagnostico',
+      href: 'https://agenticoscore.ai/scorecard/',
       cta: 'Abrir sistema público',
       external: true,
     },
     {
       id: 'sada',
-      index: '07',
+      index: '10',
       navLabel: 'SADA',
       title: 'SADA',
       eyebrow: 'FRAMEWORK DESENVOLVIDO POR PAULO PIERRONDI',
@@ -242,8 +323,82 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
   ],
   en: [
     {
-      id: 'cantustudio',
+      id: 'property-partner-search',
       index: '01',
+      navLabel: 'Meta Search',
+      title: 'Meta Partner Search',
+      eyebrow: 'PROPTECH · PARTNER SEARCH · PROVENANCE',
+      headline: 'Property search that shows how it reached the result.',
+      description:
+        'A functional prototype that normalizes partner catalogs, turns natural-language queries into visible filters, and preserves source attribution through the detail view.',
+      proof:
+        'Twelve synthetic listings across two demonstration sources, deterministic parsing, and no live integration, collection, lead storage, or real WhatsApp delivery.',
+      status: 'Public functional prototype',
+      accent: 'terracotta',
+      visual: 'property-partner-search',
+      platforms: ['Web', 'Search', 'Detail view'],
+      stack: ['TypeScript', 'Rules Engine', 'Search UX', 'Railway'],
+      facts: [
+        { value: '12', label: 'synthetic listings' },
+        { value: '2', label: 'demonstration sources' },
+        { value: 'Text → filter', label: 'transparent parsing' },
+      ],
+      href: 'https://meta-busca-parceiros-production.up.railway.app/',
+      cta: 'Try the public search',
+      external: true,
+    },
+    {
+      id: 'pierrondi-studio',
+      index: '02',
+      navLabel: 'Pierrondi Studio',
+      title: 'Pierrondi Studio',
+      eyebrow: 'BRAND · CONTENT · CRM · AI',
+      headline: 'Brand, content, and operations designed as one growth system.',
+      description:
+        'An author-led practice that turns positioning, communication, and commercial operations into executable systems—from strategy through implementation.',
+      proof:
+        'Four integrated capabilities, three application cases, a five-stage method, and a white-label partnership model with explicit scope and approvals.',
+      status: 'Author-led practice · public page',
+      accent: 'green',
+      visual: 'pierrondi-studio',
+      platforms: ['Strategy', 'Content', 'Automation'],
+      stack: ['Positioning', 'Branding', 'Multimedia', 'CRM', 'AI'],
+      facts: [
+        { value: '4', label: 'capabilities' },
+        { value: '3', label: 'cases' },
+        { value: '5', label: 'stages' },
+      ],
+      href: '/en/studio',
+      cta: 'Explore Pierrondi Studio',
+    },
+    {
+      id: 'luar-do-campo',
+      index: '03',
+      navLabel: 'Luar do Campo',
+      title: 'Luar do Campo',
+      eyebrow: 'E-COMMERCE · FASHION · OPERATIONS',
+      headline: 'From editorial storefront to order flow—designed as one operation.',
+      description:
+        'A women’s fashion storefront with a 50-product catalog, size and color variants, search, filters, wishlists, cart, a simulated checkout, and an operations dashboard.',
+      proof:
+        'Contracted by a confidential fashion retail client. “Luar do Campo” is the public conceptual identity created to protect that client.',
+      status: 'Client-contracted · functional product',
+      accent: 'sand',
+      visual: 'luar-do-campo',
+      platforms: ['Storefront', 'Checkout', 'Admin'],
+      stack: ['React', 'TypeScript', 'Vite', 'Commerce UX', 'SEO'],
+      facts: [
+        { value: '50', label: 'products' },
+        { value: 'Size + color', label: 'variants' },
+        { value: '4', label: 'connected surfaces' },
+      ],
+      href: 'https://luar-do-campo-demo.vercel.app',
+      cta: 'Open the storefront',
+      external: true,
+    },
+    {
+      id: 'cantustudio',
+      index: '04',
       navLabel: 'CantuStudio',
       title: 'CantuStudio',
       eyebrow: 'AI PRODUCT · MUSIC · MULTI-PLATFORM',
@@ -271,7 +426,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'faithschool',
-      index: '02',
+      index: '05',
       navLabel: 'FaithSchool',
       title: 'FaithSchool',
       eyebrow: 'EDTECH · SAAS · MOBILE',
@@ -299,22 +454,22 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'app-portfolio',
-      index: '03',
-      navLabel: '21 apps',
+      index: '06',
+      navLabel: '20 apps',
       title: 'App portfolio',
       eyebrow: 'APP STORE · SHIPPED PRODUCTS',
       headline: 'Small, real products — shipped.',
       description:
         'A public portfolio across education, productivity, music, finance, lifestyle, games, and tools — from concept through release, privacy, support, and iteration.',
       proof:
-        'All 21 products and artworks were verified directly against Apple’s public storefront; every icon opens its official page.',
-      status: '21 published apps',
+        'All 20 independent products and artworks were verified directly against Apple’s public storefront; reserved enterprise work stays off the showcase.',
+      status: '20 independent apps shown',
       accent: 'blue',
       visual: 'app-store',
       platforms: ['iPhone', 'iPad', 'App Store'],
       stack: ['Swift', 'SwiftUI', 'StoreKit', 'Vision', 'Core ML'],
       facts: [
-        { value: '21', label: 'public apps' },
+        { value: '20', label: 'independent apps' },
         { value: '7+', label: 'categories' },
         { value: 'BR + US', label: 'storefronts' },
       ],
@@ -323,7 +478,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'kommo-whatsapp',
-      index: '04',
+      index: '07',
       navLabel: 'Kommo + WA',
       title: 'Kommo + WhatsApp',
       eyebrow: 'CRM · AUTOMATION · HUMAN HANDOFF',
@@ -331,8 +486,8 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
       description:
         'A Kommo implementation with two operational pipelines, qualification rules, Salesbot, source routing, and documented human handoff for distinct journeys.',
       proof:
-        'The WhatsApp integration was connected and validated through a controlled flow, preserving channel, privacy, and approval gates before wider automation.',
-      status: 'Integration validated',
+        'The architecture and scenarios were validated with synthetic data, preserving channel, privacy, and approval gates before any official connection.',
+      status: 'Validated CRM case',
       accent: 'violet',
       visual: 'kommo',
       platforms: ['Kommo', 'WhatsApp', 'Salesbot'],
@@ -347,7 +502,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'studio-crm',
-      index: '05',
+      index: '08',
       navLabel: 'Studio CRM',
       title: 'Studio CRM',
       eyebrow: 'FULL-STACK · OPERATIONS · DATA',
@@ -371,7 +526,7 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
     },
     {
       id: 'agenticoscore',
-      index: '06',
+      index: '09',
       navLabel: 'AgenticosCore',
       title: 'AgenticosCore',
       eyebrow: 'REVENUE OS · AGENTS · HUMAN GATES',
@@ -391,13 +546,13 @@ export const PORTFOLIO_CASES: Record<PortfolioLang, PortfolioCase[]> = {
         { value: 'Signed', label: 'action plans' },
         { value: 'Human gates', label: 'governance' },
       ],
-      href: 'https://agenticoscore.ai/diagnostico',
+      href: 'https://agenticoscore.ai/scorecard/',
       cta: 'Open the public system',
       external: true,
     },
     {
       id: 'sada',
-      index: '07',
+      index: '10',
       navLabel: 'SADA',
       title: 'SADA',
       eyebrow: 'FRAMEWORK DEVELOPED BY PAULO PIERRONDI',

@@ -3,15 +3,6 @@ import { CONTACT } from '@/lib/contact'
 
 export const COPY: Record<Lang, SiteCopy> = {
   pt: {
-    nav: {
-      logo: '<pierrondi.dev/>',
-      links: [
-        { label: 'projetos', target: 'projects' },
-        { label: 'sobre', target: 'about' },
-        { label: 'skills', target: 'skills' },
-        { label: 'contato', target: 'contact' },
-      ],
-    },
     sections: [
       { id: 'hero', label: 'hero', index: '01' },
       { id: 'projects', label: 'projetos', index: '02' },
@@ -20,19 +11,40 @@ export const COPY: Record<Lang, SiteCopy> = {
       { id: 'contact', label: 'contato', index: '05' },
     ],
     hero: {
-      tagline: '$ whoami',
+      tagline: 'frontier · operating model',
       headlineLine1: 'Paulo Pierrondi',
-      headlineLine2: '$ design_operate_scale_ai()',
+      headlineLine2: 'Onde IA vira operação com evidência',
       description:
-        'Technical Account Executive na ServiceNow, arquiteto de IA e full-stack builder. Lidero contexto enterprise em FSI enquanto construo sistemas multi-agente, plataformas de automação e produtos digitais com trilha de evidência.',
-      ctaPrimary: { label: 'ver projetos', href: '#projects' },
-      ctaSecondary: { label: 'falar comigo', href: '#contact' },
-      badges: [
-        'AI/Automation Architect',
-        'Full-stack Builder',
-        'Technical Account Executive',
-        'AgentOps',
+        'Desenho o sistema operacional da IA: contexto, governança, AgentOps e trilha de evidência — para entregar resultado e automações mensuráveis, não horas soltas — em contas enterprise FSI na ServiceNow e em sistemas que eu mesmo construo e publico.',
+      ctaPrimary: { label: 'trazer um fluxo manual', href: '#contact' },
+      ctaSecondary: { label: 'sistemas em produção', href: '#projects' },
+      lanes: [
+        {
+          kicker: 'Enterprise',
+          label: 'Operating model · AgentOps · frameworks',
+          href: '/feitos',
+        },
+        {
+          kicker: 'Builder',
+          label: 'Produtos, apps e plataformas públicas',
+          href: '/portfolio',
+        },
       ],
+      badges: [
+        'AI Operating Model',
+        'AgentOps',
+        'Evidence trails',
+        'Full-stack systems',
+        'Resultado mensurável',
+      ],
+    },
+    proof: {
+      eyebrow: 'TRABALHOS SELECIONADOS',
+      heading: 'O mecanismo muda. A disciplina de entrega permanece.',
+      lead:
+        'Clientes e empresas permanecem anonimizados. Os resultados, a escala e a arquitetura descritos abaixo vêm do histórico de execução registrado.',
+      ledgerLabel: 'EVIDENCE LEDGER / 2026',
+      cta: { label: 'Ver provas de execução', href: '/feitos' },
     },
     projects: {
       heading: 'Projetos selecionados',
@@ -123,7 +135,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: 'from validator import CsdmRuleSet, FsdmConformance', tone: 'keyword' },
               { text: '', tone: 'plain' },
               { text: 'rules = CsdmRuleSet.load("fsdm/card_dispute.json")', tone: 'plain' },
-              { text: 'result = rules.evaluate(instance="bradesco-prod")', tone: 'function' },
+              { text: 'result = rules.evaluate(instance="fsi-demo")', tone: 'function' },
               { text: '', tone: 'plain' },
               { text: 'assert result.maturity >= 0.85', tone: 'keyword' },
               { text: 'assert result.orphan_accounts == 0', tone: 'keyword' },
@@ -240,9 +252,9 @@ export const COPY: Record<Lang, SiteCopy> = {
     about: {
       heading: 'Sobre',
       bio: [
-        'Sou carioca, vivi anos em Dublin e opero de São Paulo. Construí a carreira na interseção entre o que a tecnologia promete e o que a operação aguenta — é ali que IA enterprise vira valor ou vira risco.',
-        'Hoje sou Technical Account Executive / Enterprise Architect na ServiceNow, focado em serviços financeiros. Meu trabalho não é vender "usar IA": é desenhar como a IA entra em trabalho real, com contexto, política, permissões, memória, validação, custo e evidência.',
-        'Para sustentar isso, construo sistemas — frameworks de arquitetura de valor, AgentOps governados, pipelines de inferência e produtos digitais. Método antes da ferramenta; trilha de evidência antes da escala.',
+        'Sou carioca, vivi anos em Dublin e opero de São Paulo. Trabalho na fronteira entre o que a tecnologia promete e o que a operação aguenta — é ali que IA enterprise vira valor ou vira risco.',
+        'Como Technical Account Executive / Enterprise Architect na ServiceNow, em serviços financeiros, não vendo "usar IA": desenho o operating model que a coloca em trabalho real — contexto, política, permissões, memória, validação, custo e evidência.',
+        'A mesma disciplina que governa contas enterprise constrói produtos públicos: frameworks, AgentOps, painéis, validators e apps. Método antes da ferramenta; trilha de evidência antes da escala.',
       ],
       stats: [
         { value: 'FSI', label: 'foco em serviços financeiros regulados' },
@@ -312,7 +324,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     contact: {
       heading: 'Contato',
       intro:
-        'Vamos conversar sobre IA enterprise, arquitetura de agentes, modelos operacionais ou produtos digitais. Resposta por email, sem nomes de clientes.',
+        'Traga um processo ou fluxo manual. Eu respondo com escopo e critério de aceite para uma automação mensurável — engajamento fractional, não horas soltas.',
       email: CONTACT.email,
       form: {
         nameLabel: 'Nome',
@@ -320,7 +332,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         emailLabel: 'Email',
         emailPlaceholder: 'voce@empresa.com',
         messageLabel: 'Mensagem',
-        messagePlaceholder: 'Sobre o que quer conversar?',
+        messagePlaceholder: 'Qual processo manual você quer automatizar?',
         submitLabel: 'Enviar mensagem',
         successMessage: 'Mensagem enviada. Respondo por email em breve.',
         errorMessage: 'Algo deu errado. Tente novamente ou envie um email direto.',
@@ -341,15 +353,6 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
   },
   en: {
-    nav: {
-      logo: '<pierrondi.dev/>',
-      links: [
-        { label: 'projects', target: 'projects' },
-        { label: 'about', target: 'about' },
-        { label: 'skills', target: 'skills' },
-        { label: 'contact', target: 'contact' },
-      ],
-    },
     sections: [
       { id: 'hero', label: 'hero', index: '01' },
       { id: 'projects', label: 'projects', index: '02' },
@@ -358,19 +361,40 @@ export const COPY: Record<Lang, SiteCopy> = {
       { id: 'contact', label: 'contact', index: '05' },
     ],
     hero: {
-      tagline: '$ whoami',
+      tagline: 'frontier · operating model',
       headlineLine1: 'Paulo Pierrondi',
-      headlineLine2: '$ design_operate_scale_ai()',
+      headlineLine2: 'Where AI becomes governed operations',
       description:
-        'Technical Account Executive at ServiceNow, AI architect and full-stack builder. I lead enterprise FSI context while building multi-agent systems, automation platforms and digital products with evidence trails.',
-      ctaPrimary: { label: 'view projects', href: '#projects' },
-      ctaSecondary: { label: 'get in touch', href: '#contact' },
-      badges: [
-        'AI/Automation Architect',
-        'Full-stack Builder',
-        'Technical Account Executive',
-        'AgentOps',
+        'I design the operating system for AI: context, governance, AgentOps and evidence trails — to deliver measurable outcomes and automations, not loose hours — across enterprise FSI accounts at ServiceNow and systems I build and ship myself.',
+      ctaPrimary: { label: 'bring a manual workflow', href: '#contact' },
+      ctaSecondary: { label: 'systems in production', href: '#projects' },
+      lanes: [
+        {
+          kicker: 'Enterprise',
+          label: 'Operating model · AgentOps · frameworks',
+          href: '/en/feitos',
+        },
+        {
+          kicker: 'Builder',
+          label: 'Public products, apps and platforms',
+          href: '/en/portfolio',
+        },
       ],
+      badges: [
+        'AI Operating Model',
+        'AgentOps',
+        'Evidence trails',
+        'Full-stack systems',
+        'Measurable outcomes',
+      ],
+    },
+    proof: {
+      eyebrow: 'SELECTED WORK',
+      heading: 'The mechanism changes. Delivery discipline remains.',
+      lead:
+        'Clients and companies remain anonymized. The results, scale, and architecture below come from the recorded delivery history.',
+      ledgerLabel: 'EVIDENCE LEDGER / 2026',
+      cta: { label: 'View execution proof', href: '/en/feitos' },
     },
     projects: {
       heading: 'Selected projects',
@@ -461,7 +485,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: 'from validator import CsdmRuleSet, FsdmConformance', tone: 'keyword' },
               { text: '', tone: 'plain' },
               { text: 'rules = CsdmRuleSet.load("fsdm/card_dispute.json")', tone: 'plain' },
-              { text: 'result = rules.evaluate(instance="bradesco-prod")', tone: 'function' },
+              { text: 'result = rules.evaluate(instance="fsi-demo")', tone: 'function' },
               { text: '', tone: 'plain' },
               { text: 'assert result.maturity >= 0.85', tone: 'keyword' },
               { text: 'assert result.orphan_accounts == 0', tone: 'keyword' },
@@ -578,9 +602,9 @@ export const COPY: Record<Lang, SiteCopy> = {
     about: {
       heading: 'About',
       bio: [
-        'I am from Rio, lived for years in Dublin, and operate from São Paulo. I built my career at the intersection of what technology promises and what operations can absorb — that is where enterprise AI becomes value or risk.',
-        'Today I am a Technical Account Executive / Enterprise Architect at ServiceNow, focused on financial services. My job is not to sell "using AI": it is to design how AI enters real work, with context, policy, permissions, memory, validation, cost, and evidence.',
-        'To sustain that, I build systems — value architecture frameworks, governed AgentOps, inference pipelines, and digital products. Method before tool; evidence trail before scale.',
+        'I am from Rio, lived for years in Dublin, and operate from São Paulo. I work at the frontier between what technology promises and what operations can absorb — that is where enterprise AI becomes value or risk.',
+        'As a Technical Account Executive / Enterprise Architect at ServiceNow, focused on financial services, I do not sell "using AI": I design the operating model that puts it into real work — context, policy, permissions, memory, validation, cost, and evidence.',
+        'The same discipline that governs enterprise accounts builds public products: frameworks, AgentOps, dashboards, validators, and apps. Method before tool; evidence trail before scale.',
       ],
       stats: [
         { value: 'FSI', label: 'focus on regulated financial services' },
@@ -650,7 +674,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     contact: {
       heading: 'Contact',
       intro:
-        "Let's talk about enterprise AI, agent architecture, operating models, or digital products. Reply by email, no client names.",
+        'Bring one manual process or workflow. I reply with scope and acceptance criteria for a measurable automation — a fractional engagement, not loose hours.',
       email: CONTACT.email,
       form: {
         nameLabel: 'Name',
@@ -658,7 +682,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         emailLabel: 'Email',
         emailPlaceholder: 'you@company.com',
         messageLabel: 'Message',
-        messagePlaceholder: 'What do you want to talk about?',
+        messagePlaceholder: 'Which manual process do you want turned into an automation?',
         submitLabel: 'Send message',
         successMessage: 'Message sent. I will reply by email soon.',
         errorMessage: 'Something went wrong. Please try again or send an email directly.',
@@ -670,10 +694,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       footer: {
         line: '© 2026 Paulo Pierrondi — built with Next.js + TypeScript',
         nav: [
-          { label: 'blog', href: '/blog' },
-          { label: 'portfolio', href: '/portfolio' },
-          { label: 'about', href: '/about' },
-          { label: 'contact', href: '/contato' },
+          { label: 'blog', href: '/en/blog' },
+          { label: 'portfolio', href: '/en/portfolio' },
+          { label: 'about', href: '/en/about' },
+          { label: 'contact', href: '/en/contato' },
         ],
       },
     },

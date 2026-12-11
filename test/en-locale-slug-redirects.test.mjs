@@ -36,10 +36,14 @@ test('EN app detail URLs redirect to the canonical app catalog routes', () => {
   )
 })
 
-test('single-language citation hub redirects EN variant to canonical URL', () => {
+test('citation aliases consolidate on the canonical AI search hub', () => {
   assert.match(
     nextConfig,
-    /source:\s*'\/en\/citations',\s*destination:\s*'\/citations',\s*permanent:\s*true/,
+    /source:\s*'\/citations',\s*destination:\s*'\/ai-search',\s*permanent:\s*true/,
+  )
+  assert.match(
+    nextConfig,
+    /source:\s*'\/en\/citations',\s*destination:\s*'\/ai-search',\s*permanent:\s*true/,
   )
 })
 
@@ -47,6 +51,17 @@ test('localized portfolio hub is not shadowed by a redirect', () => {
   assert.doesNotMatch(
     nextConfig,
     /source:\s*'\/en\/portfolio',\s*destination:\s*'\/portfolio',\s*permanent:\s*true/,
+  )
+})
+
+test('common portfolio misspelling redirects to the canonical localized hubs', () => {
+  assert.match(
+    nextConfig,
+    /source:\s*'\/portifolio',\s*destination:\s*'\/portfolio',\s*permanent:\s*true/,
+  )
+  assert.match(
+    nextConfig,
+    /source:\s*'\/en\/portifolio',\s*destination:\s*'\/en\/portfolio',\s*permanent:\s*true/,
   )
 })
 

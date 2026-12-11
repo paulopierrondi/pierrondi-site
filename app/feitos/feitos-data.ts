@@ -16,6 +16,7 @@ export interface FeitoEdge {
 
 export interface Feito {
   slug: string
+  dateModified: string
   navLabel: string
   cardLabel: string
   cardTitle: string
@@ -48,6 +49,7 @@ export interface Feito {
 export const feitos: Feito[] = [
   {
     slug: 'sada-servicenow',
+    dateModified: '2026-06-30T11:32:59-03:00',
     navLabel: 'SADA',
     cardLabel: 'ServiceNow / SADA',
     cardTitle: 'SADA: arquitetura de valor para IA governada',
@@ -129,6 +131,7 @@ export const feitos: Feito[] = [
   },
   {
     slug: 'agentes-governados',
+    dateModified: '2026-06-30T11:32:59-03:00',
     navLabel: 'Agentes governados',
     cardLabel: 'AgentOps / Governança',
     cardTitle: 'Agentes governados a partir de dados e contexto',
@@ -210,6 +213,7 @@ export const feitos: Feito[] = [
   },
   {
     slug: 'llm-inferencia',
+    dateModified: '2026-06-30T11:32:59-03:00',
     navLabel: 'LLM inference',
     cardLabel: 'LLMOps / Inference',
     cardTitle: 'Criação, avaliação e inferência de LLMs',
@@ -291,6 +295,7 @@ export const feitos: Feito[] = [
   },
   {
     slug: 'plataformas-automacao-ia',
+    dateModified: '2026-06-30T11:32:59-03:00',
     navLabel: 'AI platforms',
     cardLabel: 'Automation OS',
     cardTitle: 'Plataformas para automação e execução com IA',

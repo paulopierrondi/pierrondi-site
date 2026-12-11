@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "app_id": "pierrondi-dev",
+  "brand_name": "pierrondi.dev",
+  "canonical_origin": "https://www.pierrondi.dev",
+  "stack": "nextjs-railway",
+  "locales": {
+    "default": "pt-BR",
+    "supported": ["pt-BR", "en"]
+  },
+  "compliance": {
+    "profile": "lgpd_basic",
+    "policy_version": "1",
+    "us_gpc_enabled": true,
+    "allow_pii_billing_in_ads": false,
+    "allow_web_to_ios_id_bridge": false
+  },
+  "boundaries": {
+    "private_prefixes": [
+      "/api/",
+      "/automacoes",
+      "/studio/",
+      "/login-v2",
+      "/obrigado",
+      "/ai-command-center",
+      "/bradesco-26",
+      "/control_tower",
+      "/fso",
+      "/itau",
+      "/lp/",
+      "/portal/",
+      "/share/"
+    ],
+    "csp_strip_ad_hosts_on_private": true,
+    "analytics_property_mode": "sanitized_path"
+  },
+  "tracking": {
+    "event_id_prefix": "pdev",
+    "google": {
+      "ga4_id_env": "NEXT_PUBLIC_GA4_ID",
+      "consent_mode": "basic"
+    },
+    "tiktok": {
+      "enabled": false
+    },
+    "events": ["PageView", "ViewContent", "Lead"]
+  },
+  "seo_geo": {
+    "entity_type": "Organization",
+    "search_ai_bots": [
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Google-Extended",
+      "Applebot-Extended"
+    ],
+    "training_bots_policy": "disallow",
+    "llms_txt_source": "static_checked",
+    "sitemap_html_only": true,
+    "extended_geo": true,
+    "nightly_monitor": true,
+    "psi_budget_mobile": {
+      "lcp_ms_max": 2500,
+      "score_min": 0.90
+    }
+  }
+}

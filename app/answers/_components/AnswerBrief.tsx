@@ -16,6 +16,13 @@ export type AnswerInternalLink = {
   description: string
 }
 
+export type AnswerComparison = {
+  heading: string
+  caption: string
+  columns: string[]
+  rows: Array<{ criterion: string; cells: string[] }>
+}
+
 export type AnswerBriefProps = {
   /** Route path, e.g. /answers/o-que-e-agentops */
   path: string
@@ -29,28 +36,72 @@ export type AnswerBriefProps = {
     paragraphs?: string[]
     bullets?: string[]
   }>
+  comparison?: AnswerComparison
   faq: AnswerFaqItem[]
   internalLinks: AnswerInternalLink[]
   datePublished: string
   dateModified: string
   inLanguage?: 'pt-BR' | 'en'
+  /**
+   * The hero lead already renders `directAnswer`. Leave this on for the boxed
+   * GEO repeat. Set false when that second paragraph would duplicate the lead.
+   */
+  showDirectAnswerCard?: boolean
 }
 
-export default function AnswerBrief({
+function RichText({ text }: { text: string }) {
+  const pattern = /\[([^\]]+)\]\((\/[^)\s]+)\)/g
+  const nodes: React.ReactNode[] = []
+  let last = 0
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index ?? 0
+    if (index > last) nodes.push(text.slice(last, index))
+    nodes.push(
+      <Link key={`${match[2]}-${index}`} href={match[2]}>
+        {match[1]}
+      </Link>,
+    )
+    last = index + match[0].length
+  }
+  if (last === 0) return text
+  if (last < text.length) nodes.push(text.slice(last))
+  return <>{nodes}</>
+}
+
+type BriefSchemaInput = Pick<
+  AnswerBriefProps,
+  'path' | 'question' | 'directAnswer' | 'faq' | 'datePublished' | 'dateModified'
+> & { canonicalUrl: string; inLanguage: NonNullable<AnswerBriefProps['inLanguage']> }
+
+function buildBriefSchema({
   path,
-  eyebrow,
+  canonicalUrl,
   question,
   directAnswer,
-  sections,
   faq,
-  internalLinks,
   datePublished,
   dateModified,
-  inLanguage = 'pt-BR',
-}: AnswerBriefProps) {
-  const canonicalUrl = `${SITE_URL}${path}`
+  inLanguage,
+}: BriefSchemaInput) {
+  const englishHub = inLanguage === 'en' && path.startsWith('/en/answers/')
+  const breadcrumb = englishHub
+    ? [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'English answer briefs',
+          item: `${SITE_URL}/en/answers`,
+        },
+        { '@type': 'ListItem', position: 3, name: question, item: canonicalUrl },
+      ]
+    : [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'AI Search Portfolio', item: `${SITE_URL}/ai-search` },
+        { '@type': 'ListItem', position: 3, name: question, item: canonicalUrl },
+      ]
 
-  const structuredData = [
+  return [
     {
       '@context': 'https://schema.org',
       '@type': 'Question',
@@ -101,13 +152,51 @@ export default function AnswerBrief({
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: 'AI Search Portfolio', item: `${SITE_URL}/ai-search` },
-        { '@type': 'ListItem', position: 3, name: question, item: canonicalUrl },
-      ],
+      itemListElement: breadcrumb,
     },
   ]
+}
+
+export default function AnswerBrief({
+  path,
+  eyebrow,
+  question,
+  directAnswer,
+  sections,
+  comparison,
+  faq,
+  internalLinks,
+  datePublished,
+  dateModified,
+  inLanguage = 'pt-BR',
+  showDirectAnswerCard = true,
+}: AnswerBriefProps) {
+  const canonicalUrl = `${SITE_URL}${path}`
+  const structuredData = buildBriefSchema({
+    path,
+    canonicalUrl,
+    question,
+    directAnswer,
+    faq,
+    datePublished,
+    dateModified,
+    inLanguage,
+  })
+  const isEnglish = inLanguage === 'en'
+  const relatedLinks: AnswerInternalLink[] =
+    isEnglish && path.startsWith('/en/answers/')
+      ? [
+          {
+            href: '/en/answers',
+            label: 'English answer briefs',
+            description: 'Index of the English twins on this site.',
+          },
+          ...internalLinks,
+        ]
+      : internalLinks
+  const faqHeading = isEnglish ? 'Related questions' : 'Perguntas relacionadas'
+  const relatedKicker = isEnglish ? 'Keep exploring' : 'Continue explorando'
+  const relatedHeading = isEnglish ? 'Related pages' : 'Páginas relacionadas'
 
   return (
     <>
@@ -115,20 +204,56 @@ export default function AnswerBrief({
       <PageHeader eyebrow={eyebrow} title={question} lead={directAnswer} chips={['Answer brief', 'GEO', inLanguage]} />
 
       <main className={styles.main}>
-        <div className={styles.directAnswer}>
-          <p>{directAnswer}</p>
-        </div>
+        {showDirectAnswerCard ? (
+          <div className={styles.directAnswer}>
+            <p>{directAnswer}</p>
+          </div>
+        ) : null}
+
+        {comparison ? (
+          <section className={styles.section} aria-labelledby="comparison-heading">
+            <h2 id="comparison-heading">{comparison.heading}</h2>
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <caption>{comparison.caption}</caption>
+                <thead>
+                  <tr>
+                    {comparison.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.rows.map((row) => (
+                    <tr key={row.criterion}>
+                      <th scope="row">{row.criterion}</th>
+                      {row.cells.map((cell, index) => (
+                        <td key={`${row.criterion}-${index}`}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ) : null}
 
         {sections.map((section) => (
           <section key={section.heading} className={styles.section}>
             <h2>{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              <p key={paragraph.slice(0, 48)}>
+                <RichText text={paragraph} />
+              </p>
             ))}
             {section.bullets && (
               <ul>
                 {section.bullets.map((bullet) => (
-                  <li key={bullet.slice(0, 48)}>{bullet}</li>
+                  <li key={bullet.slice(0, 48)}>
+                    <RichText text={bullet} />
+                  </li>
                 ))}
               </ul>
             )}
@@ -137,20 +262,22 @@ export default function AnswerBrief({
 
         <section className={styles.section} aria-labelledby="faq-heading">
           <p className={styles.kicker}>FAQ</p>
-          <h2 id="faq-heading">Perguntas relacionadas</h2>
+          <h2 id="faq-heading">{faqHeading}</h2>
           {faq.map((item) => (
             <div key={item.question} className={styles.faqItem}>
               <h3>{item.question}</h3>
-              <p>{item.answer}</p>
+              <p>
+                <RichText text={item.answer} />
+              </p>
             </div>
           ))}
         </section>
 
         <section className={styles.section} aria-labelledby="related-heading">
-          <p className={styles.kicker}>Continue explorando</p>
-          <h2 id="related-heading">Páginas relacionadas</h2>
+          <p className={styles.kicker}>{relatedKicker}</p>
+          <h2 id="related-heading">{relatedHeading}</h2>
           <div className={styles.links}>
-            {internalLinks.map((link) => (
+            {relatedLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <span className={styles.linkLabel}>{link.label}</span>
                 <span className={styles.linkDesc}>{link.description}</span>

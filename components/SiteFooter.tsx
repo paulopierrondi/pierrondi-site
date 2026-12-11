@@ -34,13 +34,14 @@ const footerCopy: Record<HomeLang, {
     headlinePrefix: 'IA que vira',
     headlineAccent: 'execução governada.',
     contactHref: '/contato',
-    primaryCta: 'Conversar no WhatsApp',
+    primaryCta: 'Chamar Paulo no WhatsApp',
     secondaryCta: 'Enviar email',
     navHead: 'Navegação',
     navLinks: [
       { label: 'Início', href: '/' },
       { label: 'Bio', href: '/about' },
       { label: 'Atuação', href: '/atuacao' },
+      { label: 'Treinamentos', href: '/treinamentos' },
       { label: 'Feitos', href: '/feitos' },
       { label: 'Ideias', href: '/blog' },
       { label: 'Contato', href: '/contato' },
@@ -50,6 +51,7 @@ const footerCopy: Record<HomeLang, {
       { label: 'AI Operating Model', href: '/atuacao#operating-model' },
       { label: 'ServiceNow & IA', href: '/atuacao#servicenow' },
       { label: 'AgentOps', href: '/atuacao#agentops' },
+      { label: 'Treinamentos', href: '/treinamentos' },
       { label: 'AI Search Index', href: '/ai-search' },
       { label: 'Estratégia', href: '/atuacao#lideranca' },
     ],
@@ -74,13 +76,14 @@ const footerCopy: Record<HomeLang, {
     headlinePrefix: 'AI that becomes',
     headlineAccent: 'governed execution.',
     contactHref: '/en/contato',
-    primaryCta: 'Start on WhatsApp',
+    primaryCta: 'Message Paulo on WhatsApp',
     secondaryCta: 'Send email',
     navHead: 'Navigation',
     navLinks: [
       { label: 'Home', href: '/en' },
       { label: 'About', href: '/en/about' },
       { label: 'Work', href: '/en/atuacao' },
+      { label: 'Training', href: '/en/treinamentos' },
       { label: 'Proof', href: '/en/feitos' },
       { label: 'Ideas', href: '/en/blog' },
       { label: 'Contact', href: '/en/contato' },
@@ -90,7 +93,9 @@ const footerCopy: Record<HomeLang, {
       { label: 'AI Operating Model', href: '/en/atuacao#operating-model' },
       { label: 'ServiceNow & AI', href: '/en/atuacao#servicenow' },
       { label: 'AgentOps', href: '/en/atuacao#agentops' },
+      { label: 'Training', href: '/en/treinamentos' },
       { label: 'AI Search Index', href: '/ai-search' },
+      { label: 'Answer briefs', href: '/en/answers' },
       { label: 'Strategy', href: '/en/atuacao#lideranca' },
     ],
     productHead: 'Sites',
@@ -117,8 +122,8 @@ export default function SiteFooter() {
   const copy = footerCopy[lang]
   const whatsappHref = getWhatsAppHref(
     lang === 'pt'
-      ? 'Olá, Paulo. Encontrei seu site e gostaria de conversar.'
-      : 'Hi Paulo, I found your site and would like to talk.'
+      ? 'Olá, Paulo! Vim pelo seu site e gostaria de conversar.'
+      : 'Hi Paulo! I found your site and would like to talk.'
   )
 
   const scrollTop = () => {
@@ -129,7 +134,7 @@ export default function SiteFooter() {
   if (isImmersiveHomeRoute(pathname) || usesOwnAppChrome(pathname)) return null
 
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} ${pathname === '/paulo' ? styles.withFloatingNav : ''}`}>
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.top}>

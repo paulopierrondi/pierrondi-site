@@ -52,13 +52,67 @@
 .section ul {
   margin-top: 16px;
   padding-left: 22px;
+  list-style: disc;
   color: var(--color-body-strong);
   font-size: clamp(1rem, 1.35vw, 1.12rem);
   line-height: 1.65;
 }
 
+.section p a,
+.section li a,
+.faqItem p a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .section li + li {
   margin-top: 10px;
+}
+
+.tableWrap {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.table caption {
+  caption-side: bottom;
+  padding-top: 12px;
+  color: var(--color-body);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--color-hairline);
+  padding: 12px 14px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.table thead th {
+  background: var(--color-surface-card);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.table tbody th {
+  color: var(--color-ink);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--color-body-strong);
 }
 
 .faqItem {

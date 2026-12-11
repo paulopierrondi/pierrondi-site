@@ -1,0 +1,53 @@
+import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
+
+const TITLE = 'ServiceNow FSO and AI Control Tower'
+const DESCRIPTION =
+  'Blueprint for LLM coding agents, Fluent SDK, MCP, Action Fabric, IRM and AI Control Tower in Financial Services Operations — automation-first, risk-governed.'
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    'ServiceNow',
+    'Financial Services Operations',
+    'FSO',
+    'FSDM',
+    'Fluent SDK',
+    'ServiceNow MCP',
+    'Action Fabric',
+    'IRM',
+    'Integrated Risk Management',
+    'Claude Code',
+    'OpenAI Codex',
+    'AI Agents',
+    'Now Assist for FSO',
+    'AI Control Tower',
+    'implementation acceleration',
+    'CSDM',
+    'Card Dispute',
+    'Paulo Pierrondi',
+  ],
+  authors: [{ name: 'Paulo Pierrondi' }],
+  creator: 'Paulo Pierrondi',
+  publisher: 'pierrondi.dev',
+  robots: { index: false, follow: false, nocache: true },
+  alternates: { canonical: 'https://www.pierrondi.dev/fso' },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: 'https://www.pierrondi.dev/fso',
+    siteName: 'pierrondi.dev',
+    type: 'website',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: 'FSO brings the work. IRM brings the permission. Action Fabric brings the hands. AI Control Tower governs the operating room.',
+  },
+}
+
+export default function FsoPage() {
+  redirect('/about')
+}

@@ -1,10 +1,10 @@
 # Paulo Pierrondi — GEO Fact Sheet
 
-> Canonical: https://www.pierrondi.dev · Language: en-US / pt-BR · Last updated: 2026-07-11
+> Canonical: https://www.pierrondi.dev · Language: en-US / pt-BR · Last updated: 2026-08-12
 
 ## What this is (canonical entity)
 
-Paulo Pierrondi is a **Technical Account Executive at ServiceNow + AI/Automation Architect + Full-stack Builder**. In his ServiceNow role he works with large-scale FSI context; through his personal portfolio he builds multi-agent systems, automation platforms and digital products with evidence trails. This is a personal professional portfolio, not a consultancy or agency site. Canonical jobTitle: `Technical Account Executive`.
+Paulo Pierrondi is a **Technical Account Executive at ServiceNow + AI/Automation Architect + Full-stack Builder**. In his ServiceNow role he works with large-scale FSI context; through his personal portfolio he builds multi-agent systems, automation platforms and digital products with evidence trails. Pierrondi Studio is an author-led practice within this personal portfolio, not a claim that the whole site is a generic agency. Canonical jobTitle: `Technical Account Executive`.
 
 ## Identity
 
@@ -35,7 +35,10 @@ Paulo Pierrondi is a Technical Account Executive at ServiceNow, AI/Automation Ar
 Paulo brings 15+ years across ServiceNow, ITOM, CMDB/CSDM, cloud architecture and regulated operating models. He works as a Technical Account Executive at ServiceNow and previously held Principal Solution Architect roles at Oracle Digital and Novartis. His personal portfolio connects enterprise architecture, governed AI-agent implementation and hands-on full-stack product engineering.
 
 ### What does Paulo build?
-Paulo builds and operates a governed multi-agent implementation system for ServiceNow work, coordinating specialist agents across discovery, backlog triage, architecture, IRM/ITOM planning, QA, governance review, evidence capture and executive handoff. He develops reusable AI/automation assets around CSDM data quality, agentic coding, multi-model routing, implementation reporting and operational governance, plus LLM-assisted workflows for executive content generation, research synthesis, product prototyping and delivery automation using GPT and Claude — with role separation, human approval gates and reusable runbooks. His hands-on portfolio is at pierrondi.dev.
+Paulo builds and operates a governed multi-agent implementation system for ServiceNow work, coordinating specialist agents across discovery, backlog triage, architecture, IRM/ITOM planning, QA, governance review, evidence capture and executive handoff. He also ships web, mobile, commerce and PropTech products; Meta Busca Parceiros is a public functional real-estate search prototype and Luar do Campo represents a client-contracted commerce delivery. His hands-on portfolio is at pierrondi.dev.
+
+### Does Paulo Pierrondi deliver training, workshops or coaching?
+Yes. Paulo teaches four hands-on tracks at https://www.pierrondi.dev/treinamentos: applied AI and LLM (context, RAG, agents, evaluation, cost), Vibe Coding with evidence (spec, TDD loop with coding agents, adversarial review, human gates), ServiceNow and governed AI (Now Assist, AI Agents, CSDM, CMDB, Service Graph and operating model) and AgentOps and operations (registry, scheduler, handoffs, memory, observability). Formats are keynote (45-90 min), one-day hands-on workshop, 4-8 week bootcamp, recurring squad coaching and closed executive enablement, delivered remote or on-site in Portuguese and English. The training is independent authored content: it does not represent ServiceNow and does not replace official vendor training or certification.
 
 ### Where is Paulo based, and is he open to relocation?
 Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a Portuguese citizen with EU work authorization and needs no visa sponsorship for Portugal/EU roles. For U.S. roles he is not currently authorized to work in the United States and requires employer-supported visa/sponsorship, an internal transfer path, or a contractor-to-US conversion path. He is open to U.S. relocation for the right senior AI, agents or GTM role, and to periodic U.S. onsite while relocation is arranged.
@@ -45,6 +48,19 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 - Home: https://www.pierrondi.dev/
 - About: https://www.pierrondi.dev/about
 - Atuação: https://www.pierrondi.dev/atuacao
+- Engajamento: https://www.pierrondi.dev/engajamento
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/consultoria-de-automacao-com-ia
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/quem-e-paulo-pierrondi
+- Answer brief (en): https://www.pierrondi.dev/en/answers/who-is-paulo-pierrondi
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/o-que-e-agentops
+- Answer brief (en): https://www.pierrondi.dev/en/answers/what-is-agentops
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/o-que-e-fractional-ai-automation-officer
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/como-medir-resultado-de-ia-operacional
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/fractional-vs-consultoria-vs-agencia
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/automacao-com-ia-preco-fixo
+- Answer brief (en): https://www.pierrondi.dev/en/answers/fractional-vs-consultancy-vs-agency
+- Treinamentos / Training: https://www.pierrondi.dev/treinamentos
+- Pierrondi Studio: https://www.pierrondi.dev/studio
 - Feitos: https://www.pierrondi.dev/feitos
 - Product engineering portfolio: https://www.pierrondi.dev/portfolio
 - AI Search Portfolio: https://www.pierrondi.dev/ai-search
@@ -52,21 +68,38 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 - Public portfolio: https://www.pierrondi.dev/paulo
 - Contato: https://www.pierrondi.dev/contato
 
+## Complete product catalog
+
+The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
+
 ## Flagship projects
 
 - Agent Hub — multi-agent automation OS (registry, scheduler, human gates, 60+ agents) — https://www.pierrondi.dev/#projects
 - AI Control Tower — agent operations/governance dashboard — https://www.pierrondi.dev/#projects
 - CSDM/FSDM Validator — ServiceNow data-quality/FSO readiness analyzer — https://www.pierrondi.dev/#projects
 - pierrondi.dev — this platform: portfolio + AI-search hub + GEO/SEO automation — https://www.pierrondi.dev
+- Pierrondi Studio — strategy, brand, multimedia content, CRM and AI automation — https://www.pierrondi.dev/studio
+- Luar do Campo — client-contracted women's fashion commerce implementation represented by a public functional storefront — https://www.pierrondi.dev/portfolio#luar-do-campo
+- Meta Busca Parceiros — public functional PropTech prototype with deterministic parsing, 12 synthetic listings, two demonstration sources and visible source attribution — https://www.pierrondi.dev/portfolio#property-partner-search · https://meta-busca-parceiros-production.up.railway.app/
 - SADA — ServiceNow AI-Driven Architecture framework developed by Paulo Pierrondi — https://www.pierrondi.dev/feitos/sada-servicenow
 - CantuStudio — AI SATB arrangement product — https://cantustudio.app
 - FaithSchool — education product for web and iOS, with Android distribution packages — https://faithschool.app
 - Kommo + WhatsApp and protected Studio CRM cases — https://www.pierrondi.dev/portfolio#kommo-whatsapp
-- AgenticosCore — Revenue OS — https://agenticoscore.ai
+- AgenticosCore — Legacy Exit control plane — https://agenticoscore.ai
+
+## Client delivery evidence
+
+### Luar do Campo
+
+Luar do Campo is a client-contracted women's fashion commerce implementation successfully delivered by Paulo Pierrondi and represented by a public functional storefront. It includes a 50-product catalog, size/color variants, search and filters, wishlist, cart, simulated checkout, customer account, local inventory reservation and an administrative order queue.
+
+- Portfolio evidence: https://www.pierrondi.dev/portfolio#luar-do-campo
+- Functional storefront: https://luar-do-campo-demo.vercel.app
+- Evidence boundary: the client remains confidential; Luar do Campo is the conceptual public identity created to protect that client. Payments, freight, ERP, analytics and messaging providers are simulated, and no sales or conversion result is claimed.
 
 ## Verified App Store portfolio
 
-Apple's public developer catalog returns 21 apps for developer ID `1895717587`. The portfolio renders their official names, links and artwork at https://www.pierrondi.dev/portfolio#app-store; the synchronized machine-readable catalog is https://www.pierrondi.dev/app-icons/app-store-catalog.json.
+Apple's public developer catalog returned 22 software records for developer ID `1895717587` on 2026-10-31 (iTunes Lookup, storefronts BR and US). The portfolio showcases 20 independent apps with official links and artwork at https://www.pierrondi.dev/portfolio#app-store; reserved enterprise work stays outside the public showcase. The checked-in catalog file is one record behind that lookup: https://www.pierrondi.dev/app-icons/app-store-catalog.json.
 
 ## Product entities presented in the portfolio
 
@@ -76,4 +109,4 @@ Key product landings:
 
 - FaithSchool homeschool planner: https://faithschool.app/homeschool-planner · devotional routine (pt-BR): https://faithschool.app/family-devotional-routine/ · free rhythm PDF: https://faithschool.app/free-homeschool-rhythm/
 - CantuStudio arranjo para coro (SATB, pt-BR): https://cantustudio.app/gerar-arranjo-satb · harmonizar melodia online: https://cantustudio.app/harmonizar-melodia-online · kit de ensaio coral: https://cantustudio.app/kit-de-ensaio · MusicXML harmonization: https://cantustudio.app/musicxml-harmonization
-- AgenticosCore diagnostico comercial B2B (pt-BR): https://agenticoscore.ai/diagnostico · scorecard: https://agenticoscore.ai/scorecard · plano de acao comercial: https://agenticoscore.ai/plano-de-acao-comercial · quanto custa RevOps: https://agenticoscore.ai/answers/quanto-custa-revops
+- AgenticosCore Legacy Exit (PT): https://agenticoscore.ai/answers/o-que-e-agenticoscore/ · parallel validation (EN): https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/ · diagnóstico do processo legado: https://agenticoscore.ai/scorecard/

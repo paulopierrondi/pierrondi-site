@@ -17,6 +17,41 @@ const localizedRoutes: Record<string, Record<HomeLang, string>> = {
   '/en/about': { pt: '/about', en: '/en/about' },
   '/atuacao': { pt: '/atuacao', en: '/en/atuacao' },
   '/en/atuacao': { pt: '/atuacao', en: '/en/atuacao' },
+  '/engajamento': { pt: '/engajamento', en: '/en/engajamento' },
+  '/en/engajamento': { pt: '/engajamento', en: '/en/engajamento' },
+  '/treinamentos': { pt: '/treinamentos', en: '/en/treinamentos' },
+  '/en/treinamentos': { pt: '/treinamentos', en: '/en/treinamentos' },
+  '/answers/quem-e-paulo-pierrondi': {
+    pt: '/answers/quem-e-paulo-pierrondi',
+    en: '/en/answers/who-is-paulo-pierrondi',
+  },
+  '/en/answers/who-is-paulo-pierrondi': {
+    pt: '/answers/quem-e-paulo-pierrondi',
+    en: '/en/answers/who-is-paulo-pierrondi',
+  },
+  '/answers/o-que-e-agentops': {
+    pt: '/answers/o-que-e-agentops',
+    en: '/en/answers/what-is-agentops',
+  },
+  '/en/answers/what-is-agentops': {
+    pt: '/answers/o-que-e-agentops',
+    en: '/en/answers/what-is-agentops',
+  },
+  '/answers/fractional-vs-consultoria-vs-agencia': {
+    pt: '/answers/fractional-vs-consultoria-vs-agencia',
+    en: '/en/answers/fractional-vs-consultancy-vs-agency',
+  },
+  '/en/answers/fractional-vs-consultancy-vs-agency': {
+    pt: '/answers/fractional-vs-consultoria-vs-agencia',
+    en: '/en/answers/fractional-vs-consultancy-vs-agency',
+  },
+  // /answers 308s to /ai-search. That portfolio is English, and /en/answers
+  // is a separate English index, so the picker must not send either path
+  // to the redirect or invent a pt-BR pair between them.
+  '/answers': { pt: '/ai-search', en: '/ai-search' },
+  '/en/answers': { pt: '/en/answers', en: '/en/answers' },
+  '/studio': { pt: '/studio', en: '/en/studio' },
+  '/en/studio': { pt: '/studio', en: '/en/studio' },
   '/contato': { pt: '/contato', en: '/en/contato' },
   '/en/contato': { pt: '/contato', en: '/en/contato' },
   '/blog': { pt: '/blog', en: '/en/blog' },
@@ -33,6 +68,8 @@ const localizedRoutes: Record<string, Record<HomeLang, string>> = {
 
 const languageSwitcherHiddenPrefixes = [
   '/ai-search',
+  '/answers',
+  '/en/answers',
   '/apps',
   '/bradesco-26',
   '/citations',
@@ -40,6 +77,7 @@ const languageSwitcherHiddenPrefixes = [
   '/design',
   '/fso',
   '/itau',
+  '/kommo',
   '/obrigado',
   '/paulo',
   '/whypaulo',
@@ -49,6 +87,13 @@ const languageSwitcherHiddenPrefixes = [
 
 export function getCurrentLanguage(pathname: string): HomeLang {
   if (pathname === '/en' || pathname.startsWith('/en/')) return 'en'
+  if (
+    pathname === '/ai-search' ||
+    pathname === '/answers' ||
+    pathname === '/citations'
+  ) {
+    return 'en'
+  }
   if (pathname === '/privacy' || pathname === '/terms') return 'en'
   if (pathname === '/fso' || pathname.startsWith('/fso/')) return 'en'
   if (pathname === '/apps' || pathname.startsWith('/apps/')) return 'en'
@@ -60,7 +105,12 @@ export function shouldHideLanguageSwitcher(pathname: string) {
   // Article details are canonical PT only; the /en/blog/:slug shape 308s here.
   // Do not present a language choice that immediately returns the visitor to
   // the same article.
-  if (normalizedPath.startsWith('/blog/')) return true
+  if (
+    normalizedPath.startsWith('/blog/') ||
+    normalizedPath.startsWith('/feitos/')
+  ) {
+    return true
+  }
 
   return languageSwitcherHiddenPrefixes.some(
     (prefix) =>

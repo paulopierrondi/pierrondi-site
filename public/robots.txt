@@ -2,9 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /automacoes
-Disallow: /studio
 Disallow: /studio/
-Disallow: /login
 Disallow: /login-v2
 Disallow: /obrigado
 Disallow: /ai-command-center
@@ -15,7 +13,6 @@ Disallow: /itau
 Disallow: /lp/
 Disallow: /portal/
 Disallow: /share/
-Disallow: /whypaulo
 
 # Allow answer-engine crawlers to discover the public GEO layer while preserving
 # the same private-route exclusions used for general crawlers. Google-Extended
@@ -34,9 +31,7 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
 Disallow: /automacoes
-Disallow: /studio
 Disallow: /studio/
-Disallow: /login
 Disallow: /login-v2
 Disallow: /obrigado
 Disallow: /ai-command-center
@@ -47,7 +42,6 @@ Disallow: /itau
 Disallow: /lp/
 Disallow: /portal/
 Disallow: /share/
-Disallow: /whypaulo
 
 # Block training crawlers. User-triggered discovery crawlers follow the public rules above.
 User-agent: GPTBot

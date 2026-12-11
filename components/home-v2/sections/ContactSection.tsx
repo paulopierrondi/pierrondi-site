@@ -15,42 +15,46 @@ export default function ContactSection({ lang }: SectionProps) {
   const copy = COPY[lang].contact
   const whatsapp = lang === 'pt'
     ? {
-        kicker: 'Canal mais direto',
-        action: 'Abrir conversa no WhatsApp',
-        detail: 'Para começar uma conversa agora',
-        href: getWhatsAppHref('Olá, Paulo. Encontrei seu site e gostaria de conversar sobre IA, produtos ou sistemas.'),
+        kicker: 'Engajamento fractional',
+        action: 'Trazer um fluxo manual',
+        detail: 'Vira automação mensurável',
+        href: getWhatsAppHref(
+          'Olá, Paulo! Vim pela home. Quero transformar este processo manual em automação mensurável, no engajamento fractional: ',
+        ),
       }
     : {
-        kicker: 'Most direct channel',
-        action: 'Start a WhatsApp conversation',
-        detail: 'To start a conversation now',
-        href: getWhatsAppHref('Hi Paulo, I found your site and would like to discuss AI, products, or operating systems.'),
+        kicker: 'Fractional engagement',
+        action: 'Bring one manual workflow',
+        detail: 'Turned into a measurable automation',
+        href: getWhatsAppHref(
+          'Hi Paulo! I came from the home page. I want this manual process turned into a measurable automation, as a fractional engagement: ',
+        ),
       }
   const containerRef = useRef<HTMLElement>(null)
   const prefersReducedMotion = useHydratedReducedMotion()
-  const isInView = useInView(containerRef, { margin: '-20% 0px', once: false })
+  const isInView = useInView(containerRef, { margin: '-12% 0px', once: true })
 
   const [formStatus, setFormStatus] = useState<FormStatus>('idle')
 
   const baseVariants: Variants = {
-    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 24 },
+    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 14 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: prefersReducedMotion ? 0.1 : 0.6,
+        duration: prefersReducedMotion ? 0.1 : 0.45,
         ease: [0.16, 1, 0.3, 1],
       },
     },
   }
 
   const formVariants: Variants = {
-    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 40 },
+    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: prefersReducedMotion ? 0.1 : 0.7,
+        duration: prefersReducedMotion ? 0.1 : 0.5,
         ease: [0.16, 1, 0.3, 1],
       },
     },
@@ -129,7 +133,6 @@ export default function ContactSection({ lang }: SectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               variants={baseVariants}
-              onClick={() => trackEvent('Contact_WhatsApp_Clicked', { source: 'home_v2', language: lang })}
             >
               <span className={styles.whatsappHeader}>
                 <span>{whatsapp.kicker}</span>
@@ -298,7 +301,10 @@ export default function ContactSection({ lang }: SectionProps) {
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <span className={styles.footerLine}>{copy.footer.line}</span>
-          <nav className={styles.footerNav} aria-label="Footer navigation">
+          <nav
+            className={styles.footerNav}
+            aria-label={lang === 'pt' ? 'Navegação do rodapé' : 'Footer navigation'}
+          >
             {copy.footer.nav.map((item) => (
               <a key={item.href} className={styles.footerNavLink} href={item.href}>
                 {item.label}

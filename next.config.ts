@@ -44,6 +44,10 @@ const CANONICAL_REDIRECTS = [
   { source: '/agentes', destination: '/feitos', permanent: true },
   { source: '/app-store-connect', destination: '/atuacao', permanent: true },
   { source: '/app', destination: '/portfolio', permanent: true },
+  // /apps now serves the static product/support directory (AGE-4006).
+  { source: '/en/apps', destination: '/en/portfolio', permanent: true },
+  { source: '/portifolio', destination: '/portfolio', permanent: true },
+  { source: '/en/portifolio', destination: '/en/portfolio', permanent: true },
   { source: '/login', destination: '/crm/login', permanent: true },
   { source: '/sobre', destination: '/about', permanent: true },
   { source: '/whypaulo', destination: '/about', permanent: true },
@@ -51,9 +55,41 @@ const CANONICAL_REDIRECTS = [
   { source: '/servicos', destination: '/atuacao', permanent: true },
   { source: '/services', destination: '/atuacao', permanent: true },
   { source: '/contact', destination: '/contato', permanent: true },
+  { source: '/answers', destination: '/ai-search', permanent: true },
+  { source: '/citations', destination: '/ai-search', permanent: true },
   { source: '/ai-search-portfolio', destination: '/ai-search', permanent: true },
   { source: '/en/ai-search-portfolio', destination: '/ai-search', permanent: true },
   { source: '/en/ai-search', destination: '/ai-search', permanent: true },
+  { source: '/en/citations', destination: '/ai-search', permanent: true },
+  { source: '/en/sobre', destination: '/en/about', permanent: true },
+  { source: '/pt', destination: '/', permanent: true },
+  { source: '/es', destination: '/', permanent: true },
+  { source: '/pt/privacy', destination: '/privacidade', permanent: true },
+  { source: '/es/privacy', destination: '/privacy', permanent: true },
+  { source: '/en/privacy', destination: '/privacy', permanent: true },
+  { source: '/pt/terms', destination: '/termos', permanent: true },
+  { source: '/es/terms', destination: '/terms', permanent: true },
+  { source: '/en/terms', destination: '/terms', permanent: true },
+  { source: '/cookies', destination: '/privacy', permanent: true },
+  { source: '/pt/cookies', destination: '/privacidade', permanent: true },
+  { source: '/es/cookies', destination: '/privacy', permanent: true },
+  { source: '/en/cookies', destination: '/privacy', permanent: true },
+  { source: '/pt/login', destination: '/crm/login', permanent: true },
+  { source: '/es/login', destination: '/crm/login', permanent: true },
+  { source: '/en/login', destination: '/crm/login', permanent: true },
+  // Filesystem redirect pages are too late for first-visit geo routing: an EN
+  // visitor would otherwise be prefixed to a nonexistent /en/<legacy> path.
+  { source: '/bio', destination: '/about', permanent: true },
+  { source: '/precos', destination: '/atuacao', permanent: true },
+  { source: '/ideias', destination: '/blog', permanent: true },
+  { source: '/quiz', destination: '/atuacao', permanent: true },
+  { source: '/produto-digital', destination: '/atuacao', permanent: true },
+  { source: '/calculadora', destination: '/atuacao', permanent: true },
+  { source: '/marketing-os', destination: '/atuacao', permanent: true },
+  { source: '/marketing-os/demo', destination: '/atuacao', permanent: true },
+  { source: '/marketing-os/numeros', destination: '/atuacao', permanent: true },
+  { source: '/faq', destination: '/contato', permanent: true },
+  { source: '/tech-partner', destination: '/atuacao', permanent: true },
   { source: '/sitemap_index.xml', destination: '/sitemap.xml', permanent: true },
   { source: '/sitemap-index.xml', destination: '/sitemap.xml', permanent: true },
   // App-slug aliases -> their App Store canonical slug (verified against each
@@ -79,7 +115,6 @@ const EN_LOCALE_SLUG_REDIRECTS = [
   { source: '/en/feitos/:slug', destination: '/feitos/:slug', permanent: true },
   { source: '/en/apps/:slug', destination: '/apps/:slug', permanent: true },
   { source: '/en/apps/:slug/:doc', destination: '/apps/:slug/:doc', permanent: true },
-  { source: '/en/citations', destination: '/citations', permanent: true },
   { source: '/en/crm', destination: '/crm', permanent: true },
   { source: '/en/crm/login', destination: '/crm/login', permanent: true },
   // A imagem OG e uma so (/og, absoluta nas metas de todas as paginas);
@@ -109,6 +144,7 @@ const HOST_REDIRECTS = [
 const nextConfig: NextConfig = {
   serverExternalPackages: ['ffmpeg-static', 'ffprobe-static'],
   experimental: {
+    globalNotFound: true,
     optimizePackageImports: ['lucide-react', 'framer-motion', '@base-ui/react'],
   },
   // CI runs `tsc --noEmit` and `eslint` as separate steps. Next 16 already
@@ -121,6 +157,14 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: '/portfolio',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, s-maxage=300, stale-while-revalidate=60' }],
+      },
+      {
+        source: '/en/portfolio',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, s-maxage=300, stale-while-revalidate=60' }],
+      },
       {
         source: '/bradesco-26',
         headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0, must-revalidate' }],
@@ -136,20 +180,20 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
-          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=(self)' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
           {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io",
+              "script-src 'self' 'unsafe-inline' https://plausible.io https://www.googletagmanager.com",
               "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
               "font-src 'self' fonts.gstatic.com",
-              "img-src 'self' data: blob:",
+              "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com",
               "media-src 'self' blob:",
               // localhost / 127.0.0.1 allowed so the Studio (browser) can talk
               // to the local-agent (pierrondi-local-agent) on the user's Mac.
               // The local-agent itself enforces token + Origin allowlist.
-              "connect-src 'self' formspree.io https://plausible.io *.sentry.io http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*",
+              "connect-src 'self' formspree.io https://plausible.io *.sentry.io https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*",
               "frame-src 'self'",
             ].join('; '),
           },
