@@ -25,6 +25,11 @@ export interface TreinamentosCopy {
     lead: string
     chips: string[]
   }
+  faq: {
+    eyebrow: string
+    title: string
+    items: Array<{ question: string; answer: string }>
+  }
   thesis: {
     eyebrow: string
     title: string
@@ -62,8 +67,29 @@ export const TREINAMENTOS_COPY: Record<HomeLang, TreinamentosCopy> = {
   pt: {
     header: {
       eyebrow: 'TREINAMENTOS',
-      lead: 'Formação prática em IA aplicada, engenharia com agentes, ServiceNow e Vibe Coding. O critério não é conteúdo entregue — é capacidade instalada: no fim, o time executa com contexto, gate e evidência, em direção a resultado e automações mensuráveis, não horas soltas.',
+      lead: 'Formação prática e sob medida em ServiceNow: CSDM, CMDB e Service Graph como fundação para Now Assist e AI Agents, junto com IA aplicada, Vibe Coding e AgentOps. O critério não é conteúdo entregue — é capacidade instalada: no fim, o time executa com contexto, gate e evidência, em direção a resultado e automações mensuráveis, não horas soltas.',
       chips: ['IA & LLM', 'Vibe Coding', 'ServiceNow', 'AgentOps', 'Resultado mensurável', 'Liderança'],
+    },
+    faq: {
+      eyebrow: 'Resposta direta',
+      title: 'Formação em ServiceNow e CSDM',
+      items: [
+        {
+          question: 'A formação de ServiceNow inclui CSDM?',
+          answer:
+            'Sim. A trilha ServiceNow & IA Governada trata CSDM, CMDB e Service Graph como fundação de contexto para Now Assist e AI Agents, com governança, permissão, exceção e trilha de auditoria. O exercício usa o problema do time.',
+        },
+        {
+          question: 'O treinamento de ServiceNow é sob medida?',
+          answer:
+            'Sim. Há quatro trilhas e cinco formatos: keynote de 45–90 min, workshop hands-on de 1 dia, bootcamp de 4–8 semanas, coaching de squad e enablement executivo. A profundidade muda; o critério de saída é capacidade instalada.',
+        },
+        {
+          question: 'Essa formação substitui a certificação oficial da ServiceNow?',
+          answer:
+            'Não. O conteúdo é autoral e independente. Não representa a ServiceNow e não substitui treinamento ou certificação oficial do fabricante. Esta página não publica preço.',
+        },
+      ],
     },
     thesis: {
       eyebrow: 'Por que treinar agora',
@@ -203,8 +229,29 @@ export const TREINAMENTOS_COPY: Record<HomeLang, TreinamentosCopy> = {
   en: {
     header: {
       eyebrow: 'TRAINING',
-      lead: 'Hands-on training in applied AI, agent-assisted engineering, ServiceNow and Vibe Coding. The bar is not content delivered — it is capability installed: by the end, the team ships with context, gates and evidence, toward measurable outcomes and automations, not loose hours.',
+      lead: 'Hands-on, team-specific ServiceNow training: CSDM, CMDB and Service Graph as the foundation for Now Assist and AI Agents, plus applied AI, Vibe Coding and AgentOps. The bar is not content delivered — it is capability installed: by the end, the team ships with context, gates and evidence, toward measurable outcomes and automations, not loose hours.',
       chips: ['AI & LLM', 'Vibe Coding', 'ServiceNow', 'AgentOps', 'Measurable outcomes', 'Leadership'],
+    },
+    faq: {
+      eyebrow: 'Direct answer',
+      title: 'ServiceNow and CSDM training',
+      items: [
+        {
+          question: 'Does the ServiceNow training include CSDM?',
+          answer:
+            'Yes. The ServiceNow & Governed AI track treats CSDM, CMDB and Service Graph as the context foundation for Now Assist and AI Agents, with governance, permissioning, exceptions and an audit trail. The exercise uses the team’s own problem.',
+        },
+        {
+          question: 'Is the ServiceNow training tailored to the team?',
+          answer:
+            'Yes. There are four tracks and five formats: a 45–90 min keynote, a 1-day hands-on workshop, a 4–8 week bootcamp, squad coaching and executive enablement. Depth changes; the exit criterion is installed capability.',
+        },
+        {
+          question: 'Does this replace official ServiceNow certification?',
+          answer:
+            'No. The content is independent and authored here. It does not represent ServiceNow and does not replace official vendor training or certification. This page publishes no price.',
+        },
+      ],
     },
     thesis: {
       eyebrow: 'Why train now',
