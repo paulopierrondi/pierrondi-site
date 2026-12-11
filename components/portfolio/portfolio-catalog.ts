@@ -198,6 +198,13 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     status: localized('Produto multiplataforma publicado', 'Published multi-platform product'), technologies: ['Next.js', 'Python', 'MusicXML', 'Swift'], href: 'https://cantustudio.app/gerar-arranjo-satb', external: true, cta: localized('Abrir CantuStudio', 'Open CantuStudio'),
   }),
   item({
+    // O botão baixa o DMG pela rota do site (lib/downloads.ts); a versão publicada muda só lá.
+    id: 'deixa', name: 'Deixa', shortCode: 'DX', category: 'products-saas', featured: true, recent: true, evidence: 'public-url',
+    summary: localized('App macOS para reuniões: transcreve no próprio Mac e, se você ligar a IA, sugere respostas durante a conversa.', 'macOS meeting app: transcribes on your own Mac and, when you turn AI on, suggests answers during the conversation.'),
+    proof: localized('DMG assinado (Developer ID) e notarizado pela Apple; o Whisper Large v3 Turbo roda no Mac, sem conta para transcrever.', 'Apple-notarized DMG signed with Developer ID; Whisper Large v3 Turbo runs on the Mac, with no account needed to transcribe.'),
+    status: localized('Mac Apple Silicon · macOS 15+', 'Apple Silicon Mac · macOS 15+'), technologies: ['Swift', 'ScreenCaptureKit', 'Whisper', 'Node.js'], href: '/downloads/deixa', cta: localized('Baixar para Mac', 'Download for Mac'),
+  }),
+  item({
     id: 'faithschool', name: 'FaithSchool', shortCode: 'FS', category: 'products-saas', featured: true,
     summary: localized('Planejamento homeschool, frequência, horas, materiais, notas e registros familiares.', 'Homeschool planning, attendance, hours, materials, grades, and family records.'),
     proof: localized('Produto web e app publicado para iPhone e iPad, com base compartilhada para mobile.', 'Web product and published iPhone/iPad app with a shared mobile codebase.'),
