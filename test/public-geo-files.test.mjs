@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { PORTFOLIO_CATALOG } from '../components/portfolio/portfolio-catalog.ts'
 
 const llmsText = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8')
 const llmsFullText = await readFile(new URL('../public/llms-full.txt', import.meta.url), 'utf8')
@@ -8,7 +9,7 @@ const geoText = await readFile(new URL('../public/geo.md', import.meta.url), 'ut
 const answersJson = JSON.parse(await readFile(new URL('../public/answers.json', import.meta.url), 'utf8'))
 const robotsText = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
 const aiSearchPage = await readFile(
-  new URL('../app/ai-search/page.tsx', import.meta.url),
+  new URL('../app/(en)/ai-search/page.tsx', import.meta.url),
   'utf8',
 )
 
@@ -35,28 +36,30 @@ test('pierrondi GEO files expose the product portfolio graph', () => {
   assert.ok(answersJson.ownedSiteGraph.length >= 3)
   assert.deepEqual(answersJson.portfolioCatalog, {
     canonicalUrl: 'https://www.pierrondi.dev/portfolio',
-    publicEntryCount: 77,
+    publicEntryCount: PORTFOLIO_CATALOG.length,
     categoryCount: 8,
     independentAppShowcaseCount: 20,
     multiLlmLaneCount: 6,
     scope: 'Distinct public-safe catalog entries typed by kind, evidence and visibility. Aliases, maintenance branches and reserved client or enterprise work are consolidated or excluded.',
   })
   for (const body of [llmsText, llmsFullText, geoText]) {
-    assert.match(body, /77 distinct public-safe catalog entries/)
+    assert.match(body, new RegExp(`${PORTFOLIO_CATALOG.length} distinct public-safe catalog entries`))
     assert.match(body, /six-lane Multi-LLM operating system/)
   }
 })
 
 test('machine-readable portfolio preserves the source count and exposes the 20-app independent showcase', () => {
   assert.equal(answersJson.appStorePortfolio.developerId, '1895717587')
-  assert.equal(answersJson.appStorePortfolio.verifiedCount, 21)
+  assert.equal(answersJson.appStorePortfolio.verifiedCount, 22)
   assert.equal(answersJson.appStorePortfolio.publicShowcaseCount, 20)
   assert.equal(answersJson.appsPortfolio.length, 20)
   assert.ok(answersJson.appsPortfolio.every((app) => app.appStoreUrl && app.image))
   assert.equal(answersJson.appsPortfolio.some((app) => app.name === 'SuperApp ServiceNow'), false)
   for (const body of [llmsText, llmsFullText, geoText]) {
-    assert.match(body, /21 records/)
+    assert.match(body, /22 software records/)
     assert.match(body, /20 independent apps/)
+    assert.doesNotMatch(body, /quanto-custa-revops/)
+    assert.doesNotMatch(body, /plano-de-acao-comercial/)
   }
 })
 
@@ -160,7 +163,7 @@ test('product answer-brief citations are identical across hub page, llms.txt and
   const llms = answerSlugSets(llmsText)
   const answers = answerSlugSets(JSON.stringify(answersJson))
 
-  for (const host of PRODUCT_HOSTS) {
+  for (const host of PRODUCT_HOSTS.filter((host) => host !== 'agenticoscore.ai')) {
     const pageSlugs = [...page[host]].sort()
     const llmsSlugs = [...llms[host]].sort()
     const answersSlugs = [...answers[host]].sort()
@@ -168,6 +171,35 @@ test('product answer-brief citations are identical across hub page, llms.txt and
     assert.deepEqual(llmsSlugs, pageSlugs, `llms.txt answer briefs for ${host} must match the hub page`)
     assert.deepEqual(answersSlugs, pageSlugs, `answers.json answer briefs for ${host} must match the hub page`)
   }
+
+  // Retired AgenticosCore RevOps URLs 301 to the answers hub or /scorecard/.
+  const retired = [
+    '/answers/quanto-custa-revops',
+    '/answers/b2b-sales-ready-for-ads',
+    '/plano-de-acao-comercial',
+    'agenticoscore.ai/diagnostico',
+    'agenticoscore.ai/scorecard"',
+    "agenticoscore.ai/scorecard'",
+  ]
+  for (const body of [aiSearchPage, llmsText, JSON.stringify(answersJson)]) {
+    assert.match(body, /https:\/\/agenticoscore\.ai\/answers\//)
+    assert.match(body, /https:\/\/agenticoscore\.ai\/scorecard\//)
+    for (const path of retired) assert.doesNotMatch(body, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+  }
+})
+
+test('AgenticosCore discovery directs PT and EN to current Legacy Exit sources', () => {
+  const currentSources = [
+    'https://agenticoscore.ai/answers/o-que-e-agenticoscore/',
+    'https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/',
+  ]
+  for (const body of [aiSearchPage, llmsText, llmsFullText, geoText, JSON.stringify(answersJson)]) {
+    for (const source of currentSources) assert.ok(body.includes(source), source)
+    assert.doesNotMatch(body, /Action Plan Starter|AgenticosCore — Revenue OS/)
+  }
+  const project = answersJson.projectGraph.find(({ name }) => name === 'AgenticosCore')
+  assert.equal(project?.category, 'Legacy Exit control plane')
+  assert.equal(project?.url, 'https://agenticoscore.ai/')
 })
 
 test('robots allows answer-engine retrieval while preserving private route blocks', () => {

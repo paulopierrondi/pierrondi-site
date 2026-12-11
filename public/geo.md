@@ -49,6 +49,7 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 - About: https://www.pierrondi.dev/about
 - Atuação: https://www.pierrondi.dev/atuacao
 - Engajamento: https://www.pierrondi.dev/engajamento
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/consultoria-de-automacao-com-ia
 - Answer brief (pt-BR): https://www.pierrondi.dev/answers/quem-e-paulo-pierrondi
 - Answer brief (en): https://www.pierrondi.dev/en/answers/who-is-paulo-pierrondi
 - Answer brief (pt-BR): https://www.pierrondi.dev/answers/o-que-e-agentops
@@ -56,6 +57,8 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 - Answer brief (pt-BR): https://www.pierrondi.dev/answers/o-que-e-fractional-ai-automation-officer
 - Answer brief (pt-BR): https://www.pierrondi.dev/answers/como-medir-resultado-de-ia-operacional
 - Answer brief (pt-BR): https://www.pierrondi.dev/answers/fractional-vs-consultoria-vs-agencia
+- Answer brief (pt-BR): https://www.pierrondi.dev/answers/automacao-com-ia-preco-fixo
+- Answer brief (en): https://www.pierrondi.dev/en/answers/fractional-vs-consultancy-vs-agency
 - Treinamentos / Training: https://www.pierrondi.dev/treinamentos
 - Pierrondi Studio: https://www.pierrondi.dev/studio
 - Feitos: https://www.pierrondi.dev/feitos
@@ -67,7 +70,7 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 
 ## Complete product catalog
 
-The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
+The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
 
 ## Flagship projects
 
@@ -82,7 +85,7 @@ The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 dist
 - CantuStudio — AI SATB arrangement product — https://cantustudio.app
 - FaithSchool — education product for web and iOS, with Android distribution packages — https://faithschool.app
 - Kommo + WhatsApp and protected Studio CRM cases — https://www.pierrondi.dev/portfolio#kommo-whatsapp
-- AgenticosCore — Revenue OS — https://agenticoscore.ai
+- AgenticosCore — Legacy Exit control plane — https://agenticoscore.ai
 
 ## Client delivery evidence
 
@@ -96,7 +99,7 @@ Luar do Campo is a client-contracted women's fashion commerce implementation suc
 
 ## Verified App Store portfolio
 
-Apple's public developer catalog returns 21 records for developer ID `1895717587`. The portfolio showcases 20 independent apps with official links and artwork at https://www.pierrondi.dev/portfolio#app-store; reserved enterprise work stays outside the public showcase. The synchronized source catalog is https://www.pierrondi.dev/app-icons/app-store-catalog.json.
+Apple's public developer catalog returned 22 software records for developer ID `1895717587` on 2026-10-31 (iTunes Lookup, storefronts BR and US). The portfolio showcases 20 independent apps with official links and artwork at https://www.pierrondi.dev/portfolio#app-store; reserved enterprise work stays outside the public showcase. The checked-in catalog file is one record behind that lookup: https://www.pierrondi.dev/app-icons/app-store-catalog.json.
 
 ## Product entities presented in the portfolio
 
@@ -106,4 +109,4 @@ Key product landings:
 
 - FaithSchool homeschool planner: https://faithschool.app/homeschool-planner · devotional routine (pt-BR): https://faithschool.app/family-devotional-routine/ · free rhythm PDF: https://faithschool.app/free-homeschool-rhythm/
 - CantuStudio arranjo para coro (SATB, pt-BR): https://cantustudio.app/gerar-arranjo-satb · harmonizar melodia online: https://cantustudio.app/harmonizar-melodia-online · kit de ensaio coral: https://cantustudio.app/kit-de-ensaio · MusicXML harmonization: https://cantustudio.app/musicxml-harmonization
-- AgenticosCore diagnostico comercial B2B (pt-BR): https://agenticoscore.ai/diagnostico · scorecard: https://agenticoscore.ai/scorecard · plano de acao comercial: https://agenticoscore.ai/plano-de-acao-comercial · quanto custa RevOps: https://agenticoscore.ai/answers/quanto-custa-revops
+- AgenticosCore Legacy Exit (PT): https://agenticoscore.ai/answers/o-que-e-agenticoscore/ · parallel validation (EN): https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/ · diagnóstico do processo legado: https://agenticoscore.ai/scorecard/
