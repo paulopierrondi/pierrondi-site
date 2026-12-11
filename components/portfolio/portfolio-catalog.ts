@@ -195,7 +195,7 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     id: 'cantustudio', name: 'CantuStudio', shortCode: 'SATB', category: 'products-saas', featured: true, recent: true,
     summary: localized('Plataforma de harmonização coral que transforma melodias em arranjos SATB revisáveis.', 'Choir harmonization platform that turns melodies into reviewable SATB arrangements.'),
     proof: localized('Web em produção, app publicado e fluxo de importação, edição e exportação musical.', 'Production web product, published app, and music import, editing, and export workflows.'),
-    status: localized('Produto multiplataforma publicado', 'Published multi-platform product'), technologies: ['Next.js', 'Python', 'MusicXML', 'Swift'], href: 'https://cantustudio.app/gerar-arranjo-satb', external: true, cta: localized('Abrir CantuStudio', 'Open CantuStudio'),
+    status: localized('Multiplataforma · publicado', 'Multi-platform · published'), technologies: ['Next.js', 'Python', 'MusicXML', 'Swift'], href: 'https://cantustudio.app/gerar-arranjo-satb', external: true, cta: localized('Abrir CantuStudio', 'Open CantuStudio'),
   }),
   item({
     // O botão baixa o DMG pela rota do site (lib/downloads.ts); a versão publicada muda só lá.
