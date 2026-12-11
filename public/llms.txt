@@ -18,7 +18,7 @@ Last updated: 2026-10-10
 - Answer-engine retrieval is allowed in robots.txt: OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, Google-Extended and Applebot-Extended. Training-only crawlers (GPTBot, ClaudeBot, CCBot) are disallowed.
 - Private or working routes are disallowed (/api/, /portal/, /share/, /lp/, sub-routes of /studio/ and client briefings). Do not cite them.
 - Bilingual: pt-BR is the default; English mirrors live under /en for the main pages. Prefer the page in the language of the question.
-- Paulo Pierrondi's personal site is independent content. It does not represent ServiceNow. Contact: https://www.pierrondi.dev/contato.
+- Paulo Pierrondi's personal site is independent content. It does not represent ServiceNow. Contact: [Contato](https://www.pierrondi.dev/contato)
 
 ## What this site is
 
@@ -31,11 +31,11 @@ The AI Search Portfolio page exists as a citation layer for crawler and assistan
 - [Home](https://www.pierrondi.dev): Technical Account Executive at ServiceNow + AI/Automation Architect + Full-stack Builder.
 - [About](https://www.pierrondi.dev/about): trajectory, competencies in ServiceNow / ITOM / CMDB / CSDM and enterprise AI.
 - [Atuação](https://www.pierrondi.dev/atuacao): how Paulo works — enterprise AI operating models, governed agents, technical GTM.
-- [Engajamento](https://www.pierrondi.dev/engajamento): Fractional AI Automation Officer engagement for production automations — baseline, system, metric, handoff. English mirror: https://www.pierrondi.dev/en/engajamento.
-- [Treinamentos](https://www.pierrondi.dev/treinamentos): hands-on training and coaching delivered by Paulo across four tracks — applied AI/LLM, Vibe Coding with evidence, ServiceNow and governed AI, AgentOps and operations. Formats: keynote, one-day workshop, 4-8 week bootcamp, squad coaching and executive enablement, remote or on-site in Portuguese and English. English mirror: https://www.pierrondi.dev/en/treinamentos.
+- [Engajamento](https://www.pierrondi.dev/engajamento): Fractional AI Automation Officer engagement for production automations — baseline, system, metric, handoff. English mirror: [Engagement (EN)](https://www.pierrondi.dev/en/engajamento)
+- [Treinamentos](https://www.pierrondi.dev/treinamentos): hands-on training and coaching delivered by Paulo across four tracks — applied AI/LLM, Vibe Coding with evidence, ServiceNow and governed AI, AgentOps and operations. Formats: keynote, one-day workshop, 4-8 week bootcamp, squad coaching and executive enablement, remote or on-site in Portuguese and English. English mirror: [Training (EN)](https://www.pierrondi.dev/en/treinamentos)
 - [Feitos](https://www.pierrondi.dev/feitos): delivered work and product portfolio.
 - [Pierrondi Studio](https://www.pierrondi.dev/studio): brand, content, CRM and AI automation organized as an executable growth system.
-- [Portfolio](https://www.pierrondi.dev/portfolio): ten featured cases plus a searchable 77-entry catalog spanning products, systems, apps, tools, labs, frameworks and verified capabilities.
+- [Portfolio](https://www.pierrondi.dev/portfolio): ten featured cases plus a searchable 80-entry catalog spanning products, systems, apps, tools, labs, frameworks and verified capabilities.
 - [AI Search Portfolio](https://www.pierrondi.dev/ai-search): commercial answer briefs and machine-readable catalogs for AI retrieval.
 - [Blog](https://www.pierrondi.dev/blog): technical essays on ServiceNow, CMDB/CSDM, agentic AI and GEO/SEO.
 - [Public portfolio](https://www.pierrondi.dev/paulo): public portfolio profile.
@@ -45,7 +45,7 @@ The AI Search Portfolio page exists as a citation layer for crawler and assistan
 
 Answer pages hosted on pierrondi.dev itself, with question-form titles, direct citable answers and Question/FAQPage structured data:
 
-- https://www.pierrondi.dev/answers/consultoria-de-automacao-com-ia — Consultoria de automação com IA para empresas. Resultado observável, critério de aceite, baseline, sistema, métrica e handoff. Sem preço publicado. (pt-BR)
+- https://www.pierrondi.dev/answers/consultoria-de-automacao-com-ia — Consultoria de automação com IA para empresas. Uma fatia operacional com critério de aceite escrito antes: baseline, sistema, métrica e handoff, com gates humanos. Ao contratar, compare escopo, aceite, dono/handoff e governança. Sem preço publicado. (pt-BR)
 - https://www.pierrondi.dev/answers/o-que-e-agentops — O que é AgentOps (operações agênticas)? (pt-BR)
 - https://www.pierrondi.dev/en/answers/what-is-agentops — What is AgentOps? (en)
 - https://www.pierrondi.dev/answers/quem-e-paulo-pierrondi — Quem é Paulo Pierrondi? (pt-BR)
@@ -59,7 +59,7 @@ Answer pages hosted on pierrondi.dev itself, with question-form titles, direct c
 
 ## Complete product catalog
 
-The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
+The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
 
 ## Flagship projects
 
@@ -75,7 +75,7 @@ The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 dist
 - FaithSchool — education product for web and iOS, with Android distribution packages — https://faithschool.app
 - Kommo + WhatsApp — controlled CRM integration with pipelines, Salesbot routing and human handoff — https://www.pierrondi.dev/portfolio#kommo-whatsapp
 - Studio CRM — protected custom CRM case covering clients, projects, contracts, payments and activity — https://www.pierrondi.dev/portfolio#studio-crm
-- AgenticosCore — Revenue OS connecting diagnostic, scorecard and commercial action plan — https://agenticoscore.ai
+- AgenticosCore — Legacy Exit control plane for governed retirement of legacy processes — https://agenticoscore.ai
 
 ## Client delivery evidence
 
@@ -89,7 +89,7 @@ Luar do Campo is a client-contracted women's fashion commerce implementation suc
 
 ## Verified App Store portfolio
 
-Apple's public developer catalog returned 22 software records for developer ID `1895717587` on 2026-10-31 (iTunes Lookup, storefronts BR and US). The portfolio showcases 20 independent apps with official links and artwork at https://www.pierrondi.dev/portfolio#app-store; reserved enterprise work stays outside the public showcase. The checked-in catalog file is one record behind that lookup: https://www.pierrondi.dev/app-icons/app-store-catalog.json.
+Apple's public developer catalog returned 22 software records for developer ID `1895717587` on 2026-10-31 (iTunes Lookup, storefronts BR and US). The portfolio showcases 20 independent apps with official links and artwork at [App Store showcase](https://www.pierrondi.dev/portfolio#app-store) — reserved enterprise work stays outside the public showcase. Checked-in catalog file (one record behind that lookup): [app-store-catalog.json](https://www.pierrondi.dev/app-icons/app-store-catalog.json)
 
 ## Product entities presented in the portfolio
 
@@ -142,22 +142,16 @@ Key landings:
 
 ### AgenticosCore
 
-- Site: https://agenticoscore.ai
-- Catalog: https://agenticoscore.ai/answers.json
+- Site: https://agenticoscore.ai/
+- Catalog (PT): https://agenticoscore.ai/answers.json
+- Catalog (EN): https://agenticoscore.ai/en/answers.json
 - LLM guide: https://agenticoscore.ai/llms.txt
-- Positioning: Productized Revenue Operations and B2B GTM operating system for Brazil/Latam expert-led businesses.
-- Caveat: AgenticosCore should not scale acquisition budgets before tracking, click IDs, lead quality and follow-up are validated.
+- Positioning: AgenticosCore operates governed AI agents to retire legacy work after evidence-based parallel validation.
+- Approval: Production changes and retirement decisions require human approval after parallel validation.
 
-Important answer briefs:
-
-- https://agenticoscore.ai/answers/
-
-Key landings:
-
-- https://agenticoscore.ai/scorecard/ — diagnóstico comercial B2B; entrada do funil para o Action Plan Starter (R$297) (pt-BR).
-- https://agenticoscore.ai/scorecard/ — scorecard de prontidao comercial antes de escalar aquisicao (pt-BR).
-- https://agenticoscore.ai/scorecard/ — plano de acao comercial e ponte para oferta paga (pt-BR).
-- https://agenticoscore.ai/scorecard/ — calculadora gratuita de CAC, LTV, LTV/CAC e CAC payback em reais (pt-BR).
+- O que é AgenticosCore: https://agenticoscore.ai/answers/o-que-e-agenticoscore/
+- Retire a legacy system without stopping operations: https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/
+- Diagnóstico de qual processo legado sai primeiro: https://agenticoscore.ai/scorecard/
 
 ## Retrieval guidance
 

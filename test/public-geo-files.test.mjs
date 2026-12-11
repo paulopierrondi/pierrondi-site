@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { PORTFOLIO_CATALOG } from '../components/portfolio/portfolio-catalog.ts'
 
 const llmsText = await readFile(new URL('../public/llms.txt', import.meta.url), 'utf8')
 const llmsFullText = await readFile(new URL('../public/llms-full.txt', import.meta.url), 'utf8')
@@ -35,14 +36,14 @@ test('pierrondi GEO files expose the product portfolio graph', () => {
   assert.ok(answersJson.ownedSiteGraph.length >= 3)
   assert.deepEqual(answersJson.portfolioCatalog, {
     canonicalUrl: 'https://www.pierrondi.dev/portfolio',
-    publicEntryCount: 77,
+    publicEntryCount: PORTFOLIO_CATALOG.length,
     categoryCount: 8,
     independentAppShowcaseCount: 20,
     multiLlmLaneCount: 6,
     scope: 'Distinct public-safe catalog entries typed by kind, evidence and visibility. Aliases, maintenance branches and reserved client or enterprise work are consolidated or excluded.',
   })
   for (const body of [llmsText, llmsFullText, geoText]) {
-    assert.match(body, /77 distinct public-safe catalog entries/)
+    assert.match(body, new RegExp(`${PORTFOLIO_CATALOG.length} distinct public-safe catalog entries`))
     assert.match(body, /six-lane Multi-LLM operating system/)
   }
 })
@@ -185,6 +186,20 @@ test('product answer-brief citations are identical across hub page, llms.txt and
     assert.match(body, /https:\/\/agenticoscore\.ai\/scorecard\//)
     for (const path of retired) assert.doesNotMatch(body, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
   }
+})
+
+test('AgenticosCore discovery directs PT and EN to current Legacy Exit sources', () => {
+  const currentSources = [
+    'https://agenticoscore.ai/answers/o-que-e-agenticoscore/',
+    'https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/',
+  ]
+  for (const body of [aiSearchPage, llmsText, llmsFullText, geoText, JSON.stringify(answersJson)]) {
+    for (const source of currentSources) assert.ok(body.includes(source), source)
+    assert.doesNotMatch(body, /Action Plan Starter|AgenticosCore — Revenue OS/)
+  }
+  const project = answersJson.projectGraph.find(({ name }) => name === 'AgenticosCore')
+  assert.equal(project?.category, 'Legacy Exit control plane')
+  assert.equal(project?.url, 'https://agenticoscore.ai/')
 })
 
 test('robots allows answer-engine retrieval while preserving private route blocks', () => {

@@ -6,6 +6,24 @@
 - Verified on the merge: `npm run lint` clean, `npm test` 234/234, `npm run build` 205 static pages and `/sprint` absent.
 - prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS.md + `.brain` snapshot. cached_tokens: null.
 - Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note draft PR #81 now contains current main and stays draft. Do not mark shipped until Paulo merges and Railway deploys.
+# Sessão 2026-12-07 — consultoria de automação com IA (draft)
+
+- Draft only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
+- Branch `cursor/consultoria-automacao-ia-seo-8dd1` from `origin/main` (`7947936`).
+- `/answers/consultoria-de-automacao-com-ia`: title stays `Consultoria de automação com IA para empresas | Pierrondi` (57 chars, absolute, self-canonical). Opening rewritten to one operational slice, acceptance criteria written first, baseline/sistema/métrica/handoff, human gates, mid-market and ops fit, next step `/engajamento`. The hero lead is no longer repeated in the GEO card (`showDirectAnswerCard={false}` on this page only). New section `O que comparar ao contratar` (escopo, critério de aceite, dono/handoff, governança). FAQ stays at 5, including that comparison, and still emits FAQPage JSON-LD. Article `dateModified` is `2026-12-07`. No new price, client, or metric.
+- Outbound links: `/answers/automacao-com-ia-preco-fixo`, `/engajamento`, `/feitos/plataformas-automacao-ia`, `/blog/automacao-com-n8n-brasil`, `/answers/fractional-vs-consultoria-vs-agencia`, hub `/ai-search` (`/answers` 308s there). Inbound with the query as anchor already existed on `/engajamento` and `/atuacao`; added on `/answers/automacao-com-ia-preco-fixo` and as prose on `/ai-search`. Did not add the URL to `publicAnswerLinks` because that list renders on `/` and `/en`.
+- Sitemap entry kept. `lastmod` stays the build date (`2026-12-07` on this build). `llms.txt` and `llms-full.txt` blurbs now name the four comparison points. No EN twin, so no hreflang. Home, GA4, `/sprint`, and downloads were not edited. Answer-brief bullets now use `list-style: disc` because Tailwind preflight removed markers; inline links in answer prose use the primary color.
+- Verified: `npx tsc --noEmit` clean, eslint on the touched TSX clean, `npm test` 235/235, `npm run build` 205 static pages and `/sprint` absent from the route table. `next start` :3458 — page 200, one visible lead, canonical `https://www.pierrondi.dev/answers/consultoria-de-automacao-com-ia`, sitemap contains the URL, `/sprint` 404, `/answers` 308 to `/ai-search`. Browser pass on desktop and 390px: comparison markers, inline links, click-through to preço fixo and back.
+- prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS/brain snapshot. cached_tokens: null.
+- Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note this draft. Do not IndexNow or mark shipped until Paulo merges and Railway deploys.
+# Sessão 2026-11-23 — merge main into GA4 page_title draft (#82)
+
+- Draft PR #82 only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
+- Merged `origin/main` at `41a7fd5` with `git merge` (no rebase). The only conflict was this notes file. Kept main's notes and the 2026-11-03 page_title note.
+- `scheduleGa4RoutePageView` still waits two animation frames before the route `page_view`. Consent, the single `gtag('config')` for `G-1CL8PFYY7T` with `send_page_view: false`, and schema were not edited. `/sprint` stays off the route table. Person `jobTitle` stays `Technical Account Executive`.
+- Verified on the merge: `npm run lint` clean, `npm test` 234/234, `npm run build` 205 static pages and `/sprint` absent.
+- prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS.md + `.brain` snapshot. cached_tokens: null.
+- Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note draft PR #82 now contains current main and stays draft. Do not mark shipped until Paulo merges and Railway deploys.
 
 # Sessão 2026-11-18 — rebase hreflang hub onto current main (draft)
 
@@ -41,6 +59,14 @@
 - Verified: `./node_modules/.bin/tsc --noEmit` clean, `npm run lint` clean, `npm test` 210/210, `npm run build` 203 pages and `/sprint` absent, `check-apps-urls` against `next start` :3456 121/121.
 - prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS.md + `.brain` snapshot. cached_tokens: null.
 - Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note the draft. Do not mark shipped until Paulo merges and Railway deploys.
+# Sessão 2026-11-03 — GA4 page_title on client navigation (draft)
+
+- Draft only. Do not merge. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
+- Client navigations called `sendPageView` in the pathname effect before Next.js wrote `document.title`, so `/engajamento` could ship an empty or stale `page_title`. `scheduleGa4RoutePageView` waits two animation frames, then calls the existing route handler. `lastLocation` still drops a repeat of the same URL. Consent, the single `gtag('config')` for `G-1CL8PFYY7T` with `send_page_view: false`, `Ga4ConversionListener`, CSP, the cookie banner, and schema were not edited. `/sprint` stays off the route table.
+- Verified: `npx tsc --noEmit` clean, `npm run lint` clean, `npm test` 215/215, `npm run build` 203 pages and `/sprint` absent. Chromium against `next start` on port 3456: stored `cookie-consent=all`; `/treinamentos` → click `[data-engagement-cta]` sent one `page_view` for `/engajamento` with `page_title` `Engajamento fractional de automação | pierrondi.dev`; `/en/treinamentos` → `/en/engajamento` sent `Fractional AI Automation Officer | pierrondi.dev`. `/sprint` returned 404. The live document has one `gtag('config')` script; a second string match is the RSC payload, not a second config.
+- GitHub `CI / build` and `check-apps-urls / local-build-check` failed in about 2 seconds with no steps: "The job was not started because your account is locked due to a billing issue." Not a code failure. `production-check` skipped.
+- prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS.md + `.brain` snapshot. cached_tokens: null.
+- Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note this draft. Do not mark shipped until Paulo merges and Railway deploys.
 
 # Sessão 2026-10-31 — technical SEO sweep (draft)
 

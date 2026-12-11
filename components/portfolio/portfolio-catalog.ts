@@ -195,13 +195,34 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     id: 'cantustudio', name: 'CantuStudio', shortCode: 'SATB', category: 'products-saas', featured: true, recent: true,
     summary: localized('Plataforma de harmonização coral que transforma melodias em arranjos SATB revisáveis.', 'Choir harmonization platform that turns melodies into reviewable SATB arrangements.'),
     proof: localized('Web em produção, app publicado e fluxo de importação, edição e exportação musical.', 'Production web product, published app, and music import, editing, and export workflows.'),
-    status: localized('Produto multiplataforma publicado', 'Published multi-platform product'), technologies: ['Next.js', 'Python', 'MusicXML', 'Swift'], href: 'https://cantustudio.app/gerar-arranjo-satb', external: true, cta: localized('Abrir CantuStudio', 'Open CantuStudio'),
+    status: localized('Multiplataforma · publicado', 'Multi-platform · published'), technologies: ['Next.js', 'Python', 'MusicXML', 'Swift'], href: 'https://cantustudio.app/gerar-arranjo-satb', external: true, cta: localized('Abrir CantuStudio', 'Open CantuStudio'),
+  }),
+  item({
+    // O botão baixa o DMG pela rota do site (lib/downloads.ts); a versão publicada muda só lá.
+    id: 'deixa', name: 'Deixa', shortCode: 'DX', category: 'products-saas', featured: true, recent: true, evidence: 'public-url',
+    summary: localized('App macOS para reuniões: transcreve no próprio Mac e, se você ligar a IA, sugere respostas durante a conversa.', 'macOS meeting app: transcribes on your own Mac and, when you turn AI on, suggests answers during the conversation.'),
+    proof: localized('DMG assinado (Developer ID) e notarizado pela Apple; o Whisper Large v3 Turbo roda no Mac, sem conta para transcrever.', 'Apple-notarized DMG signed with Developer ID; Whisper Large v3 Turbo runs on the Mac, with no account needed to transcribe.'),
+    status: localized('Mac Apple Silicon · macOS 15+', 'Apple Silicon Mac · macOS 15+'), technologies: ['Swift', 'ScreenCaptureKit', 'Whisper', 'Node.js'], href: '/downloads/deixa', cta: localized('Baixar para Mac', 'Download for Mac'),
   }),
   item({
     id: 'faithschool', name: 'FaithSchool', shortCode: 'FS', category: 'products-saas', featured: true,
     summary: localized('Planejamento homeschool, frequência, horas, materiais, notas e registros familiares.', 'Homeschool planning, attendance, hours, materials, grades, and family records.'),
     proof: localized('Produto web e app publicado para iPhone e iPad, com base compartilhada para mobile.', 'Web product and published iPhone/iPad app with a shared mobile codebase.'),
     status: localized('Produto web e mobile publicado', 'Published web and mobile product'), technologies: ['Next.js', 'Capacitor', 'Firebase', 'Swift'], href: 'https://faithschool.app/homeschool-planner', external: true, cta: localized('Abrir FaithSchool', 'Open FaithSchool'),
+  }),
+  item({
+    id: 'assistejus', name: 'AssisteJus', shortCode: 'AJ', category: 'products-saas',
+    summary: localized('Assistente jurídico para advogados que preparam apelações cíveis.', 'Legal workflow assistant for lawyers preparing civil appeals.'),
+    proof: localized('Site público com exemplo fictício, página de segurança e lista de espera.', 'Public website with a fictional example, a security page, and a waitlist.'),
+    status: localized('Site público · acesso por convite', 'Public website · invitation-only access'),
+    technologies: ['Python', 'FastAPI', 'Word'], href: 'https://assistejus.com.br/', external: true, cta: localized('Conhecer o AssisteJus', 'Explore AssisteJus'),
+  }),
+  item({
+    id: 'pata-na-tela', name: 'Pata na Tela', shortCode: 'PT', category: 'commerce-sites',
+    summary: localized('Retratos personalizados de animais de estimação a partir de fotos.', 'Custom portraits of pets based on their photos.'),
+    proof: localized('O site apresenta exemplos de retratos e opções de quadro A4.', 'The public site shows portrait examples and an A4 framed option.'),
+    status: localized('Loja pública', 'Public storefront'),
+    technologies: ['Web', 'Comércio eletrônico', 'Imagem digital'], href: 'https://www.patanatela.com.br/', external: true, cta: localized('Visitar Pata na Tela', 'Visit Pata na Tela'),
   }),
   item({
     id: 'luar-do-campo', name: 'Luar do Campo', shortCode: 'LC', category: 'commerce-sites', featured: true,
@@ -256,7 +277,7 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     id: 'cotapulse', name: 'CotaPulse', shortCode: 'CP', category: 'products-saas', recent: true,
     summary: localized('Sistema para coleta incremental, diferenças, saúde de sessão e exportação operacional.', 'System for incremental collection, diffs, session health, and operational exports.'),
     proof: localized('Arquitetura fixture-first com dados sintéticos e jornada documentada; a URL pública direciona para autenticação.', 'Fixture-first architecture with synthetic data and a documented journey; the public URL routes to authentication.'),
-    status: localized('Produto funcional · acesso protegido', 'Functional product · protected access'), technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'Operations'], href: 'https://cotapulse-app.vercel.app', external: true, cta: localized('Abrir acesso protegido', 'Open protected access'),
+    status: localized('Funcional · acesso protegido', 'Functional · protected access'), technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'Operations'], href: 'https://cotapulse-app.vercel.app', external: true, cta: localized('Abrir acesso protegido', 'Open protected access'),
   }),
   item({
     id: 'navigation-cockpit', name: 'Navigation Cockpit', shortCode: 'NAV', category: 'products-saas', recent: true,
@@ -321,8 +342,8 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
   item({
     id: 'calmaria-sounds', name: 'Calmaria Sounds', shortCode: 'CAL', category: 'products-saas',
     summary: localized('Paisagens sonoras brasileiras para sono, foco e desaceleração.', 'Brazilian soundscapes for sleep, focus, and winding down.'),
-    proof: localized('Produto público com experiência web própria e catálogo de ambientes sonoros.', 'Public product with its own web experience and soundscape catalog.'),
-    status: localized('Produto público', 'Public product'), technologies: ['Web audio', 'Product UX', 'Content', 'PWA'], href: 'https://calmaria.app', external: true, cta: localized('Abrir Calmaria', 'Open Calmaria'),
+    proof: localized('Projeto de paisagens sonoras documentado no nosso catálogo de produtos.', 'A soundscape project documented in our product catalog.'),
+    status: localized('Projeto em desenvolvimento', 'Project in development'), technologies: ['Web audio', 'Product UX', 'Content'],
   }),
   item({
     id: 'runledger', name: 'RunLedger', shortCode: 'RL', category: 'automation-ops',

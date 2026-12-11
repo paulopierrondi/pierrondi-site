@@ -15,6 +15,7 @@ test('training copy keeps PT and EN structurally at parity', () => {
   assert.equal(pt.formats.items.length, en.formats.items.length)
   assert.equal(pt.method.items.length, en.method.items.length)
   assert.equal(pt.header.chips.length, en.header.chips.length)
+  assert.equal(pt.faq.items.length, en.faq.items.length)
 
   for (const [index, track] of pt.tracks.items.entries()) {
     const counterpart = en.tracks.items[index]
@@ -125,18 +126,29 @@ test('course schema stays honest: no invented price and no dangling references',
   for (const lang of languages) {
     const schema = buildTrainingSchema(lang)
     const serialized = JSON.stringify(schema)
+    const courses = schema['@graph'].filter((node) => node['@type'] === 'Course')
+    const faq = schema['@graph'].find((node) => node['@type'] === 'FAQPage')
 
-    assert.equal(schema['@graph'].length, TREINAMENTOS_COPY[lang].tracks.items.length)
+    assert.equal(courses.length, TREINAMENTOS_COPY[lang].tracks.items.length)
+    assert.equal(schema['@graph'].length, courses.length + 1)
     assert.doesNotMatch(serialized, /"offers"/)
     assert.doesNotMatch(serialized, /"price"/)
     assert.doesNotMatch(serialized, /#collection/)
+    assert.equal(faq.mainEntity.length, TREINAMENTOS_COPY[lang].faq.items.length)
 
-    for (const course of schema['@graph']) {
+    for (const course of courses) {
       assert.equal(course['@type'], 'Course')
       assert.ok(course.name)
       assert.ok(course.teaches.length > 0)
       assert.match(course.provider['@id'], /#organization$/)
       assert.equal(course.instructor, undefined)
+    }
+
+    for (const [index, question] of faq.mainEntity.entries()) {
+      const source = TREINAMENTOS_COPY[lang].faq.items[index]
+      assert.equal(question.name, source.question)
+      assert.equal(question.acceptedAnswer['@type'], 'Answer')
+      assert.equal(question.acceptedAnswer.text, source.answer)
     }
   }
 })
@@ -160,10 +172,22 @@ test('public training copy never leaks private commercial claims', () => {
 })
 
 test('training copy mirrors the home measurable-outcomes claim', () => {
+  assert.match(TREINAMENTOS_COPY.pt.header.lead, /CSDM, CMDB e Service Graph/)
+  assert.match(TREINAMENTOS_COPY.pt.header.lead, /sob medida/)
   assert.match(TREINAMENTOS_COPY.pt.header.lead, /automações mensuráveis, não horas soltas/)
+  assert.match(TREINAMENTOS_COPY.en.header.lead, /CSDM, CMDB and Service Graph/)
+  assert.match(TREINAMENTOS_COPY.en.header.lead, /team-specific/)
   assert.match(TREINAMENTOS_COPY.en.header.lead, /measurable outcomes and automations, not loose hours/)
   assert.match(TREINAMENTOS_COPY.pt.final.p, /resultado mensurável/)
   assert.match(TREINAMENTOS_COPY.en.final.p, /measurable outcome/)
+})
+
+test('the ServiceNow FAQ is rendered from the same copy the schema cites', async () => {
+  const content = await read('app/treinamentos/TreinamentosContent.tsx')
+  assert.match(content, /id="treinamentos-faq"/)
+  assert.match(content, /copy\.faq\.items\.map/)
+  assert.doesNotMatch(JSON.stringify(TREINAMENTOS_COPY.pt.faq), /\/sprint/)
+  assert.doesNotMatch(JSON.stringify(TREINAMENTOS_COPY.en.faq), /\/sprint/)
 })
 
 test('the ServiceNow track carries the independence disclaimer in both languages', () => {

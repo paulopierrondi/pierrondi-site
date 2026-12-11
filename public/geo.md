@@ -70,7 +70,7 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 
 ## Complete product catalog
 
-The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
+The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
 
 ## Flagship projects
 
@@ -85,7 +85,7 @@ The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 77 dist
 - CantuStudio — AI SATB arrangement product — https://cantustudio.app
 - FaithSchool — education product for web and iOS, with Android distribution packages — https://faithschool.app
 - Kommo + WhatsApp and protected Studio CRM cases — https://www.pierrondi.dev/portfolio#kommo-whatsapp
-- AgenticosCore — Revenue OS — https://agenticoscore.ai
+- AgenticosCore — Legacy Exit control plane — https://agenticoscore.ai
 
 ## Client delivery evidence
 
@@ -109,4 +109,4 @@ Key product landings:
 
 - FaithSchool homeschool planner: https://faithschool.app/homeschool-planner · devotional routine (pt-BR): https://faithschool.app/family-devotional-routine/ · free rhythm PDF: https://faithschool.app/free-homeschool-rhythm/
 - CantuStudio arranjo para coro (SATB, pt-BR): https://cantustudio.app/gerar-arranjo-satb · harmonizar melodia online: https://cantustudio.app/harmonizar-melodia-online · kit de ensaio coral: https://cantustudio.app/kit-de-ensaio · MusicXML harmonization: https://cantustudio.app/musicxml-harmonization
-- AgenticosCore diagnostico comercial B2B (pt-BR): https://agenticoscore.ai/scorecard/ · scorecard: https://agenticoscore.ai/scorecard/ · plano de acao comercial: https://agenticoscore.ai/scorecard/ · quanto custa RevOps: https://agenticoscore.ai/answers/
+- AgenticosCore Legacy Exit (PT): https://agenticoscore.ai/answers/o-que-e-agenticoscore/ · parallel validation (EN): https://agenticoscore.ai/en/answers/retire-legacy-system-without-stopping-operations/ · diagnóstico do processo legado: https://agenticoscore.ai/scorecard/

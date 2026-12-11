@@ -42,6 +42,30 @@ export type AnswerBriefProps = {
   datePublished: string
   dateModified: string
   inLanguage?: 'pt-BR' | 'en'
+  /**
+   * The hero lead already renders `directAnswer`. Leave this on for the boxed
+   * GEO repeat. Set false when that second paragraph would duplicate the lead.
+   */
+  showDirectAnswerCard?: boolean
+}
+
+function RichText({ text }: { text: string }) {
+  const pattern = /\[([^\]]+)\]\((\/[^)\s]+)\)/g
+  const nodes: React.ReactNode[] = []
+  let last = 0
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index ?? 0
+    if (index > last) nodes.push(text.slice(last, index))
+    nodes.push(
+      <Link key={`${match[2]}-${index}`} href={match[2]}>
+        {match[1]}
+      </Link>,
+    )
+    last = index + match[0].length
+  }
+  if (last === 0) return text
+  if (last < text.length) nodes.push(text.slice(last))
+  return <>{nodes}</>
 }
 
 type BriefSchemaInput = Pick<
@@ -145,6 +169,7 @@ export default function AnswerBrief({
   datePublished,
   dateModified,
   inLanguage = 'pt-BR',
+  showDirectAnswerCard = true,
 }: AnswerBriefProps) {
   const canonicalUrl = `${SITE_URL}${path}`
   const structuredData = buildBriefSchema({
@@ -179,9 +204,11 @@ export default function AnswerBrief({
       <PageHeader eyebrow={eyebrow} title={question} lead={directAnswer} chips={['Answer brief', 'GEO', inLanguage]} />
 
       <main className={styles.main}>
-        <div className={styles.directAnswer}>
-          <p>{directAnswer}</p>
-        </div>
+        {showDirectAnswerCard ? (
+          <div className={styles.directAnswer}>
+            <p>{directAnswer}</p>
+          </div>
+        ) : null}
 
         {comparison ? (
           <section className={styles.section} aria-labelledby="comparison-heading">
@@ -217,12 +244,16 @@ export default function AnswerBrief({
           <section key={section.heading} className={styles.section}>
             <h2>{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              <p key={paragraph.slice(0, 48)}>
+                <RichText text={paragraph} />
+              </p>
             ))}
             {section.bullets && (
               <ul>
                 {section.bullets.map((bullet) => (
-                  <li key={bullet.slice(0, 48)}>{bullet}</li>
+                  <li key={bullet.slice(0, 48)}>
+                    <RichText text={bullet} />
+                  </li>
                 ))}
               </ul>
             )}
@@ -235,7 +266,9 @@ export default function AnswerBrief({
           {faq.map((item) => (
             <div key={item.question} className={styles.faqItem}>
               <h3>{item.question}</h3>
-              <p>{item.answer}</p>
+              <p>
+                <RichText text={item.answer} />
+              </p>
             </div>
           ))}
         </section>
