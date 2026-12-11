@@ -62,7 +62,7 @@ export default function QuemEPauloPierrondiAnswerPage() {
           bullets: [
             'Agent Hub — sistema operacional multi-agente com registry, scheduler, handoffs auditáveis e gates humanos.',
             'FaithSchool e CantuStudio — produtos próprios para web e mobile, publicados na App Store.',
-            'AgenticosCore — sistema de Revenue Operations para negócios B2B de especialistas.',
+            'AgenticosCore — plataforma de Legacy Exit para aposentar processos legados após validação em Paralelo.',
             '22 apps públicos na App Store sob o developer ID 1895717587, verificáveis no catálogo público da Apple.',
             'SADA — framework ServiceNow AI-Driven Architecture conectando estratégia, decisões de arquitetura e valor medido.',
           ],

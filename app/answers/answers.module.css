@@ -52,9 +52,18 @@
 .section ul {
   margin-top: 16px;
   padding-left: 22px;
+  list-style: disc;
   color: var(--color-body-strong);
   font-size: clamp(1rem, 1.35vw, 1.12rem);
   line-height: 1.65;
+}
+
+.section p a,
+.section li a,
+.faqItem p a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .section li + li {

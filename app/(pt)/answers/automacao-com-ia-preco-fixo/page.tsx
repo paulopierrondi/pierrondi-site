@@ -126,6 +126,7 @@ export default function AutomacaoComIaPrecoFixoAnswerPage() {
           heading: 'O que esta resposta não faz',
           paragraphs: [
             'Não publica valor, faixa, cliente, depoimento, review nem métrica. O caminho comercial é a página de engajamento e o contato. A prova pública continua em /feitos, com o recorte já publicado. A definição do termo Fractional está no brief correspondente.',
+            'Quem ainda não fecha um único escopo compara o formato contínuo na [consultoria de automação com IA para empresas](/answers/consultoria-de-automacao-com-ia): uma fatia operacional, critério de aceite escrito antes, baseline, sistema, métrica, handoff e gates humanos.',
           ],
         },
       ]}
@@ -161,6 +162,11 @@ export default function AutomacaoComIaPrecoFixoAnswerPage() {
           href: '/engajamento',
           label: 'Engajamento',
           description: 'A oferta contínua: baseline, sistema, métrica e handoff.',
+        },
+        {
+          href: '/answers/consultoria-de-automacao-com-ia',
+          label: 'Consultoria de automação com IA para empresas',
+          description: 'O formato contínuo: uma fatia, critério de aceite, baseline, sistema, métrica e handoff.',
         },
         {
           href: '/contato',

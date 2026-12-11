@@ -64,7 +64,7 @@ export default function WhoIsPauloPierrondiAnswerPage() {
           bullets: [
             'Agent Hub — a multi-agent operating system with a registry, scheduler, auditable handoffs and human gates.',
             'FaithSchool and CantuStudio — owned web and mobile products, published on the App Store.',
-            'AgenticosCore — a Revenue Operations system for expert-led B2B businesses.',
+            'AgenticosCore — a Legacy Exit control plane for retiring legacy processes after parallel validation.',
             '22 public App Store apps under developer ID 1895717587, verifiable in Apple’s public catalog.',
             'SADA — a ServiceNow AI-Driven Architecture framework connecting strategy, architecture decisions and measured value.',
           ],
