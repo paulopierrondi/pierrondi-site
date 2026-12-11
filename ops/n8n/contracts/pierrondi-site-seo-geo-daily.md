@@ -5,6 +5,7 @@
 - Surface: local n8n `http://127.0.0.1:5678`, timezone `America/Sao_Paulo`
 - Schedule: `45 9 * * *` (09:45 BRT)
 - Risk: `report_only`
+- Linear: `AGENT_HUB_LINEAR_ISSUE=AGE-3071` (n8n guardian umbrella issue). Without it, `agent-job-runner` stops at the Linear live gate with `RESULT blocked-linear-live-gate`.
 - Runner: `scripts/seo-geo-daily-audit.mjs` via `agent-job-runner.sh` (automation `pierrondi-site-seo-geo`)
 - LLM: local Ollama `llama3.1:8b` on `http://127.0.0.1:11434`, the automation route of `llm_global_plan` v2. Override with `SEO_GEO_OLLAMA_MODEL`; `SEO_GEO_OLLAMA_URL` must stay on loopback or the job exits 78.
 - Forbidden: cloud LLMs, interactive-only coders (Antigravity, Gemini, Grok, Prime Agent), `GEMINI_API_KEY`, `GOOGLE_API_KEY`

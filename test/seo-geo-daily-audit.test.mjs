@@ -193,6 +193,8 @@ test('n8n is the scheduler and runs the local-only audit', () => {
   assert.match(command, new RegExp(`--automation ${AUTOMATION} `))
   assert.match(command, /--surface n8n/)
   assert.match(command, /--risk report_only/)
+  // agent-job-runner blocks the run at the Linear live gate without an issue.
+  assert.match(command, /AGENT_HUB_LINEAR_ISSUE=AGE-\d+ /)
   assert.equal(run.retryOnFail, false, 'a failed audit must not re-run on its own')
 
   // Scan every node, not only the command: a cloud LLM can hide in any parameter.
