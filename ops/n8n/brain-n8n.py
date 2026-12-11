@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 HOME = Path.home()
 DEFAULT_N8N_HOME = HOME / ".n8n-career-ops"
@@ -37,6 +37,9 @@ SECRET_RE = re.compile(
     r"(?i)(api[_-]?key|token|secret|password|authorization|bearer)\s*[:=]\s*\S+"
 )
 ID_RE = re.compile(r"^[A-Za-z0-9._:-]{1,80}$")
+WEBHOOK_TYPE = "n8n-nodes-base.webhook"
+LIST_PAGE_SIZE = 250
+LIST_MAX_PAGES = 20
 
 
 def redact(text: str) -> str:
@@ -230,26 +233,80 @@ def workflow_put_body(raw: dict[str, Any]) -> dict[str, Any]:
     return body
 
 
+def webhook_paths(workflow: dict[str, Any]) -> set[str]:
+    paths = {
+        str((node.get("parameters") or {}).get("path") or "")
+        for node in workflow.get("nodes") or []
+        if node.get("type") == WEBHOOK_TYPE
+    }
+    return paths - {""}
+
+
+def find_by_file_id(workflows: list[dict[str, Any]], file_id: str) -> str | None:
+    """The public API assigns its own id on create, so the repo id lives on as the webhook path."""
+    for workflow in workflows:
+        if workflow.get("id") == file_id or file_id in webhook_paths(workflow):
+            return str(workflow.get("id"))
+    return None
+
+
+def list_api_workflows() -> list[dict[str, Any]]:
+    workflows: list[dict[str, Any]] = []
+    cursor = ""
+    for _ in range(LIST_MAX_PAGES):
+        query = f"?limit={LIST_PAGE_SIZE}" + (f"&cursor={quote(cursor)}" if cursor else "")
+        code, body = api_request("GET", f"/api/v1/workflows{query}")
+        if code != 200:
+            die(f"list failed status={code} detail={redact(body)[:400]}", 1)
+        page = json.loads(body)
+        workflows.extend(page.get("data") or [])
+        cursor = page.get("nextCursor") or ""
+        if not cursor:
+            return workflows
+    die(f"list stopped after {LIST_MAX_PAGES} pages; refusing to guess the workflow id", 1)
+    return workflows
+
+
+def resolve_workflow_id(file_id: str) -> str:
+    """Map the id written in the repo file to the id n8n holds. Unresolvable ids pass through."""
+    assert_workflow_id(file_id)
+    code, _body = api_request("GET", f"/api/v1/workflows/{file_id}")
+    if code != 404:
+        return file_id
+    return find_by_file_id(list_api_workflows(), file_id) or file_id
+
+
 def cmd_import(args: argparse.Namespace) -> int:
     source = Path(args.input).expanduser().resolve()
     if not source.is_file():
         die(f"workflow file not found: {source}", 2)
     raw = json.loads(source.read_text(encoding="utf-8"))
-    workflow_id = assert_workflow_id(str(raw.get("id") or ""))
-    code, body = api_request("PUT", f"/api/v1/workflows/{workflow_id}", workflow_put_body(raw))
+    file_id = assert_workflow_id(str(raw.get("id") or ""))
+    target = resolve_workflow_id(file_id)
+    action = "update"
+    code, body = api_request("PUT", f"/api/v1/workflows/{target}", workflow_put_body(raw))
     if code == 404:
-        created = dict(workflow_put_body(raw))
-        created["id"] = workflow_id
-        code, body = api_request("POST", "/api/v1/workflows", created)
+        # Create without an id: the API rejects one (request/body/id is read-only).
+        action = "create"
+        code, body = api_request("POST", "/api/v1/workflows", workflow_put_body(raw))
     if code in {200, 201}:
-        print(json.dumps({"ok": True, "transport": "api", "action": "import", "id": workflow_id, "status": code}))
+        saved = json.loads(body) if body else {}
+        print(json.dumps({
+            "ok": True,
+            "transport": "api",
+            "action": action,
+            "id": file_id,
+            "n8n_id": saved.get("id"),
+            "active": saved.get("active"),
+            "status": code,
+        }))
         return 0
     die(f"import failed status={code} detail={redact(body)[:400]}", 1)
     return 1
 
 
 def cmd_publish(args: argparse.Namespace) -> int:
-    workflow_id = assert_workflow_id(args.id)
+    workflow_id = resolve_workflow_id(args.id)
     code, body = api_request("POST", f"/api/v1/workflows/{workflow_id}/activate")
     if code in {200, 201}:
         print(json.dumps({"ok": True, "transport": "api", "action": "publish", "id": workflow_id, "status": code}))
@@ -259,7 +316,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
 
 
 def cmd_unpublish(args: argparse.Namespace) -> int:
-    workflow_id = assert_workflow_id(args.id)
+    workflow_id = resolve_workflow_id(args.id)
     code, body = api_request("POST", f"/api/v1/workflows/{workflow_id}/deactivate")
     if code in {200, 201}:
         print(json.dumps({"ok": True, "transport": "api", "action": "unpublish", "id": workflow_id, "status": code}))
@@ -317,7 +374,7 @@ def cmd_execute(args: argparse.Namespace) -> int:
         print(json.dumps({"ok": True, "transport": "webhook", "status": webhook_code, "body": redact(webhook_body)[:2000]}))
         return 0
 
-    command = extract_execute_command(workflow_id, source)
+    command = extract_execute_command(resolve_workflow_id(workflow_id), source)
     if command:
         print(json.dumps({"ok": True, "transport": "executeCommand-fallback", "workflow_id": workflow_id}))
         result = subprocess.run(

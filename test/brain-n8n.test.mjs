@@ -47,3 +47,23 @@ print('ok')
   assert.equal(remote.status, 0, remote.stderr || remote.stdout)
   assert.match(remote.stdout, /ok/)
 })
+
+test('brain-n8n maps the repo workflow id to the id n8n assigned on create', () => {
+  const probe = spawnSync('/opt/homebrew/bin/python3', ['-c', `
+import importlib.util
+spec = importlib.util.spec_from_file_location('brain_n8n', ${JSON.stringify(script)})
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+raw = {'id': 'site-daily', 'name': 'Site daily', 'nodes': [], 'connections': {}}
+assert 'id' not in mod.workflow_put_body(raw), 'the n8n API rejects id on create'
+hook = {'type': 'n8n-nodes-base.webhook', 'parameters': {'path': 'site-daily'}}
+other = {'type': 'n8n-nodes-base.webhook', 'parameters': {'path': 'another'}}
+workflows = [{'id': 'AbC123', 'nodes': [other]}, {'id': 'XyZ789', 'nodes': [hook]}]
+assert mod.find_by_file_id(workflows, 'site-daily') == 'XyZ789'
+assert mod.find_by_file_id([{'id': 'site-daily', 'nodes': []}], 'site-daily') == 'site-daily'
+assert mod.find_by_file_id(workflows, 'missing') is None
+print('ok')
+`], { encoding: 'utf8' })
+  assert.equal(probe.status, 0, probe.stderr || probe.stdout)
+  assert.match(probe.stdout, /ok/)
+})

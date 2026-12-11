@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>com.paulopierrondi.pierrondi-site-agy-seo-geo</string>
+	<string>com.paulopierrondi.pierrondi-site-seo-geo</string>
 	<key>ProgramArguments</key>
 	<array>
 		<string>/Users/paulopierrondi/agents-hub/scripts/agent-job-runner.sh</string>
 		<string>--automation</string>
-		<string>pierrondi-site-agy-seo-geo</string>
+		<string>pierrondi-site-seo-geo</string>
 		<string>--surface</string>
 		<string>LaunchAgent</string>
 		<string>--risk</string>
@@ -16,13 +16,13 @@
 		<string>--cwd</string>
 		<string>/Users/paulopierrondi/Projects/pierrondi-site</string>
 		<string>--log</string>
-		<string>/Users/paulopierrondi/agents-hub/logs/agent-jobs/pierrondi-site-agy-seo-geo.log</string>
+		<string>/Users/paulopierrondi/agents-hub/logs/agent-jobs/pierrondi-site-seo-geo.log</string>
 		<string>--task</string>
-		<string>pierrondi-site AGY subscription SEO/GEO daily audit no API keys</string>
+		<string>pierrondi-site SEO/GEO daily audit, validator plus Ollama local second opinion</string>
 		<string>--</string>
 		<string>/usr/bin/env</string>
 		<string>node</string>
-		<string>/Users/paulopierrondi/Projects/pierrondi-site/scripts/agy-seo-geo-audit.mjs</string>
+		<string>/Users/paulopierrondi/Projects/pierrondi-site/scripts/seo-geo-daily-audit.mjs</string>
 	</array>
 	<key>WorkingDirectory</key>
 	<string>/Users/paulopierrondi/Projects/pierrondi-site</string>
@@ -43,12 +43,12 @@
 		<integer>45</integer>
 	</dict>
 	<key>StandardOutPath</key>
-	<string>/tmp/pierrondi-site-agy-seo-geo.out.log</string>
+	<string>/tmp/pierrondi-site-seo-geo.out.log</string>
 	<key>StandardErrorPath</key>
-	<string>/tmp/pierrondi-site-agy-seo-geo.err.log</string>
+	<string>/tmp/pierrondi-site-seo-geo.err.log</string>
 	<key>RunAtLoad</key>
 	<false/>
 	<key>Disabled</key>
-	<false/>
+	<true/>
 </dict>
 </plist>
