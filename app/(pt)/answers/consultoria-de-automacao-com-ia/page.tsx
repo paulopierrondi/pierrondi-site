@@ -52,7 +52,8 @@ export default function ConsultoriaDeAutomacaoComIaAnswerPage() {
       path={path}
       eyebrow="ANSWER BRIEF — CONSULTORIA"
       question="Consultoria de automação com IA para empresas"
-      directAnswer="Consultoria de automação com IA para empresas, no trabalho de Paulo Pierrondi, entrega um recorte operacional com resultado observável e critério de aceite escrito antes da execução. O público é mid-market e times de operação com fila, exceção e dono, ainda sem um sistema que o time herde. A diferença é o formato: resultado e critério de aceite, na cadeia baseline, sistema, métrica e handoff, com automação governada e gates humanos. O caminho comercial é a página de engajamento."
+      directAnswer="Consultoria de automação com IA para empresas entrega uma fatia operacional: um fluxo com dono vira sistema que o time herda. O critério de aceite fica escrito antes — qual trabalho sai da mão, qual sistema entra e qual evidência fecha — com gates humanos no que é irreversível. A cadeia é baseline, sistema, métrica e handoff. Cabe em mid-market e em times de operação com fila e exceção. O próximo passo é a página de engajamento."
+      showDirectAnswerCard={false}
       sections={[
         {
           heading: 'Quando a automação com IA compensa',
@@ -83,10 +84,22 @@ export default function ConsultoriaDeAutomacaoComIaAnswerPage() {
           ],
         },
         {
+          heading: 'O que comparar ao contratar',
+          paragraphs: [
+            'Ao contratar consultoria de automação com IA para empresas, compare quatro pontos que esta oferta já publica. Sem eles, o nome consultoria descreve presença, não um sistema que o time herda.',
+          ],
+          bullets: [
+            'Escopo: uma fatia operacional. Diz o que entra, o que fica de fora e quem opera no dia seguinte. Vários domínios ao mesmo tempo diluem o critério de aceite.',
+            'Critério de aceite: escrito antes da execução. Nomeia o trabalho que sai da mão, o sistema que entra e a evidência que o time aponta.',
+            'Dono e handoff: registry, runbook e trilha de evidência ficam com quem opera. O consultor não permanece dono do acesso.',
+            'Governança: gate humano no que é irreversível, fallback quando a evidência não basta, e política de contexto, validação e auditoria no AI Operating Model.',
+          ],
+        },
+        {
           heading: 'Onde isso se encaixa na oferta',
           paragraphs: [
-            'Paulo Pierrondi vende esse trabalho como Fractional AI Automation Officer, um engajamento contínuo para instalar a cadeia. Não é cargo da ServiceNow. O jobTitle público continua Technical Account Executive. A oferta é pessoal e independente. O caminho comercial é a página de engajamento. Contato e o WhatsApp do site servem para trazer um fluxo. A resposta é escopo e critério de aceite.',
-            'No recorte deste site, consultor de automação com IA escreve o aceite e entrega o handoff. A comparação entre fractional, consultoria tradicional, agência e contratação interna está no brief correspondente, sem preço e sem cliente nomeado.',
+            'Paulo Pierrondi vende esse trabalho como Fractional AI Automation Officer, um engajamento contínuo para instalar a cadeia. Não é cargo da ServiceNow. O jobTitle público continua Technical Account Executive. A oferta é pessoal e independente. O caminho comercial é a [página de engajamento](/engajamento). Contato e o WhatsApp do site servem para trazer um fluxo. A resposta é escopo e critério de aceite.',
+            'No recorte deste site, consultor de automação com IA escreve o aceite e entrega o handoff. A comparação entre fractional, consultoria tradicional, agência e contratação interna está em [fractional, consultoria, agência ou interno](/answers/fractional-vs-consultoria-vs-agencia), sem preço e sem cliente nomeado. Quando o aceite já cabe numa entrega só, o formato é [automação com IA com preço fixo](/answers/automacao-com-ia-preco-fixo). A esteira pública está em [plataformas para automação e execução com IA](/feitos/plataformas-automacao-ia). Workflow com evidência e human gates está em [automação com n8n no Brasil](/blog/automacao-com-n8n-brasil). O índice dos briefs é o [hub de respostas](/ai-search), para onde /answers redireciona.',
           ],
         },
       ]}
@@ -94,7 +107,7 @@ export default function ConsultoriaDeAutomacaoComIaAnswerPage() {
         {
           question: 'Consultoria de automação com IA para empresas vende hora?',
           answer:
-            'Não. Vende um recorte com resultado observável e critério de aceite escrito antes da execução. A cadeia é baseline, sistema, métrica e handoff, com gate humano no que é irreversível. Hora solta fica de fora. O formato contínuo está na página de engajamento.',
+            'Não. Vende um recorte com resultado observável e critério de aceite escrito antes da execução. A cadeia é baseline, sistema, métrica e handoff, com gate humano no que é irreversível. Hora solta fica de fora. O formato contínuo está na [página de engajamento](/engajamento).',
         },
         {
           question: 'Para quem é essa consultoria?',
@@ -112,16 +125,41 @@ export default function ConsultoriaDeAutomacaoComIaAnswerPage() {
             'Registry do que roda, runbook de exceção, aprovação e fallback, e trilha de evidência do que rodou e de quem aprovou. Sem esses três artefatos, a automação não foi entregue. O consultor não fica como dono permanente do acesso.',
         },
         {
-          question: 'Esta página publica preço, cliente ou taxa de sucesso?',
+          question: 'O que comparar ao contratar consultoria de automação com IA?',
           answer:
-            'Não. Não há valor, faixa, depoimento, logo ou taxa de sucesso. A prova pública continua em feitos, no recorte já publicado. O caminho comercial é engajamento e contato.',
+            'Escopo de uma fatia, critério de aceite escrito antes, dono depois do handoff e governança com gates humanos. Sem esses quatro, o contrato descreve presença. Esta página não publica preço, cliente, depoimento ou taxa. A prova pública continua em [feitos](/feitos).',
         },
       ]}
       internalLinks={[
         {
           href: '/engajamento',
-          label: 'Engajamento',
-          description: 'A oferta contínua: baseline, sistema, métrica e handoff.',
+          label: 'Página de engajamento',
+          description: 'Próximo passo: a oferta contínua com baseline, sistema, métrica e handoff.',
+        },
+        {
+          href: '/answers/automacao-com-ia-preco-fixo',
+          label: 'Automação com IA com preço fixo',
+          description: 'Quando a mesma consultoria cabe num escopo fechado, sem valor publicado.',
+        },
+        {
+          href: '/answers/fractional-vs-consultoria-vs-agencia',
+          label: 'Fractional, consultoria, agência ou interno?',
+          description: 'Quatro vias no mesmo eixo, sem preço e sem cliente.',
+        },
+        {
+          href: '/feitos/plataformas-automacao-ia',
+          label: 'Plataformas para automação e execução com IA',
+          description: 'Feito público: registry, gates, scheduler e handoff numa esteira.',
+        },
+        {
+          href: '/blog/automacao-com-n8n-brasil',
+          label: 'Automação com n8n no Brasil',
+          description: 'Arquitetura, evidência e human gates para workflow em produção.',
+        },
+        {
+          href: '/ai-search',
+          label: 'Hub de respostas',
+          description: 'Índice dos briefs. A rota /answers redireciona para esta página.',
         },
         {
           href: '/atuacao',
@@ -144,11 +182,6 @@ export default function ConsultoriaDeAutomacaoComIaAnswerPage() {
           description: 'Registry, gates humanos e execução com trilha de evidência.',
         },
         {
-          href: '/answers/fractional-vs-consultoria-vs-agencia',
-          label: 'Fractional, consultoria, agência ou interno?',
-          description: 'Quatro vias no mesmo eixo, sem preço e sem cliente.',
-        },
-        {
           href: '/feitos',
           label: 'Feitos',
           description: 'Prova pública já publicada. Sem métrica nova nesta resposta.',
@@ -160,7 +193,7 @@ export default function ConsultoriaDeAutomacaoComIaAnswerPage() {
         },
       ]}
       datePublished="2026-11-16"
-      dateModified="2026-11-16"
+      dateModified="2026-12-07"
     />
   )
 }

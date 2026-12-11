@@ -1,3 +1,13 @@
+# Sessão 2026-12-07 — consultoria de automação com IA (draft)
+
+- Draft only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
+- Branch `cursor/consultoria-automacao-ia-seo-8dd1` from `origin/main` (`7947936`).
+- `/answers/consultoria-de-automacao-com-ia`: title stays `Consultoria de automação com IA para empresas | Pierrondi` (57 chars, absolute, self-canonical). Opening rewritten to one operational slice, acceptance criteria written first, baseline/sistema/métrica/handoff, human gates, mid-market and ops fit, next step `/engajamento`. The hero lead is no longer repeated in the GEO card (`showDirectAnswerCard={false}` on this page only). New section `O que comparar ao contratar` (escopo, critério de aceite, dono/handoff, governança). FAQ stays at 5, including that comparison, and still emits FAQPage JSON-LD. Article `dateModified` is `2026-12-07`. No new price, client, or metric.
+- Outbound links: `/answers/automacao-com-ia-preco-fixo`, `/engajamento`, `/feitos/plataformas-automacao-ia`, `/blog/automacao-com-n8n-brasil`, `/answers/fractional-vs-consultoria-vs-agencia`, hub `/ai-search` (`/answers` 308s there). Inbound with the query as anchor already existed on `/engajamento` and `/atuacao`; added on `/answers/automacao-com-ia-preco-fixo` and as prose on `/ai-search`. Did not add the URL to `publicAnswerLinks` because that list renders on `/` and `/en`.
+- Sitemap entry kept. `lastmod` stays the build date (`2026-12-07` on this build). `llms.txt` and `llms-full.txt` blurbs now name the four comparison points. No EN twin, so no hreflang. Home, GA4, `/sprint`, and downloads were not edited. Answer-brief bullets now use `list-style: disc` because Tailwind preflight removed markers; inline links in answer prose use the primary color.
+- Verified: `npx tsc --noEmit` clean, eslint on the touched TSX clean, `npm test` 235/235, `npm run build` 205 static pages and `/sprint` absent from the route table. `next start` :3458 — page 200, one visible lead, canonical `https://www.pierrondi.dev/answers/consultoria-de-automacao-com-ia`, sitemap contains the URL, `/sprint` 404, `/answers` 308 to `/ai-search`. Browser pass on desktop and 390px: comparison markers, inline links, click-through to preço fixo and back.
+- prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS/brain snapshot. cached_tokens: null.
+- Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note this draft. Do not IndexNow or mark shipped until Paulo merges and Railway deploys.
 # Sessão 2026-11-23 — merge main into GA4 page_title draft (#82)
 
 - Draft PR #82 only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.

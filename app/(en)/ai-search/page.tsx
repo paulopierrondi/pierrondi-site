@@ -567,6 +567,11 @@ function OwnAnswersSection() {
           Question/FAQPage structured data, so answer engines can cite this domain for the concepts and the
           entity behind the portfolio.
         </p>
+        <p>
+          The Portuguese buyer query{' '}
+          <a href="/answers/consultoria-de-automacao-com-ia">consultoria de automação com IA para empresas</a>{' '}
+          is answered on this domain. The same brief is linked in the list below. /answers redirects here.
+        </p>
       </div>
 
       <ul className={styles.answerList}>
