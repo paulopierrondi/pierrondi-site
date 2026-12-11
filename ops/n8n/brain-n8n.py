@@ -402,7 +402,7 @@ def cmd_execute(args: argparse.Namespace) -> int:
 
 
 def cmd_last(args: argparse.Namespace) -> int:
-    workflow_id = assert_workflow_id(args.id)
+    workflow_id = resolve_workflow_id(args.id)
     path = db_path()
     if not path.is_file():
         die(f"n8n db not readable: {path}", 1)
