@@ -17,12 +17,15 @@ const staticRoutes: Array<{
   { path: '/blog', priority: 0.88, changeFrequency: 'weekly' },
   { path: '/contato', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/portfolio', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/geo.md', priority: 0.45, changeFrequency: 'weekly', lastModified: '2026-07-11T00:00:00.000Z' },
-  { path: '/ai-search', priority: 0.78, changeFrequency: 'weekly', lastModified: '2026-07-11T00:00:00.000Z' },
-  { path: '/citations', priority: 0.76, changeFrequency: 'weekly', lastModified: '2026-07-11T00:00:00.000Z' },
-  { path: '/answers.json', priority: 0.5, changeFrequency: 'weekly', lastModified: '2026-07-11T00:00:00.000Z' },
-  { path: '/llms.txt', priority: 0.5, changeFrequency: 'weekly', lastModified: '2026-07-11T00:00:00.000Z' },
-  { path: '/llms-full.txt', priority: 0.48, changeFrequency: 'weekly', lastModified: '2026-07-11T00:00:00.000Z' },
+  { path: '/geo.md', priority: 0.45, changeFrequency: 'weekly' },
+  { path: '/ai-search', priority: 0.78, changeFrequency: 'weekly' },
+  { path: '/citations', priority: 0.76, changeFrequency: 'weekly' },
+  { path: '/answers.json', priority: 0.5, changeFrequency: 'weekly' },
+  { path: '/llms.txt', priority: 0.5, changeFrequency: 'weekly' },
+  { path: '/llms-full.txt', priority: 0.48, changeFrequency: 'weekly' },
+  { path: '/answers/o-que-e-agentops', priority: 0.74, changeFrequency: 'monthly' },
+  { path: '/answers/quem-e-paulo-pierrondi', priority: 0.74, changeFrequency: 'monthly' },
+  { path: '/answers/llm-cost-cut-audit', priority: 0.74, changeFrequency: 'monthly' },
   { path: '/en', priority: 0.82, changeFrequency: 'monthly' },
   { path: '/en/about', priority: 0.81, changeFrequency: 'monthly' },
   { path: '/en/atuacao', priority: 0.78, changeFrequency: 'monthly' },
@@ -47,12 +50,16 @@ function routeUrl(path: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const portfolioUpdatedAt = new Date('2026-07-11T00:00:00.000Z')
+  // Freshness rule: never hardcode lastmod. Static routes use the build/deploy
+  // date (this file is prerendered at build time), blog posts use their real
+  // content date. Anything else falls back to the build date so lastmod can
+  // never go stale between deploys.
+  const buildDate = new Date()
 
   return [
     ...staticRoutes.map((route) => ({
       url: routeUrl(route.path),
-      lastModified: route.lastModified ? new Date(route.lastModified) : portfolioUpdatedAt,
+      lastModified: route.lastModified ? new Date(route.lastModified) : buildDate,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
@@ -64,20 +71,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...feitos.map((feito) => ({
       url: `${BASE_URL}/feitos/${feito.slug}`,
-      lastModified: portfolioUpdatedAt,
+      lastModified: buildDate,
       changeFrequency: 'monthly' as const,
       priority: 0.82,
     })),
     ...Object.keys(APPS).map((slug) => ({
       url: `${BASE_URL}/apps/${slug}`,
-      lastModified: portfolioUpdatedAt,
+      lastModified: buildDate,
       changeFrequency: 'monthly' as const,
       priority: 0.64,
     })),
     ...Object.keys(APPS).flatMap((slug) =>
       appDocs.map((doc) => ({
         url: `${BASE_URL}/apps/${slug}/${doc}`,
-        lastModified: portfolioUpdatedAt,
+        lastModified: buildDate,
         changeFrequency: 'yearly' as const,
         priority: 0.28,
       })),

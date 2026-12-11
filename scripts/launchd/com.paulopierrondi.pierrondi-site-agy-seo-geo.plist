@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.paulopierrondi.pierrondi-site-agy-seo-geo</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/paulopierrondi/agents-hub/scripts/agent-job-runner.sh</string>
+		<string>--automation</string>
+		<string>pierrondi-site-agy-seo-geo</string>
+		<string>--surface</string>
+		<string>LaunchAgent</string>
+		<string>--risk</string>
+		<string>report_only</string>
+		<string>--cwd</string>
+		<string>/Users/paulopierrondi/Projects/pierrondi-site</string>
+		<string>--log</string>
+		<string>/Users/paulopierrondi/agents-hub/logs/agent-jobs/pierrondi-site-agy-seo-geo.log</string>
+		<string>--task</string>
+		<string>pierrondi-site AGY subscription SEO/GEO daily audit no API keys</string>
+		<string>--</string>
+		<string>/usr/bin/env</string>
+		<string>node</string>
+		<string>/Users/paulopierrondi/Projects/pierrondi-site/scripts/agy-seo-geo-audit.mjs</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/paulopierrondi/Projects/pierrondi-site</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/Users/paulopierrondi/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>OBSIDIAN_SECOND_BRAIN</key>
+		<string>/Users/paulopierrondi/Documents/Obsidian Vault</string>
+		<key>HOME</key>
+		<string>/Users/paulopierrondi</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>9</integer>
+		<key>Minute</key>
+		<integer>45</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>/tmp/pierrondi-site-agy-seo-geo.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/pierrondi-site-agy-seo-geo.err.log</string>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>Disabled</key>
+	<false/>
+</dict>
+</plist>

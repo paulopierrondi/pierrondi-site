@@ -96,6 +96,7 @@ const BENIGN_MONITOR_PROBE_PATHS = [
   /^\/+\.well-known\/traffic-advice$/i,
   /^\/+ads\.txt$/i,
   /^\/+app-ads\.txt$/i,
+  /^\/+sellers\.json$/i,
   /^\/+apps\/definitely-not-a-real-app(?:-[a-z0-9-]+)?$/i,
 ]
 const EXPECTED_AUTH_PROBE_RULES = {
@@ -103,6 +104,9 @@ const EXPECTED_AUTH_PROBE_RULES = {
     /^\/api\/v1\/(?:me|me\/onboarding|market-intelligence)(?:\/|$)/,
     /^\/conversions\.(?:csv|json)$/i,
   ],
+}
+const EXPECTED_RETIRED_ROUTE_RULES = {
+  pierrondi: [/^\/(?:(?:en|es|pt)\/)?breach\/?$/i],
 }
 // Endpoints where a non-GET method is a REAL user action (form posts, event
 // intake, checkout APIs). A 4xx here is a genuine breakage and must stay
@@ -177,7 +181,7 @@ const SOURCES = [
     id: 'agenticoscore',
     label: 'AgenticosCore',
     provider: 'railway',
-    cwd: '/Users/paulopierrondi/Projects/.deploy-worktrees/agenticoscore-geo-prod',
+    cwd: '/Users/paulopierrondi/Projects/agentcore-revenue-ops',
     args: ['logs', '--http', '--service', 'agentcore-revenue-ops', '--json'],
     analytics: {
       envPrefix: 'AGENTICOSCORE',
@@ -352,6 +356,16 @@ function classifyHttpIssue(source, row, intent) {
   const pathValue = cleanPath(row.path)
   const status = Number(row.status || 0)
   if (status < 400) return null
+
+  const retiredRouteRules = EXPECTED_RETIRED_ROUTE_RULES[source.id] || []
+  if (status === 410 && matchesAny(pathValue, retiredRouteRules)) {
+    return {
+      bucket: 'known_noise',
+      reason: 'intentional_retired_route',
+      actionable: false,
+      evidenceKey: `${status} ${pathValue}`,
+    }
+  }
 
   // Client-side artifacts, not site failures: 499 = client closed the connection
   // before the server answered (nginx convention). Bots fire-and-forget
@@ -1573,7 +1587,7 @@ function buildActionReport(pulse, llmResult = null) {
 }
 
 function buildDecisionState(pulseBase) {
-  const openItems = pulseBase.queue.filter((item) => !item.humanGate)
+  const openItems = pulseBase.queue.filter((item) => !item.humanGate && item.area !== 'security_noise')
   const humanGateSignature = operationGateSignature(pulseBase.humanGates)
   const stateMaterial = {
     severity: pulseBase.severity,
@@ -1581,7 +1595,6 @@ function buildDecisionState(pulseBase) {
     routingPrimary: pulseBase.routing.primary,
     metrics: {
       actionableErrors: pulseBase.metrics.actionableErrors,
-      knownNoiseErrors: pulseBase.metrics.knownNoiseErrors,
       providerLogFailures: pulseBase.metrics.providerLogFailures,
       blockedAnalyticsItems: pulseBase.metrics.blockedAnalyticsItems,
     },
@@ -1599,7 +1612,7 @@ function buildDecisionState(pulseBase) {
     requiresHumanDecision: humanGateSignature.length > 0,
     hasOpenTechnicalWork: openItems.length > 0,
     repeatedGateCandidate: pulseBase.urgency === 'decision_batch' && openItems.length === 0,
-    note: 'Use signature changes to distinguish new operational signals from repeated human-gated analytics blockers.',
+    note: 'The signature tracks material operational state and excludes known-noise volume and filter-only queue items.',
   }
 }
 

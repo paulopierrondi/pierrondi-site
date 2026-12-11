@@ -11,6 +11,7 @@ It returns two layers:
 - `sources[]`: provider request logs from Railway/Vercel. This is useful for uptime, bots, AI crawlers, 4xx/5xx, and rough traffic movement.
 - `analytics.sources[]`: best-effort Plausible, GA4 Data API, and Google Search Console probes. This is the layer needed for users, sessions, pageviews, search clicks, impressions, CTR, and average position.
 - `actionBoard`: a consolidated next-action board built from source logs plus analytics blockers. It highlights commercial demand, conversion-path demand, GEO discovery, AI crawler visits, broken URLs, and missing GA4/Search Console/Plausible access.
+- Each source includes `sample.truncated`; when true, the provider returned the configured limit and request/unique counts must be treated as lower bounds rather than complete traffic totals.
 
 Each source also includes `intent` and `opportunities`:
 
@@ -91,6 +92,13 @@ Known-noise 4xx policy:
 - Commodity probes such as `/api/.env`, `/api/*`, `/api/auth/*`, `/api/common.js`, `/api/config.js`, and random `/curl/<hash>` paths are classified as `known_noise`, not growth/SEO defects.
 - Protected AgenticosCore API reads such as `/api/v1/me`, `/api/v1/me/onboarding`, and `/api/v1/market-intelligence` remain classified as expected auth probes when they return 401/403.
 - Real public commercial, conversion, or GEO URLs still remain actionable when they return 4xx/5xx.
+
+### Conversion event audit baseline
+
+- `pierrondi.dev`: the contact page and home-v2 contact form now emit `Contact_Form_Submitted` and `Contact_Form_Error` to Plausible and GA4 when consent and the respective script are available. The successful lead event maps to GA4 `generate_lead`.
+- FaithSchool: existing first-party instrumentation covers signup, lead-magnet CTA, checkout, purchase and subscription events; use the existing hourly growth monitor before changing labels or Ads configuration.
+- AgenticosCore: existing first-party event store and Consent Mode asset cover `scorecard_start`, `scorecard_submit`, `checkout_click`, `generate_lead` and `purchase`; verify the GA4 readback after property access is granted.
+- A provider-log request is not treated as a conversion. Reconcile these events against GA4/first-party event counts before scaling traffic.
 
 AgenticosCore GA4 unblock checklist:
 
