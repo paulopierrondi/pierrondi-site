@@ -17,6 +17,29 @@ export default function TreinamentosContent({ lang }: { lang: HomeLang }) {
 
   return (
     <main className={styles.main}>
+      <section className={styles.thesis} aria-labelledby="treinamentos-faq">
+        <Reveal>
+          <p className={styles.eyebrow}>{copy.faq.eyebrow}</p>
+          <h2 id="treinamentos-faq" className={styles.sectionTitle}>
+            {copy.faq.title}
+          </h2>
+        </Reveal>
+
+        <RevealStagger className={styles.methodList} staggerDelay={0.05}>
+          {copy.faq.items.map((item, index) => (
+            <RevealStaggerItem key={item.question}>
+              <div className={styles.methodItem}>
+                <span className={styles.k}>{String(index + 1).padStart(2, '0')}</span>
+                <div className={styles.t}>
+                  <p className={styles.formatName}>{item.question}</p>
+                  <p className={styles.formatDesc}>{item.answer}</p>
+                </div>
+              </div>
+            </RevealStaggerItem>
+          ))}
+        </RevealStagger>
+      </section>
+
       <section className={styles.thesis} aria-labelledby="treinamentos-thesis">
         <Reveal>
           <p className={styles.eyebrow}>{copy.thesis.eyebrow}</p>
