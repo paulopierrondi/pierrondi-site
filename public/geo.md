@@ -70,7 +70,7 @@ Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a
 
 ## Complete product catalog
 
-The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 79 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
+The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 distinct public-safe catalog entries across eight disciplines. Entries are typed as products, systems, apps, tools, labs, frameworks, cases, scaffolds, course foundations, or verified capabilities. It includes 20 independent App Store apps and a governed six-lane Multi-LLM operating system. Technical aliases and maintenance branches are consolidated; reserved client and enterprise work is excluded or represented only through sanitized capability statements.
 
 ## Flagship projects
 

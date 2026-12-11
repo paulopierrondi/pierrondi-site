@@ -195,7 +195,14 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     id: 'cantustudio', name: 'CantuStudio', shortCode: 'SATB', category: 'products-saas', featured: true, recent: true,
     summary: localized('Plataforma de harmonização coral que transforma melodias em arranjos SATB revisáveis.', 'Choir harmonization platform that turns melodies into reviewable SATB arrangements.'),
     proof: localized('Web em produção, app publicado e fluxo de importação, edição e exportação musical.', 'Production web product, published app, and music import, editing, and export workflows.'),
-    status: localized('Produto multiplataforma publicado', 'Published multi-platform product'), technologies: ['Next.js', 'Python', 'MusicXML', 'Swift'], href: 'https://cantustudio.app/gerar-arranjo-satb', external: true, cta: localized('Abrir CantuStudio', 'Open CantuStudio'),
+    status: localized('Multiplataforma · publicado', 'Multi-platform · published'), technologies: ['Next.js', 'Python', 'MusicXML', 'Swift'], href: 'https://cantustudio.app/gerar-arranjo-satb', external: true, cta: localized('Abrir CantuStudio', 'Open CantuStudio'),
+  }),
+  item({
+    // O botão baixa o DMG pela rota do site (lib/downloads.ts); a versão publicada muda só lá.
+    id: 'deixa', name: 'Deixa', shortCode: 'DX', category: 'products-saas', featured: true, recent: true, evidence: 'public-url',
+    summary: localized('App macOS para reuniões: transcreve no próprio Mac e, se você ligar a IA, sugere respostas durante a conversa.', 'macOS meeting app: transcribes on your own Mac and, when you turn AI on, suggests answers during the conversation.'),
+    proof: localized('DMG assinado (Developer ID) e notarizado pela Apple; o Whisper Large v3 Turbo roda no Mac, sem conta para transcrever.', 'Apple-notarized DMG signed with Developer ID; Whisper Large v3 Turbo runs on the Mac, with no account needed to transcribe.'),
+    status: localized('Mac Apple Silicon · macOS 15+', 'Apple Silicon Mac · macOS 15+'), technologies: ['Swift', 'ScreenCaptureKit', 'Whisper', 'Node.js'], href: '/downloads/deixa', cta: localized('Baixar para Mac', 'Download for Mac'),
   }),
   item({
     id: 'faithschool', name: 'FaithSchool', shortCode: 'FS', category: 'products-saas', featured: true,
@@ -270,7 +277,7 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     id: 'cotapulse', name: 'CotaPulse', shortCode: 'CP', category: 'products-saas', recent: true,
     summary: localized('Sistema para coleta incremental, diferenças, saúde de sessão e exportação operacional.', 'System for incremental collection, diffs, session health, and operational exports.'),
     proof: localized('Arquitetura fixture-first com dados sintéticos e jornada documentada; a URL pública direciona para autenticação.', 'Fixture-first architecture with synthetic data and a documented journey; the public URL routes to authentication.'),
-    status: localized('Produto funcional · acesso protegido', 'Functional product · protected access'), technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'Operations'], href: 'https://cotapulse-app.vercel.app', external: true, cta: localized('Abrir acesso protegido', 'Open protected access'),
+    status: localized('Funcional · acesso protegido', 'Functional · protected access'), technologies: ['FastAPI', 'Next.js', 'PostgreSQL', 'Operations'], href: 'https://cotapulse-app.vercel.app', external: true, cta: localized('Abrir acesso protegido', 'Open protected access'),
   }),
   item({
     id: 'navigation-cockpit', name: 'Navigation Cockpit', shortCode: 'NAV', category: 'products-saas', recent: true,
