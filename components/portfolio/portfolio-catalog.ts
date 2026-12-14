@@ -200,8 +200,8 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
   item({
     // O botão baixa o DMG pela rota do site (lib/downloads.ts); a versão publicada muda só lá.
     id: 'deixa', name: 'Deixa', shortCode: 'DX', category: 'products-saas', featured: true, recent: true, evidence: 'public-url',
-    summary: localized('App macOS para reuniões: transcreve no próprio Mac e, se você ligar a IA, sugere respostas durante a conversa.', 'macOS meeting app: transcribes on your own Mac and, when you turn AI on, suggests answers during the conversation.'),
-    proof: localized('DMG assinado (Developer ID) e notarizado pela Apple; o Whisper Large v3 Turbo roda no Mac, sem conta para transcrever.', 'Apple-notarized DMG signed with Developer ID; Whisper Large v3 Turbo runs on the Mac, with no account needed to transcribe.'),
+    summary: localized('App macOS open-source (MIT) para reuniões: transcreve no próprio Mac e, se você ligar a IA, gera insights, OCR de prints e diagramas SVG durante a conversa.', 'Open-source (MIT) macOS meeting app: transcribes on your own Mac and, when you turn AI on, delivers insights, screenshot OCR, and SVG diagrams during the call.'),
+    proof: localized('Código aberto em github.com/paulopierrondi/deixa com DMG 0.3.0 assinado (Developer ID) e notarizado pela Apple; Whisper Large v3 Turbo roda local, sem conta.', 'Open-source at github.com/paulopierrondi/deixa with an Apple-notarized 0.3.0 Developer ID DMG; Whisper Large v3 Turbo runs locally with no account.'),
     status: localized('Mac Apple Silicon · macOS 15+', 'Apple Silicon Mac · macOS 15+'), technologies: ['Swift', 'ScreenCaptureKit', 'Whisper', 'Node.js'], href: '/downloads/deixa', cta: localized('Baixar para Mac', 'Download for Mac'),
   }),
   item({

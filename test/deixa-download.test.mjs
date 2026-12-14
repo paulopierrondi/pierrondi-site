@@ -6,7 +6,7 @@ import * as iago from '../app/downloads/iago/route.ts'
 import * as meetly from '../app/downloads/meetly/route.ts'
 
 const DEIXA_RELEASE_URL =
-  'https://github.com/paulopierrondi/paulopierrondi.github.io/releases/download/deixa-v0.2.12/Deixa-0.2.12-arm64.dmg'
+  'https://github.com/paulopierrondi/deixa/releases/download/v0.3.0/Deixa-0.3.0-arm64.dmg'
 
 const routes = { deixa, iago, meetly }
 
@@ -38,5 +38,5 @@ test('the release URL is a versioned HTTPS asset on the public release repositor
   const url = new URL(DEIXA_RELEASE_URL)
   assert.equal(url.protocol, 'https:')
   assert.equal(url.hostname, 'github.com')
-  assert.match(url.pathname, /^\/paulopierrondi\/paulopierrondi\.github\.io\/releases\/download\/deixa-v\d+\.\d+\.\d+\/Deixa-\d+\.\d+\.\d+-arm64\.dmg$/)
+  assert.match(url.pathname, /^\/paulopierrondi\/deixa\/releases\/download\/v\d+\.\d+\.\d+\/Deixa-\d+\.\d+\.\d+-arm64\.dmg$/)
 })
