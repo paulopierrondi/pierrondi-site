@@ -40,4 +40,7 @@ test('o card da Deixa declara os requisitos do Mac e não promete IA ligada por 
   assert.ok(deixa.status.en.length <= 30, `EN status too long for the recent-card badge: ${deixa.status.en.length}`)
   assert.match(deixa.summary.pt, /se você ligar a IA/)
   assert.match(deixa.summary.en, /when you turn AI on/)
+  assert.equal(deixa.installCommand, 'brew install --cask paulopierrondi/tap/deixa')
+  assert.equal(deixa.secondaryHref, 'https://github.com/paulopierrondi/deixa')
+  assert.deepEqual(deixa.secondaryCta, { pt: 'Dar estrela no GitHub', en: 'Star on GitHub' })
 })
