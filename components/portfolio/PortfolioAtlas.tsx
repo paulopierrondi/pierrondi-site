@@ -11,6 +11,7 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Star,
   X,
 } from 'lucide-react'
 import {
@@ -312,14 +313,12 @@ export default function PortfolioAtlas({
               <div className={styles.productTags}>
                 {entry.technologies.slice(0, 4).map((technology) => <span key={technology}>{technology}</span>)}
               </div>
-              <a
+              <CardActionRow
+                entry={entry}
                 href={resolvePortfolioHref(entry, lang) ?? `#catalog-${entry.id}`}
-                target={entry.external ? '_blank' : undefined}
-                rel={entry.external ? 'noreferrer' : undefined}
-              >
-                {entry.href ? entry.cta?.[lang] ?? t.openProduct : t.seeInCatalog}
-                {entry.external ? <ArrowUpRight aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
-              </a>
+                primaryLabel={entry.href ? entry.cta?.[lang] ?? t.openProduct : t.seeInCatalog}
+                lang={lang}
+              />
             </motion.article>
           ))}
         </div>
@@ -519,11 +518,55 @@ function CatalogCard({
         <strong>{entry.status[lang]}</strong>
       </div>
       {href && (
-        <a href={href} target={entry.external ? '_blank' : undefined} rel={entry.external ? 'noreferrer' : undefined}>
-          {entry.cta?.[lang] ?? (lang === 'pt' ? 'Abrir evidência' : 'Open evidence')}
-          {entry.external ? <ArrowUpRight aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
-        </a>
+        <CardActionRow
+          entry={entry}
+          href={href}
+          primaryLabel={entry.cta?.[lang] ?? (lang === 'pt' ? 'Abrir evidência' : 'Open evidence')}
+          lang={lang}
+        />
       )}
     </article>
+  )
+}
+
+function CardActionRow({
+  entry,
+  href,
+  primaryLabel,
+  lang,
+}: {
+  entry: PortfolioCatalogEntry
+  href: string
+  primaryLabel: string
+  lang: PortfolioLang
+}) {
+  const primary = (
+    <a href={href} target={entry.external ? '_blank' : undefined} rel={entry.external ? 'noopener noreferrer' : undefined}>
+      {primaryLabel}
+      {entry.external ? <ArrowUpRight aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
+    </a>
+  )
+
+  if (!entry.secondaryHref && !entry.installCommand) return primary
+
+  return (
+    <>
+      {entry.installCommand && <code className={styles.installSnippet}>{entry.installCommand}</code>}
+      <div className={styles.cardActions}>
+        {primary}
+        {entry.secondaryHref && (
+          <a
+            href={entry.secondaryHref}
+            className={styles.secondaryAction}
+            target={entry.secondaryExternal ? '_blank' : undefined}
+            rel={entry.secondaryExternal ? 'noopener noreferrer' : undefined}
+          >
+            <Star aria-hidden="true" />
+            {entry.secondaryCta?.[lang] ?? 'GitHub'}
+            {entry.secondaryExternal && <ArrowUpRight aria-hidden="true" />}
+          </a>
+        )}
+      </div>
+    </>
   )
 }
