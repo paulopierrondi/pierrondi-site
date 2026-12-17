@@ -67,7 +67,7 @@ export default function PrivacidadePage() {
         <h2>5. Seus direitos</h2>
         <p>
           Você pode solicitar acesso, correção ou exclusão dos seus dados
-          escrevendo para <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a>.
+          escrevendo para <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a>.
           Respondemos em prazo razoável.
         </p>
 
@@ -81,7 +81,7 @@ export default function PrivacidadePage() {
         <h2>7. Contato</h2>
         <p>
           Dúvidas sobre privacidade? Escreva para{' '}
-          <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a>.
+          <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a>.
         </p>
     </LegalDocument>
   )

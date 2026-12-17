@@ -58,15 +58,15 @@ test('whatsapp links emit whatsapp_click with the current page', () => {
 })
 
 test('mailto links emit mailto_click with the current page', () => {
-  assert.deepEqual(classifyConversionClick('mailto:pierrondi@gmail.com', '/'), {
+  assert.deepEqual(classifyConversionClick('mailto:paulo@pierrondi.dev', '/'), {
     event: 'mailto_click',
     params: { page: '/' },
   })
-  assert.deepEqual(classifyConversionClick('mailto:pierrondi@gmail.com?subject=escopo', '/en'), {
+  assert.deepEqual(classifyConversionClick('mailto:paulo@pierrondi.dev?subject=escopo', '/en'), {
     event: 'mailto_click',
     params: { page: '/en' },
   })
-  assert.deepEqual(classifyConversionClick('  MAILTO:pierrondi@gmail.com', '/contato'), {
+  assert.deepEqual(classifyConversionClick('  MAILTO:paulo@pierrondi.dev', '/contato'), {
     event: 'mailto_click',
     params: { page: '/contato' },
   })

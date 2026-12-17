@@ -88,7 +88,7 @@ test('motion retune does not publish /sprint or drop home proof/engagement contr
   assert.doesNotMatch(sitemap, /path:\s*'\/sprint'/)
   assert.doesNotMatch(nextConfig, /source:\s*'\/sprint'/)
   assert.match(home, /meta\.id === 'hero' \? <ProofSection lang=\{lang\} \/>/)
-  assert.match(hero, /href=\{lang === 'pt' \? '\/engajamento' : '\/en\/engajamento'\}/)
+  assert.match(hero, /href=\{lang === 'pt' \? '\/paulo' : '\/en\/paulo'\}/)
   assert.match(hero, /href="#proof"/)
 })
 

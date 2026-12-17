@@ -1,0 +1,270 @@
+.labGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.labCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(20px, 2.5vw, 28px);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(19, 15, 11, 0.94) 0%, rgba(12, 10, 8, 0.96) 100%);
+  border: 1px solid rgba(245, 207, 159, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.labTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kicker {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f0a66b;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.badgePass {
+  background: rgba(22, 196, 86, 0.12);
+  border: 1px solid rgba(22, 196, 86, 0.4);
+  color: #6ce79a;
+}
+
+.badgeHold {
+  background: rgba(242, 200, 46, 0.12);
+  border: 1px solid rgba(242, 200, 46, 0.4);
+  color: #f6d76b;
+}
+
+.badgeBlock {
+  background: rgba(255, 71, 86, 0.13);
+  border: 1px solid rgba(255, 71, 86, 0.42);
+  color: #ff8b95;
+}
+
+.labTitle {
+  margin: 0;
+  font-family: var(--font-display), 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.2;
+  color: #f7f1e8;
+}
+
+.labSub {
+  margin: -6px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #b8ada1;
+}
+
+.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presetBtn {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #cfc3b6;
+  background: rgba(247, 241, 232, 0.03);
+  border: 1px solid rgba(245, 207, 159, 0.14);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.presetBtn:hover,
+.presetBtn:focus-visible {
+  border-color: rgba(240, 166, 107, 0.52);
+  color: #f7f1e8;
+  outline: none;
+}
+
+.presetBtnActive {
+  background: rgba(240, 166, 107, 0.15);
+  border-color: #f0a66b;
+  color: #f7f1e8;
+}
+
+.controlsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.controlField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(7, 6, 5, 0.66);
+  border: 1px solid rgba(245, 207, 159, 0.1);
+}
+
+.controlLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #b8ada1;
+  font-variant-numeric: tabular-nums;
+}
+
+.controlLabel strong {
+  color: #f7f1e8;
+}
+
+.slider {
+  width: 100%;
+  min-height: 28px;
+  accent-color: #f0a66b;
+  cursor: pointer;
+}
+
+.metricsStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricBox {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(7, 6, 5, 0.78);
+  border: 1px solid rgba(245, 207, 159, 0.11);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricKey {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f8379;
+}
+
+.metricVal {
+  font-size: clamp(12.5px, 1.15vw, 15px);
+  font-weight: 700;
+  color: #f7f1e8;
+  overflow-wrap: anywhere;
+}
+
+.invariantsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.invariantItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(247, 241, 232, 0.025);
+  border: 1px solid rgba(245, 207, 159, 0.09);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: #cfc3b6;
+}
+
+.invOk {
+  color: #6ce79a;
+  font-weight: 700;
+}
+
+.invFail {
+  color: #ff8b95;
+  font-weight: 700;
+}
+
+.codeOutput {
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #060504;
+  border: 1px solid rgba(245, 207, 159, 0.13);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #d7cabd;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tamperBtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(247, 241, 232, 0.04);
+  color: #e9dfd4;
+  border: 1px solid rgba(245, 207, 159, 0.18);
+}
+
+.tamperBtnActive {
+  background: rgba(255, 71, 86, 0.15);
+  border-color: rgba(255, 71, 86, 0.5);
+  color: #ff9ba3;
+}
+
+@media (max-width: 1024px) {
+  .labGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .controlsGrid,
+  .metricsStrip,
+  .invariantsList {
+    grid-template-columns: 1fr;
+  }
+}

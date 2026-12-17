@@ -83,13 +83,14 @@ const languageSwitcherHiddenPrefixes = [
   '/obrigado',
   '/paulo',
   '/en/paulo',
+  '/sig',
   '/whypaulo',
   '/control_tower',
   '/automacoes',
 ]
 
 export function getCurrentLanguage(pathname: string): HomeLang {
-  if (pathname === '/en' || pathname.startsWith('/en/')) return 'en'
+  if (pathname === '/en' || pathname.startsWith('/en/') || pathname === '/sig') return 'en'
   if (
     pathname === '/ai-search' ||
     pathname === '/answers' ||

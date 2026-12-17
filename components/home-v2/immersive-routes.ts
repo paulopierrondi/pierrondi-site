@@ -18,7 +18,7 @@ export function usesHomeChrome(pathname: string): boolean {
 // Internal tools that render their own complete app shell (nav, chrome,
 // footer) — the public marketing SiteNav/SiteFooter must not layer on top
 // of these. Not public brand pages, so they don't need to look like one.
-const OWN_APP_CHROME_PREFIXES = ['/crm', '/control_tower', '/automacoes']
+const OWN_APP_CHROME_PREFIXES = ['/crm', '/control_tower', '/automacoes', '/paulo', '/en/paulo', '/sig']
 
 export function usesOwnAppChrome(pathname: string): boolean {
   return OWN_APP_CHROME_PREFIXES.some(

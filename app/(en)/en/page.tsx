@@ -7,7 +7,7 @@ import HomeV2 from '@/components/home-v2/HomeV2'
 export const metadata: Metadata = {
   title: 'Paulo Pierrondi — governed AI operations',
   description:
-    'Operating system for AI: AgentOps, governance and evidence — measurable outcomes and automations (not loose hours). FSI at ServiceNow and public systems.',
+    'Applied AI systems engineering: deterministic multi-agent runtimes, typed confidence routers, FSI constraint solvers, and shipped multi-platform code.',
   keywords: [
     'Paulo Pierrondi',
     'Enterprise AI Operator',

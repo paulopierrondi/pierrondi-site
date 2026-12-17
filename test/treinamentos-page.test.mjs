@@ -54,15 +54,12 @@ test('training pages publish canonical, hreflang and a complete Open Graph image
   }
 })
 
-test('training is reachable from the global nav, footer and sitemap', async () => {
-  const [nav, footer, sitemap] = await Promise.all([
-    read('components/public-navigation.ts'),
+test('training is reachable from the global footer and sitemap', async () => {
+  const [footer, sitemap] = await Promise.all([
     read('components/SiteFooter.tsx'),
     read('app/sitemap.ts'),
   ])
 
-  assert.ok(nav.includes("key: 'training', label: 'Treinamentos', href: '/treinamentos'"))
-  assert.ok(nav.includes("key: 'training', label: 'Training', href: '/en/treinamentos'"))
   assert.ok(footer.includes("{ label: 'Treinamentos', href: '/treinamentos' }"))
   assert.ok(footer.includes("{ label: 'Training', href: '/en/treinamentos' }"))
   assert.match(sitemap, /path:\s*'\/treinamentos'/)

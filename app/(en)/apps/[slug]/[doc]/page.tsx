@@ -58,7 +58,7 @@ function SupportContent({ app }: { app: AppEntry }) {
         <h2>Contact</h2>
         <p>
           For help with {app.name}, contact{' '}
-          <a href={`mailto:pierrondi@gmail.com?subject=${encodeURIComponent(app.contactSubject)}`}>pierrondi@gmail.com</a>.
+          <a href={`mailto:paulo@pierrondi.dev?subject=${encodeURIComponent(app.contactSubject)}`}>paulo@pierrondi.dev</a>.
           Include the app name, device model, iOS version and a short description of the issue.
         </p>
       </section>
@@ -144,7 +144,7 @@ function PrivacyContent({ app }: { app: AppEntry }) {
           <h2>Your choices</h2>
           <p>
             You can avoid AI photo processing by not submitting a try-on request. You can delete local app data from your
-            device and contact <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a> to request access, correction or
+            device and contact <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a> to request access, correction or
             deletion of app-related data.
           </p>
         </section>
@@ -175,7 +175,7 @@ function PrivacyContent({ app }: { app: AppEntry }) {
           <h2>Your choices</h2>
           <p>
             You can remove local gameplay data by deleting the app from the device. For privacy questions, contact{' '}
-            <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a>.
+            <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a>.
           </p>
         </section>
       </div>
@@ -210,7 +210,7 @@ function PrivacyContent({ app }: { app: AppEntry }) {
       <section>
         <h2>Your choices</h2>
         <p>
-          Contact <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a> to request access, correction or deletion of
+          Contact <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a> to request access, correction or deletion of
           app-related account data. Some records may be retained when required for security, legal or transaction integrity.
         </p>
       </section>
@@ -265,7 +265,7 @@ function TermsContent({ app }: { app: AppEntry }) {
         <h2>Contact</h2>
         <p>
           Questions about these terms can be sent to{' '}
-          <a href={`mailto:pierrondi@gmail.com?subject=${encodeURIComponent(app.contactSubject)}`}>pierrondi@gmail.com</a>.
+          <a href={`mailto:paulo@pierrondi.dev?subject=${encodeURIComponent(app.contactSubject)}`}>paulo@pierrondi.dev</a>.
         </p>
       </section>
     </div>

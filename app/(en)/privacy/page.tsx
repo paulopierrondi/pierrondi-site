@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
         <h2>5. Your rights</h2>
         <p>
           You can request access, correction, or deletion of your data by writing
-          to <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a>. We
+          to <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a>. We
           respond within a reasonable timeframe.
         </p>
 
@@ -79,7 +79,7 @@ export default function PrivacyPolicyPage() {
         <h2>7. Contact</h2>
         <p>
           Privacy questions? Email{' '}
-          <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a>.
+          <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a>.
         </p>
     </LegalDocument>
   )

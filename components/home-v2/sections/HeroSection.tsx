@@ -12,6 +12,7 @@ import {
 } from 'framer-motion'
 import { useHydratedReducedMotion } from '@/lib/use-hydrated-reduced-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import MagneticButton from '@/components/ui/MagneticButton'
 import { COPY } from '../copy'
 import type { SectionProps } from '../types'
 import sceneStyles from '../three/FrontierEventHorizon.module.css'
@@ -146,6 +147,73 @@ function HeroBackdrop({
   )
 }
 
+function HeroActionsBlock({
+  lang,
+  hero,
+  itemVariants,
+}: {
+  lang: SectionProps['lang']
+  hero: (typeof COPY)['en']['hero']
+  itemVariants: Variants
+}) {
+  return (
+    <>
+      <motion.ul className={styles.badges} variants={itemVariants}>
+        {hero.badges.map((badge) => {
+          const isProofBadge = badge === 'Resultado mensurável' || badge === 'Measurable outcomes'
+          return (
+            <li key={badge} className={styles.badge}>
+              {isProofBadge ? <a className={styles.badgeLink} href="#proof">{badge}</a> : badge}
+            </li>
+          )
+        })}
+      </motion.ul>
+
+      <motion.div className={styles.ctas} data-hero-ctas variants={itemVariants}>
+        <MagneticButton variant="primary" href={hero.ctaPrimary.href} className={styles.ctaPrimary}>
+          <span>{hero.ctaPrimary.label}</span>
+          <ArrowUpRight className={styles.ctaIcon} aria-hidden="true" />
+        </MagneticButton>
+        <MagneticButton variant="secondary" href={hero.ctaSecondary.href} className={styles.ctaSecondary}>
+          <span>{hero.ctaSecondary.label}</span>
+          <ArrowDown className={styles.ctaIcon} aria-hidden="true" />
+        </MagneticButton>
+      </motion.div>
+
+      <motion.nav
+        className={styles.lanes}
+        data-hero-lanes
+        aria-label={lang === 'pt' ? 'Rotas de entrada' : 'Entry routes'}
+        variants={itemVariants}
+      >
+        {hero.lanes.map((lane) => (
+          <a
+            key={lane.kicker}
+            className={styles.lane}
+            data-hero-lane={lane.kicker.toLowerCase()}
+            href={lane.href}
+          >
+            <span className={styles.laneKicker}>{lane.kicker}</span>
+            <span className={styles.laneLabel}>{lane.label}</span>
+            <ArrowUpRight className={styles.laneIcon} aria-hidden="true" />
+          </a>
+        ))}
+      </motion.nav>
+
+      <motion.p className={styles.engagementHint} variants={itemVariants}>
+        <a
+          className={styles.engagementLink}
+          data-hero-dossier
+          href={lang === 'pt' ? '/paulo' : '/en/paulo'}
+        >
+          {lang === 'pt' ? 'Dossiê interativo & simuladores ao vivo' : 'Interactive engineering dossier & live solvers'}
+          <span aria-hidden="true"> →</span>
+        </a>
+      </motion.p>
+    </>
+  )
+}
+
 export default function HeroSection({ lang }: SectionProps) {
   const heroRef = useRef<HTMLElement>(null)
   const hero = COPY[lang].hero
@@ -163,8 +231,6 @@ export default function HeroSection({ lang }: SectionProps) {
     useTransform(scrollYProgress, [0, 0.9], [1, reducedMotion ? 1 : 0.78]),
     SCENE_SPRING,
   )
-  // Keep the full headline in the DOM at every stage. CSS reveals it visually,
-  // avoiding the post-hydration text collapse caused by a JS typewriter.
   const fullLine2 = hero.headlineLine2
   const [firstName, ...remainingName] = hero.headlineLine1.split(' ')
   const itemVariants = itemVariantsFor(reducedMotion)
@@ -175,50 +241,23 @@ export default function HeroSection({ lang }: SectionProps) {
       <HeroTelemetry lang={lang} />
 
       <div className={styles.content}>
-        <motion.div
-          className={styles.inner}
-          variants={CONTAINER_VARIANTS}
-          initial={false}
-          animate="visible"
-        >
-          <motion.div
-            className={styles.tagline}
-            data-hero-prelude
-            variants={itemVariants}
-          >
-            <span className={styles.bracket} aria-hidden="true">
-              [
-            </span>
-            {' '}
-            <span className={styles.preludeIndex}>001</span>
-            {' '}
-            <span className={styles.preludeDivider} aria-hidden="true">
-              /
-            </span>
-            {' '}
-            <span className={styles.taglineText}>{hero.tagline}</span>
-            {' '}
-            <span className={styles.bracket} aria-hidden="true">
-              ]
-            </span>
-            {' '}
+        <motion.div className={styles.inner} variants={CONTAINER_VARIANTS} initial={false} animate="visible">
+          <motion.div className={styles.tagline} data-hero-prelude variants={itemVariants}>
+            <span className={styles.bracket} aria-hidden="true">[</span>{' '}
+            <span className={styles.preludeIndex}>001</span>{' '}
+            <span className={styles.preludeDivider} aria-hidden="true">/</span>{' '}
+            <span className={styles.taglineText}>{hero.tagline}</span>{' '}
+            <span className={styles.bracket} aria-hidden="true">]</span>{' '}
             <span className={styles.sceneStatus} aria-hidden="true">
               <i /> {lang === 'pt' ? 'EVIDÊNCIA ATIVA' : 'EVIDENCE ACTIVE'}
             </span>
           </motion.div>
 
-          <motion.h1
-            id={HEADING_ID}
-            className={styles.headline}
-            variants={HEADLINE_VARIANTS}
-          >
+          <motion.h1 id={HEADING_ID} className={styles.headline} variants={HEADLINE_VARIANTS}>
             <motion.span className={styles.line1} variants={itemVariants}>
               <span>{firstName}</span>{' '}
-              {remainingName.length > 0 ? (
-                <span>{remainingName.join(' ')}</span>
-              ) : null}
-            </motion.span>
-            {' '}
+              {remainingName.length > 0 ? <span>{remainingName.join(' ')}</span> : null}
+            </motion.span>{' '}
             <motion.span className={styles.line2} variants={itemVariants}>
               <span className={styles.line2Text}>{fullLine2}</span>
             </motion.span>
@@ -228,68 +267,7 @@ export default function HeroSection({ lang }: SectionProps) {
             {hero.description}
           </motion.p>
 
-          <motion.ul className={styles.badges} variants={itemVariants}>
-            {hero.badges.map((badge) => {
-              const isProofBadge =
-                badge === 'Resultado mensurável' || badge === 'Measurable outcomes'
-              return (
-                <li key={badge} className={styles.badge}>
-                  {isProofBadge ? (
-                    <a className={styles.badgeLink} href="#proof">
-                      {badge}
-                    </a>
-                  ) : (
-                    badge
-                  )}
-                </li>
-              )
-            })}
-          </motion.ul>
-
-          <motion.div
-            className={styles.ctas}
-            data-hero-ctas
-            variants={itemVariants}
-          >
-            <a className={styles.ctaPrimary} href={hero.ctaPrimary.href}>
-              <span>{hero.ctaPrimary.label}</span>
-              <ArrowDown className={styles.ctaIcon} aria-hidden="true" />
-            </a>
-            <a className={styles.ctaSecondary} href={hero.ctaSecondary.href}>
-              {hero.ctaSecondary.label}
-            </a>
-          </motion.div>
-
-          <motion.nav
-            className={styles.lanes}
-            data-hero-lanes
-            aria-label={lang === 'pt' ? 'Rotas de entrada' : 'Entry routes'}
-            variants={itemVariants}
-          >
-            {hero.lanes.map((lane) => (
-              <a
-                key={lane.kicker}
-                className={styles.lane}
-                data-hero-lane={lane.kicker.toLowerCase()}
-                href={lane.href}
-              >
-                <span className={styles.laneKicker}>{lane.kicker}</span>
-                <span className={styles.laneLabel}>{lane.label}</span>
-                <ArrowUpRight className={styles.laneIcon} aria-hidden="true" />
-              </a>
-            ))}
-          </motion.nav>
-
-          <motion.p className={styles.engagementHint} variants={itemVariants}>
-            <a
-              className={styles.engagementLink}
-              data-hero-engagement
-              href={lang === 'pt' ? '/engajamento' : '/en/engajamento'}
-            >
-              {lang === 'pt' ? 'Modelo de engajamento' : 'Engagement model'}
-              <span aria-hidden="true"> →</span>
-            </a>
-          </motion.p>
+          <HeroActionsBlock lang={lang} hero={hero} itemVariants={itemVariants} />
         </motion.div>
       </div>
     </section>

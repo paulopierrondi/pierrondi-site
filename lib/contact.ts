@@ -1,6 +1,7 @@
 export const CONTACT = {
-  email: 'pierrondi@gmail.com',
+  email: 'paulo@pierrondi.dev',
   linkedin: 'https://br.linkedin.com/in/paulopierrondi',
+  linkedinGlobal: 'https://www.linkedin.com/in/paulopierrondi/',
   github: 'https://github.com/paulopierrondi',
   whatsapp: {
     display: '+55 11 99626-2975',

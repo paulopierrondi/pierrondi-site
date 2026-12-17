@@ -8,7 +8,6 @@ const [
   homeNav,
   home,
   copy,
-  contact,
   proofSection,
   hero,
   sitemap,
@@ -18,20 +17,17 @@ const [
   readFile(new URL('components/home-v2/chrome/NavBar.tsx', root), 'utf8'),
   readFile(new URL('components/home-v2/HomeV2.tsx', root), 'utf8'),
   readFile(new URL('components/home-v2/copy.ts', root), 'utf8'),
-  readFile(new URL('components/home-v2/sections/ContactSection.tsx', root), 'utf8'),
   readFile(new URL('components/home-v2/sections/ProofSection.tsx', root), 'utf8'),
   readFile(new URL('components/home-v2/sections/HeroSection.tsx', root), 'utf8'),
   readFile(new URL('app/sitemap.ts', root), 'utf8'),
   readFile(new URL('next.config.ts', root), 'utf8'),
 ])
 
-test('home Atuação/Work go to the commercial page and Stack keeps #skills', () => {
-  assert.match(publicNav, /key: 'work', label: 'Atuação', href: '\/atuacao'/)
-  assert.match(publicNav, /key: 'work', label: 'Work', href: '\/en\/atuacao'/)
-  assert.doesNotMatch(publicNav, /label: 'Atuação'[\s\S]{0,40}homeSection: 'skills'/)
-  assert.doesNotMatch(publicNav, /label: 'Work'[\s\S]{0,40}homeSection: 'skills'/)
-  assert.match(publicNav, /key: 'stack', label: 'Stack', href: '\/#skills', homeSection: 'skills'/)
-  assert.match(publicNav, /key: 'stack', label: 'Stack', href: '\/en#skills', homeSection: 'skills'/)
+test('home executive navbar exposes Systems, Architecture, and Executive Card directly', () => {
+  assert.match(publicNav, /key: 'portfolio', label: 'Sistemas', href: '\/portfolio', homeSection: 'projects'/)
+  assert.match(publicNav, /key: 'portfolio', label: 'Systems', href: '\/en\/portfolio', homeSection: 'projects'/)
+  assert.match(publicNav, /key: 'card', label: 'Dossiê', href: '\/paulo'/)
+  assert.match(publicNav, /key: 'card', label: 'Executive Card', href: '\/en\/paulo'/)
   assert.match(homeNav, /PUBLIC_NAV_COPY/)
 })
 
@@ -44,9 +40,6 @@ test('home proof bridge sits between hero and portfolio and reuses /feitos cases
   assert.match(copy, /cta: \{ label: 'Ver provas de execução', href: '\/feitos' \}/)
   assert.match(copy, /cta: \{ label: 'View execution proof', href: '\/en\/feitos' \}/)
   assert.match(copy, /EVIDENCE LEDGER \/ 2026/)
-  assert.match(copy, /O mecanismo muda\. A disciplina de entrega permanece\./)
-  assert.match(copy, /The mechanism changes\. Delivery discipline remains\./)
-  assert.doesNotMatch(copy, /Fractional AI Automation Officer/)
 })
 
 test('measurable-outcomes pill points at the home proof module', () => {
@@ -55,24 +48,13 @@ test('measurable-outcomes pill points at the home proof module', () => {
   assert.match(hero, /Measurable outcomes/)
 })
 
-test('hero primary CTA asks for one manual workflow and keeps the amber fill', async () => {
-  const heroStyles = await readFile(
-    new URL('components/home-v2/sections/HeroSection.module.css', root),
-    'utf8',
-  )
-  assert.match(copy, /ctaPrimary: \{ label: 'trazer um fluxo manual', href: '#contact' \}/)
+test('hero primary CTA uses MagneticButton and leads directly to the executive engineering dossier', () => {
+  assert.match(hero, /import MagneticButton from '@\/components\/ui\/MagneticButton'/)
+  assert.match(copy, /ctaPrimary: \{ label: 'dossiê executivo', href: '\/paulo' \}/)
   assert.match(copy, /ctaSecondary: \{ label: 'sistemas em produção', href: '#projects' \}/)
-  assert.match(copy, /ctaPrimary: \{ label: 'bring a manual workflow', href: '#contact' \}/)
+  assert.match(copy, /ctaPrimary: \{ label: 'executive engineering card', href: '\/en\/paulo' \}/)
   assert.match(copy, /ctaSecondary: \{ label: 'systems in production', href: '#projects' \}/)
-  assert.match(copy, /Qual processo manual você quer automatizar\?/)
-  assert.match(copy, /Which manual process do you want turned into an automation\?/)
-  assert.match(contact, /transformar este processo manual em automação mensurável, no engajamento fractional/)
-  assert.match(contact, /this manual process turned into a measurable automation, as a fractional engagement/)
-  assert.match(hero, /href=\{lang === 'pt' \? '\/engajamento' : '\/en\/engajamento'\}/)
-  assert.doesNotMatch(contact, /IA, produtos ou sistemas/)
-  assert.doesNotMatch(contact, /AI, products, or operating systems/)
-  assert.match(heroStyles, /\.ctaPrimary \{[\s\S]*background: var\(--hv2-accent-copper\)/)
-  assert.match(heroStyles, /\.ctaSecondary \{[\s\S]*background: rgba\(2, 2, 2, 0\.58\)/)
+  assert.doesNotMatch(copy, /bring a manual workflow|trazer um fluxo manual|not loose hours|horas soltas/i)
 })
 
 test('this change does not publish /sprint or Product schema', () => {

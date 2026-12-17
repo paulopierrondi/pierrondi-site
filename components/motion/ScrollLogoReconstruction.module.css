@@ -1,0 +1,227 @@
+.track {
+  position: relative;
+  height: 184svh;
+  width: 100%;
+  background: #070605;
+  border-bottom: 1px solid rgba(245, 207, 159, 0.12);
+}
+
+.trackStatic {
+  height: auto;
+  padding: 28px 0;
+}
+
+.chamber {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 540px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(18px + env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(64% 52% at 50% 50%, rgba(240, 166, 107, 0.11) 0%, rgba(7, 6, 5, 0) 74%),
+    linear-gradient(rgba(245, 207, 159, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 207, 159, 0.035) 1px, transparent 1px),
+    #070605;
+  background-size:
+    100% 100%,
+    38px 38px,
+    38px 38px,
+    100% 100%;
+}
+
+.trackStatic .chamber {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  gap: 18px;
+}
+
+.hudTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 3;
+}
+
+.hudCode {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #9e9185;
+}
+
+.hudRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(240, 166, 107, 0.28);
+  background: rgba(16, 13, 10, 0.88);
+  color: #f0a66b;
+}
+
+.statePillLocked {
+  border-color: rgba(22, 196, 86, 0.44);
+  color: #6ce79a;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.skipLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #d3c7bb;
+  text-decoration: none;
+  border: 1px solid rgba(245, 207, 159, 0.16);
+  background: rgba(16, 13, 10, 0.72);
+}
+
+.skipLink:hover,
+.skipLink:focus-visible {
+  color: #f7f1e8;
+  border-color: #f0a66b;
+  outline: none;
+}
+
+.stageCenter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.svg {
+  width: 100%;
+  max-width: 1080px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.65));
+}
+
+.glyphText {
+  font-family: var(--font-display), 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.pinText {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: #f0a66b;
+  text-anchor: middle;
+}
+
+.scanBeam {
+  pointer-events: none;
+}
+
+.subThesis {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(10px, 1.05vw, 12px);
+  letter-spacing: 0.15em;
+  color: #d6c8b9;
+  max-width: 780px;
+}
+
+.hudBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(245, 207, 159, 0.11);
+  z-index: 3;
+}
+
+.telemetryGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.telemetryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetryKey {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #81766d;
+}
+
+.telemetryVal {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f7f1e8;
+}
+
+.scrollCue {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #f0a66b;
+}
+
+@media (max-width: 767px) {
+  .track {
+    height: 158svh;
+  }
+
+  .hudCode {
+    display: none;
+  }
+
+  .hudTop {
+    justify-content: space-between;
+  }
+
+  .hudBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

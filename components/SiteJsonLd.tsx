@@ -1,5 +1,5 @@
 import JsonLd from '@/components/JsonLd'
-import { OFFICIAL_SAME_AS } from '@/lib/contact'
+import { CONTACT, OFFICIAL_SAME_AS } from '@/lib/contact'
 import { SITE_URL } from '@/lib/site'
 
 const siteSchema = {
@@ -34,7 +34,7 @@ const siteSchema = {
       // Homepage is the official brand/person entity URL (not /paulo).
       url: SITE_URL,
       image: `${SITE_URL}/assets/paulo-pierrondi-executive-neural.jpg`,
-      email: 'pierrondi@gmail.com',
+      email: CONTACT.email,
       jobTitle: 'Technical Account Executive',
       description:
         'Technical Account Executive na ServiceNow, arquiteto de IA e full-stack builder. Constrói sistemas multi-agente, plataformas de automação, apps e frameworks com governança e trilhas de evidência.',

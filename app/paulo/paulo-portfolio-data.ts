@@ -17,6 +17,9 @@ export interface ShippedSystemItem {
   summary: string
   mechanism: string
   stack: string[]
+  blueprintLabel: string
+  blueprintInvariants: string[]
+  blueprintContract: string
   actions: Array<{ label: string; href: string; external?: boolean; download?: boolean }>
 }
 
@@ -25,7 +28,8 @@ export interface ArchitectureItem {
   title: string
   subtitle: string
   outcome: string
-  href: string
+  systemId?: string
+  href?: string
   linkLabel: string
   external?: boolean
 }
@@ -34,6 +38,13 @@ export interface CapabilityItem {
   icon: LucideIcon
   title: string
   copy: string
+}
+
+export interface AsymmetricEdgeItem {
+  index: string
+  title: string
+  metric: string
+  body: string
 }
 
 const ROUTING_SIGNALS = [
@@ -191,269 +202,105 @@ export function buildDiagrams(lang: PauloLang): DiagramSpec[] {
 }
 
 export const PAULO_PORTFOLIO_COPY = {
-  pt: {
-    nav: {
-      aria: 'Seções do portfólio executivo',
-      thesis: 'Tese',
-      proof: 'Métricas',
-      systems: 'Sistemas',
-      work: 'Engenharia',
-      motion: 'Arquiteturas',
-      contact: 'Contato',
-      language: 'EN',
-      languageHref: '/en/paulo',
-      languageLabel: 'Abrir versão em inglês (/en/paulo)',
-      motionOn: 'Pausar fluxo',
-      motionOff: 'Ativar fluxo',
-      motionOnLabel: 'Pausar animações de arquitetura',
-      motionOffLabel: 'Ativar animações de arquitetura',
-    },
-    hero: {
-      eyebrow: 'Portfólio executivo · Applied AI Systems & AgentOps',
-      title: 'Sistemas determinísticos ao redor de IA probabilística.',
-      lead:
-        'Engenharia de sistemas de IA aplicada e arquitetura FSI na ServiceNow. Construo runtimes multi-agente, roteadores tipados por confiança, inferência local/híbrida e automações financeiras em Python, TypeScript e Swift.',
-      specs: [
-        ['DOMÍNIO', 'Serviços Financeiros Regulados (FSI)'],
-        ['STACK', 'Python · TypeScript · Swift · PostgreSQL'],
-        ['RUNTIME IA', 'Roteamento Tipado · Evals · Local/Cloud · MCP'],
-        ['ESCOPO', 'Execução Global (BR · US · EMEA)'],
-      ] as const,
-      aboutLabel: 'Trajetória e tese completa:',
-      aboutLinkText: 'sobre Paulo Pierrondi',
-      aboutHref: '/about',
-      ctaPrimary: 'Iniciar conversa técnica',
-      ctaSecondary: 'Inspecionar sistemas',
-      portrait: 'Retrato executivo de Paulo Pierrondi',
-      statusLabel: 'APPLIED AI · ARQUITETURA FSI',
-      statusStrong: 'Runtimes governados & sistemas em produção',
-    },
-    proofTitle: 'Não é apresentação de slides. É engenharia em produção.',
-    proofLead:
-      'Cada tese arquitetural roda em código versionado: controle de contexto por hash, baterias de avaliação, redação de segredos em memória e produtos publicados.',
-    metrics: [
-      ['60+', 'agentes sob atestação SHA-256 e gates de risco'],
-      ['484', 'testes automatizados verdes no runtime local Deixa'],
-      ['20', 'aplicativos iOS e iPadOS publicados na App Store'],
-      ['60–85%', 'redução de custo LLM via prefix cache e tiers'],
-    ] as const,
-    systemsSection: {
-      title: 'Sistemas auditáveis em operação.',
-      lead:
-        'Quatro frentes que demonstram engenharia de software, controle de risco em IA e modelagem determinística sobre fluxos complexos — sem expor dados confidenciais.',
-      items: [
-        {
-          id: 'deixa',
-          tag: 'OPEN SOURCE · APPLE NOTARIZED',
-          status: 'macOS 15+ · Apple Silicon',
-          title: 'Deixa — Runtime Local-First de IA em Tempo Real',
-          summary:
-            'Aplicação nativa macOS que captura áudio/contexto e transcreve localmente no Mac com Whisper Large v3 Turbo, acoplada a motor dual Ollama local / DeepSeek sob opt-in.',
-          mechanism:
-            'Inclui modo RAM-only sem persistência em disco, egress-guard determinístico para redação de segredos antes de qualquer chamada externa e 484 testes no CI.',
-          stack: ['Swift', 'ScreenCaptureKit', 'Whisper v3 Turbo', 'Ollama', 'Node.js'],
-          actions: [
-            { label: 'Repositório GitHub', href: 'https://github.com/paulopierrondi/deixa', external: true },
-            { label: 'Baixar DMG notarizado', href: '/downloads/deixa', download: true },
-          ],
-        },
-        {
-          id: 'agent-hub',
-          tag: 'CONTROL PLANE · TYPED ROUTING',
-          status: 'Em produção · 170+ repositórios',
-          title: 'Agent Hub + JEV — Sistema Operacional Multi-Agente',
-          summary:
-            'Plano de controle que orquestra mais de 60 agentes especialistas com registry, scheduler, worktrees isoladas, memória estruturada e trilha de auditoria.',
-          mechanism:
-            'Motor de decisão tipado (JEV) opera por bandas de confiança (>= 0.85 aceita, >= 0.60 retém, abaixo cai em rota determinística) com validação host-verified SHA-256.',
-          stack: ['Python', 'TypeScript', 'MCP', 'SHA-256 Gates', 'Eval Harness'],
-          actions: [{ label: 'Ver dossiê de execução', href: '/feitos' }],
-        },
-        {
-          id: 'fsi-pricing-engine',
-          tag: 'FSI ARCHITECTURE · CASE ANONIMIZADO',
-          status: 'Automação determinística + agêntica',
-          title: 'Motor Multi-Restrição de Modelagem & Precificação FSI',
-          summary:
-            'Arquitetura de engenharia que substitui cascatas manuais em planilhas complexas na estruturação de contratos enterprise multi-ano em serviços financeiros.',
-          mechanism:
-            'Reconcilia histórico contratual, pisos de preço (MTP), dependências de portfólio e regras de alçada para gerar estruturas validadas em minutos.',
-          stack: ['Python', 'TypeScript', 'Rules Engine', 'CRM Integration', 'Audit'],
-          actions: [{ label: 'Provas de execução enterprise', href: '/feitos' }],
-        },
-        {
-          id: 'fsdm-validator',
-          tag: 'DECLARATIVE ENGINE · MULTI-PLATFORM',
-          status: 'App público + 20 apps App Store',
-          title: 'CSDM / FSDM Validator & Portfólio Multiplataforma',
-          summary:
-            'Motor declarativo em Python/FastAPI que avalia maturidade de grafos de dados financeiros (61K+ registros), sugere correções com confiança >= 0.95 e mantém rollback de 24h.',
-          mechanism:
-            'Complementado por produtos completos em produção como CantuStudio (harmonização coral por IA + MusicXML) e 20 apps independentes na App Store (BR/US).',
-          stack: ['Python', 'FastAPI', 'Pydantic', 'Next.js', 'SwiftUI'],
-          actions: [
-            {
-              label: 'Abrir FSDM Validator',
-              href: 'https://csdm-validator-production.up.railway.app',
-              external: true,
-            },
-            { label: 'Atlas completo de produtos', href: '/portfolio' },
-          ],
-        },
-      ] as ShippedSystemItem[],
-    },
-    operating: {
-      title: 'Disciplina de engenharia para ambientes de alto risco.',
-      body:
-        'Em finanças e operações críticas, LLMs puros falham por variância. Meu foco é a camada determinística que torna a IA confiável, mensurável e auditável.',
-    },
-    capabilities: [
-      {
-        icon: ShieldCheck,
-        title: 'Guardrails determinísticos e risco',
-        copy:
-          'Bandas de confiança, refusal gates, schemas tipados, atestação criptográfica de contexto e controle de raio de explosão antes da execução.',
-      },
-      {
-        icon: BrainCircuit,
-        title: 'Inferência LLM, RAG e custo',
-        copy:
-          'Retrieval híbrido (vetor + FTS), prefix prompt caching, roteamento entre modelos locais e frontier, e eval harnesses contra regressão.',
-      },
-      {
-        icon: Network,
-        title: 'Sistemas financeiros e FSI',
-        copy:
-          'Motores de regras e precificação multi-restrição, conformidade de grafos FSDM/CSDM, reconciliação idempotente e governança regulada.',
-      },
-      {
-        icon: Cpu,
-        title: 'Execução full-stack ponta a ponta',
-        copy:
-          'Da API Python/FastAPI e interfaces Next.js/TypeScript até runtimes macOS assinados/notarizados pela Apple e 20 apps publicados em Swift.',
-      },
-    ] as CapabilityItem[],
-    architectureTitle: 'Arquiteturas operacionais em sinal vivo.',
-    architectureLead:
-      'Quatro fluxos que ilustram como intenção, dados, política de risco, inferência local/cloud e validação convergem em software confiável.',
-    architectures: [
-      {
-        tag: 'Architecture 01',
-        title: 'Roteamento probabilístico tipado & gates de risco',
-        subtitle:
-          'Intento passa por manifesto SHA-256, bandas de confiança, avaliação de impacto e gate de política antes de acionar o runner e o ledger.',
-        outcome: 'Resultado: autonomia multi-agente com zero mutação fora de escopo.',
-        href: '/feitos/agentes-governados',
-        linkLabel: 'Explorar arquitetura de agentes',
-      },
-      {
-        tag: 'Architecture 02',
-        title: 'Inferência híbrida, RAG & engenharia de custo',
-        subtitle:
-          'RAG híbrido, prefix cache estável, seleção de modelo por tier, refusal gate e telemetria contínua de latência e custo por tarefa.',
-        outcome: 'Resultado: 60–85% de compressão em custo de tokens sem perda de precisão.',
-        href: '/feitos/llm-inferencia',
-        linkLabel: 'Explorar pipeline de inferência',
-      },
-      {
-        tag: 'Architecture 03',
-        title: 'IA local-first no dispositivo & Egress Guard',
-        subtitle:
-          'Captura nativa, Whisper on-device, redação determinística de segredos em RAM, Ollama local e bateria de 484 verificações no CI.',
-        outcome: 'Resultado: baixa latência e privacidade verificável em código aberto.',
-        href: 'https://github.com/paulopierrondi/deixa',
-        linkLabel: 'Inspecionar código no GitHub',
-        external: true,
-      },
-      {
-        tag: 'Architecture 04',
-        title: 'Sistema de ação FSI & conformidade declarativa',
-        subtitle:
-          'Grafo de dados financeiros, regras multi-restrição, agentes especializados, rollback de 24h e trilha de valor auditável.',
-        outcome: 'Resultado: velocidade operacional em contas financeiras reguladas.',
-        href: '/feitos/sada-servicenow',
-        linkLabel: 'Explorar framework SADA',
-      },
-    ] as ArchitectureItem[],
-    investor: {
-      eyebrow: 'Conexão técnica direta',
-      title: 'Engenharia de sistemas de IA onde precisão, risco e entrega importam.',
-      body:
-        'Portfólio pessoal independente — não representa empregadores ou clientes. Para conversas estratégicas sobre engenharia de IA aplicada, sistemas financeiros e arquitetura multi-agente, fale direto.',
-      bullets: [
-        'Applied AI Systems',
-        'Deterministic Guardrails',
-        'Financial Services Domain',
-        'Python · TypeScript · Swift',
-      ],
-      emailLabel: 'Email direto',
-      githubLabel: 'GitHub (@paulopierrondi)',
-      linkedinLabel: 'LinkedIn',
-      portfolioLabel: 'Portfólio completo',
-      portfolioHref: '/portfolio',
-    },
-  },
   en: {
-    nav: {
-      aria: 'Executive engineering brief sections',
-      thesis: 'Thesis',
-      proof: 'Metrics',
-      systems: 'Systems',
-      work: 'Capabilities',
-      motion: 'Architectures',
-      contact: 'Connect',
+    topBar: {
+      role: 'APPLIED AI & FINANCIAL SYSTEMS ENGINEER',
+      edge: 'Why Hire',
+      labs: 'Live Solvers',
+      systems: 'Shipped Code',
+      motion: 'Topologies',
+      contact: 'Direct',
+      copyBtn: 'Copy email',
+      copiedBtn: 'Copied!',
+      emailCta: 'Email paulo@pierrondi.dev',
       language: 'PT',
       languageHref: '/paulo',
       languageLabel: 'Switch to Portuguese (/paulo)',
-      motionOn: 'Pause flow',
-      motionOff: 'Enable flow',
-      motionOnLabel: 'Pause architecture signal animations',
-      motionOffLabel: 'Enable architecture signal animations',
+      motionOnLabel: 'Pause live signal animations',
+      motionOffLabel: 'Resume live signal animations',
     },
     hero: {
-      eyebrow: 'Executive Engineering Brief · Applied AI & Agent Infrastructure',
+      eyebrow: 'CANDIDATE & ARCHITECTURE DOSSIER // APPLIED AI · QUANTITATIVE & FINANCIAL SYSTEMS',
       title: 'Deterministic systems around probabilistic AI.',
+      subtitle: 'Built where financial stakes, tail risk, and shipping speed intersect.',
       lead:
-        'Software and applied AI systems engineer operating inside regulated Financial Services. I build multi-agent runtimes, typed confidence routers, local/hybrid LLM engines, and financial workflow automation in Python, TypeScript, and Swift.',
+        'Software engineer by foundation operating inside Tier-1 Financial Services — structuring complex multi-year institutional architectures by day while shipping multi-agent control planes, deterministic financial pricing solvers, Apple-notarized local-AI runtimes, and 20 App Store applications in Python, TypeScript, and Swift.',
       specs: [
-        ['DOMAIN', 'Regulated Financial Services (Tier-1 FSI)'],
-        ['CORE STACK', 'Python · TypeScript · Swift · PostgreSQL'],
-        ['AI RUNTIME', 'Typed Routing · Evals · Local/Cloud · MCP'],
-        ['EXECUTION', 'Global Scope (US · EMEA · Brazil)'],
+        ['FINANCIAL DOMAIN', 'Tier-1 Regulated FSI · Multi-Constraint Deal & Risk Modeling'],
+        ['ENGINEERING STACK', 'Python · TypeScript · Swift · FastAPI · PostgreSQL'],
+        ['DECISION RUNTIME', 'Expected-Value Routing (JEV) · SHA-256 Gates · Local/Hybrid LLM'],
+        ['SHIPPED RECORD', '80 Cataloged Systems · 20 US App Store Apps · 484 CI Assertions'],
       ] as const,
-      aboutLabel: 'Operating thesis and trajectory:',
-      aboutLinkText: 'about Paulo Pierrondi',
-      aboutHref: '/en/about',
-      ctaPrimary: 'Start a technical conversation',
-      ctaSecondary: 'Inspect shipped systems',
+      ctaPrimary: 'paulo@pierrondi.dev',
+      ctaSecondary: 'Run Live Financial & Risk Solvers',
       portrait: 'Executive portrait of Paulo Pierrondi',
-      statusLabel: 'APPLIED AI · FSI ARCHITECTURE',
-      statusStrong: 'Deterministic runtimes & shipped software',
+      statusLabel: 'ASYMMETRIC BUILDER PROFILE',
+      statusStrong: 'Financial domain intuition + hands-on systems code',
     },
-    proofTitle: 'Not a slide deck. Production engineering with evidence.',
-    proofLead:
-      'Every architectural claim runs as versioned, testable software: cryptographic context gates, evaluation harnesses, in-memory egress redaction, and shipped multi-platform applications.',
+    edgeSection: {
+      title: 'Why high-signal engineering teams hire this profile.',
+      lead:
+        'Corporate leadership titles rarely write production compilers, local-first macOS AI engines, or probabilistic routers. Here is the exact asymmetry I bring to a financial & decision-engineering organization:',
+      items: [
+        {
+          index: '01 // FINANCIAL & CONSTRAINT INTUITION',
+          title: 'Translating messy financial mechanics into exact code',
+          metric: '4h Excel -> <90s code',
+          body:
+            'Years structuring multi-year institutional FSI contracts taught me where human spreadsheet models break. I encode historical baselines, Minimum Threshold Pricing (MTP) floors, FX corridors, and approval matrices into deterministic solvers.',
+        },
+        {
+          index: '02 // DECISION THEORY UNDER UNCERTAINTY',
+          title: 'Expected-value envelopes around probabilistic models',
+          metric: 'p >= 0.85 / 0.60 bands',
+          body:
+            'Unbounded LLMs fail under tail variance. My JEV decision engine wraps every model call in posterior confidence bands, SHA-256 manifest verification, blast-radius holds, and deterministic rule fallbacks.',
+        },
+        {
+          index: '03 // OUTLIER PRODUCTION VELOCITY',
+          title: 'Zero slideware — end-to-end ownership from kernel to UI',
+          metric: '80 systems · 20 iOS apps',
+          body:
+            'I design, code, test, notarize, and operate the entire stack solo: Python/FastAPI graph validators over 61K+ financial entities, Swift + Whisper + Ollama on-device runtimes, and 60+ orchestrated background agents.',
+        },
+      ] as AsymmetricEdgeItem[],
+    },
+    labsSection: {
+      title: 'Test the engineering live — right here.',
+      lead:
+        'No marketing detours. Adjust parameters below to stress-test two core mechanisms from my daily stack: a deterministic financial pricing/MTP solver and the JEV probabilistic risk-gate router.',
+    },
     metrics: [
-      ['60+', 'specialized agents under SHA-256 context gates'],
-      ['484', 'automated CI tests passing on local-AI runtime Deixa'],
-      ['20', 'independent iOS & iPadOS apps on the US/BR App Store'],
-      ['60–85%', 'LLM inference cost cut via prefix caching & tiers'],
+      ['60+', 'specialized agents governed under SHA-256 context gates'],
+      ['484', 'automated CI tests passing on Apple-notarized Deixa runtime'],
+      ['61K+', 'financial-services graph entities evaluated at >=0.95 confidence'],
+      ['60–85%', 'LLM token cost compression via stable-prefix cache tiers'],
     ] as const,
     systemsSection: {
-      title: 'Inspectable systems in production.',
+      title: 'Shipped systems & inspectable blueprints.',
       lead:
-        'Four engineering proofs spanning on-device AI runtimes, confidence-banded multi-agent orchestration, financial constraint modeling, and declarative data conformance.',
+        'Every card opens an in-page technical blueprint with runtime invariants and links directly to open-source repositories, signed binaries, or live engines.',
       items: [
         {
           id: 'deixa',
           tag: 'OPEN SOURCE · APPLE NOTARIZED',
-          status: 'macOS 15+ · Apple Silicon',
+          status: 'macOS 15+ · Apple Silicon · v0.4.0',
           title: 'Deixa — Local-First Real-Time AI & Meeting Runtime',
           summary:
             'Native macOS engine combining ScreenCaptureKit and on-device Whisper Large v3 Turbo transcription with an opt-in dual Ollama (local) / DeepSeek inference pipeline.',
           mechanism:
-            'Engineered with RAM-only zero-persistence demo mode, deterministic egress-guard secret redaction before any network boundary, prompt-cache telemetry, and 484 CI tests.',
+            'Engineered for high-confidentiality environments: RAM-only zero-persistence mode, deterministic egress-guard secret redaction before any socket call, and 484 automated CI tests.',
           stack: ['Swift', 'ScreenCaptureKit', 'Whisper v3 Turbo', 'Ollama', 'Node.js'],
+          blueprintLabel: 'Inspect Technical Blueprint',
+          blueprintInvariants: [
+            'ZERO_DISK_LEAK: RAM-only volatile buffer mode leaves zero audio/transcript artifacts on disk.',
+            'EGRESS_GUARD_DETERMINISTIC: Regex + token-entropy redactor strips secrets, keys, and identifiers in memory prior to any optional cloud inference.',
+            'APPLE_NOTARIZED_CI: 484 automated unit/integration tests + signed & Apple-notarized DMG release pipeline.',
+          ],
+          blueprintContract: `AudioCapture(ScreenCaptureKit)
+  -> OnDeviceASR(WhisperLargeV3Turbo, metal=true)
+  -> EgressGuard(redact_secrets_in_ram=true)
+  -> Router(local=Ollama_Qwen | opt_in=DeepSeek_PrefixCached)`,
           actions: [
             { label: 'Inspect GitHub Repo', href: 'https://github.com/paulopierrondi/deixa', external: true },
             { label: 'Download Notarized DMG', href: '/downloads/deixa', download: true },
@@ -462,44 +309,77 @@ export const PAULO_PORTFOLIO_COPY = {
         {
           id: 'agent-hub',
           tag: 'CONTROL PLANE · TYPED DECISION ENGINE',
-          status: 'Production · 170+ repositories',
+          status: 'Production · 60+ Agents · 170+ Repos',
           title: 'Agent Hub + JEV — Multi-Agent OS & Probabilistic Router',
           summary:
-            'Control plane coordinating 60+ specialized coding, research, and validation agents across isolated git worktrees, structured memory, and auditable handoffs.',
+            'Control plane coordinating 60+ specialized coding, research, and verification agents across isolated git worktrees, structured memory, and auditable handoffs.',
           mechanism:
-            'Wraps probabilistic models in a typed decision engine (JEV) using confidence bands (>= 0.85 accept, >= 0.60 hold, deterministic fallback), blast-radius checks, and SHA-256 manifest ACKs.',
+            'Wraps probabilistic models in a typed expected-value engine (JEV) enforcing confidence bands (>= 0.85 execute, >= 0.60 hold, deterministic fallback), blast-radius locks, and SHA-256 context ACKs.',
           stack: ['Python', 'TypeScript', 'MCP', 'SHA-256 Gates', 'Eval Harness'],
-          actions: [{ label: 'View execution dossier', href: '/en/feitos' }],
+          blueprintLabel: 'Inspect Technical Blueprint',
+          blueprintInvariants: [
+            'HOST_VERIFIED_BOOTSTRAP: Fail-closed SHA-256 digest verification across project contracts before any workspace write.',
+            'SINGLE_WRITER_CONCURRENCY: Per-repository mutex + isolated git worktree enforcement prevents race mutations.',
+            'CACHE_PREFIX_DISCIPLINE: Byte-stable static system prefix + dynamic task suffix cuts recurring inference spend by 60–85%.',
+          ],
+          blueprintContract: `CoderBootstrap(sha256_manifest)
+  -> JevDecisionEngine(band_a=0.85, band_b=0.60)
+  -> IsolatedWorktree(single_writer_lock=true)
+  -> ComplexityAndTestGate(hard_violations=0)`,
+          actions: [
+            { label: 'Inspect GitHub Profile', href: 'https://github.com/paulopierrondi', external: true },
+          ],
         },
         {
           id: 'fsi-pricing-engine',
-          tag: 'FINANCIAL SYSTEMS · ANONYMIZED CASE',
-          status: 'Deterministic + agentic execution',
+          tag: 'FINANCIAL ENGINEERING · ANONYMIZED ARCHITECTURE',
+          status: 'Deterministic Solver + Agentic Synthesis',
           title: 'Multi-Constraint FSI Pricing & Deal Modeling Engine',
           summary:
-            'Software architecture replacing brittle multi-sheet spreadsheet waterfalls in complex multi-year enterprise contracts within regulated financial services.',
+            'Software architecture replacing multi-hour, multi-tab spreadsheet waterfalls in complex multi-year institutional contract restructurings.',
           mechanism:
-            'Reconciles historical contract baselines, minimum threshold pricing (MTP) floors, portfolio dependencies, and approval constraints to output validated structures in minutes.',
-          stack: ['Python', 'TypeScript', 'Constraint Rules', 'Workflow APIs', 'Audit'],
-          actions: [{ label: 'Inspect enterprise proof', href: '/en/feitos' }],
+            'Reconciles historical contract baselines, Minimum Threshold Pricing (MTP) floors, FX/macro risk buffers, and portfolio coupling rules to generate validated structures in under 90 seconds.',
+          stack: ['Python', 'TypeScript', 'Constraint Solver', 'Workflow APIs', 'Audit Ledger'],
+          blueprintLabel: 'Inspect Technical Blueprint',
+          blueprintInvariants: [
+            'ZERO_SPREADSHEET_DRIFT: Eliminates manual Excel upload prerequisites via typed programmatic constraint solving.',
+            'HARD_FLOOR_ENFORCEMENT: Minimum Threshold Pricing (MTP) and net-ACV preservation checked deterministically prior to quote emission.',
+            'SUB_90S_TURNAROUND: Compresses 4+ hours of iterative financial modeling into an auditable sub-90-second run.',
+          ],
+          blueprintContract: `HistoricalLedger + ContractConstraints(MTP, FX, Term)
+  -> DeterministicWaterfallSolver(latency < 5ms)
+  -> PolicyAndApprovalMatrix(tier_check)
+  -> ValidatedStructurePayload(audit_trail=immutable)`,
+          actions: [
+            { label: 'Test in Live Solver Above', href: '#labs' },
+          ],
         },
         {
           id: 'fsdm-validator',
-          tag: 'DECLARATIVE ENGINE · MULTI-PLATFORM',
-          status: 'Live web engine + 20 App Store apps',
-          title: 'FSDM / CSDM Conformance Engine & Shipped Product Suite',
+          tag: 'DECLARATIVE GRAPH ENGINE · MULTI-PLATFORM',
+          status: 'Live Python Engine + 20 App Store Apps',
+          title: 'FSDM / CSDM Financial Graph Engine & 20 Shipped iOS Apps',
           summary:
-            'Declarative Python/FastAPI rule engine evaluating 61K+ financial-services data graph records, emitting fixes at >= 0.95 confidence with 24-hour snapshot rollback.',
+            'Declarative Python/FastAPI conformance engine evaluating 61,000+ regulated financial-services graph records, emitting fixes at >= 0.95 confidence with 24-hour snapshot rollback.',
           mechanism:
-            'Paired with full-stack AI products including CantuStudio (4-part AI choir harmonization + MusicXML export) and 20 independent iOS apps shipped on Apple’s US/BR storefronts.',
+            'Complemented by full-stack consumer & prosumer products including CantuStudio (4-part AI choir harmonization + MusicXML) and 20 native iOS/iPadOS apps on the US App Store.',
           stack: ['Python', 'FastAPI', 'Pydantic', 'Next.js', 'SwiftUI'],
+          blueprintLabel: 'Inspect Technical Blueprint',
+          blueprintInvariants: [
+            'CONFIDENCE_THRESHOLD_095: Automated graph remediation proposals require >= 0.95 deterministic rule + schema score.',
+            'SNAPSHOT_ROLLBACK_24H: Every batch graph mutation stores a reversible pre-image snapshot for instant recovery.',
+            'SHIPPED_STOREFRONT_PROOF: 20 independent iOS/iPadOS apps reviewed and live on Apple US/BR App Store.',
+          ],
+          blueprintContract: `FinancialDataGraph(nodes=61000+)
+  -> DeclarativeRuleEngine(FastAPI + Pydantic)
+  -> RemediationPlanner(min_confidence=0.95, rollback_ttl="24h")`,
           actions: [
             {
               label: 'Open Live FSDM Engine',
               href: 'https://csdm-validator-production.up.railway.app',
               external: true,
             },
-            { label: 'Explore 80-entry Product Atlas', href: '/en/portfolio' },
+            { label: 'Explore 80-System Atlas', href: '/en/portfolio' },
           ],
         },
       ] as ShippedSystemItem[],
@@ -507,7 +387,7 @@ export const PAULO_PORTFOLIO_COPY = {
     operating: {
       title: 'Engineering discipline for high-stakes environments.',
       body:
-        'In financial workflows and critical operations, raw LLMs fail under tail variance. My craft is engineering the deterministic envelope that makes AI reliable, bounded, and fast.',
+        'In financial markets and regulated operations, raw generative models fail at the tails. My craft is building the deterministic envelope that makes AI verifiable, bounded, and fast.',
     },
     capabilities: [
       {
@@ -517,83 +397,367 @@ export const PAULO_PORTFOLIO_COPY = {
           'Confidence-banded decision routing, refusal gates, typed schemas, SHA-256 context attestation, and blast-radius controls around probabilistic models.',
       },
       {
-        icon: BrainCircuit,
-        title: 'LLM inference, RAG & cost engineering',
+        icon: Network,
+        title: 'Financial domain & constraint solvers',
         copy:
-          'Hybrid vector + FTS retrieval, stable-prefix prompt caching, local Ollama + frontier model routing, and regression evaluation harnesses.',
+          'Multi-variable pricing and contract waterfalls, FSDM/CSDM graph conformance, idempotent reconciliation flows, and auditable execution ledgers.',
       },
       {
-        icon: Network,
-        title: 'Financial domain & constraint systems',
+        icon: BrainCircuit,
+        title: 'Hybrid LLM inference & cost engineering',
         copy:
-          'Multi-variable pricing and contract modeling, FSDM/CSDM graph conformance, idempotent settlement flows, and auditable execution ledgers.',
+          'Vector + FTS hybrid retrieval, byte-stable prefix prompt caching (60–85% cost cut), local Ollama + frontier routing, and regression eval harnesses.',
       },
       {
         icon: Cpu,
-        title: 'End-to-end shipping velocity',
+        title: 'Full-stack & native shipping velocity',
         copy:
-          'Full-stack execution from Python/FastAPI engines and Next.js/TypeScript web systems to Apple-notarized macOS runtimes and 20 shipped Swift iOS apps.',
+          'End-to-end delivery from Python/FastAPI engines and TypeScript web systems to Apple-notarized macOS runtimes and 20 shipped Swift iOS apps.',
       },
     ] as CapabilityItem[],
-    architectureTitle: 'System architectures in live signal.',
+    architectureTitle: 'Runtime topologies in live signal.',
     architectureLead:
-      'Four runtime topologies showing how intent, domain data, risk policy, local/cloud inference, and verification converge into reliable software.',
+      'Four production signal paths showing how intent, financial data, risk policy, local/cloud inference, and verification converge.',
     architectures: [
       {
-        tag: 'Architecture 01',
+        tag: 'Topology 01',
         title: 'Typed probabilistic routing & risk gates',
         subtitle:
-          'Intent passes through SHA-256 manifest verification, confidence bands, blast-radius evaluation, and policy holds before runner execution and ledger logging.',
+          'Intent passes through SHA-256 manifest verification, posterior confidence bands, blast-radius checks, and policy holds before execution.',
         outcome: 'Outcome: multi-agent velocity with zero out-of-bounds mutation.',
-        href: '/en/feitos',
-        linkLabel: 'Explore governed execution proof',
+        systemId: 'agent-hub',
+        linkLabel: 'Inspect JEV router blueprint',
       },
       {
-        tag: 'Architecture 02',
-        title: 'Hybrid inference, RAG & token cost compression',
+        tag: 'Topology 02',
+        title: 'Multi-constraint financial solver & prefix cache',
         subtitle:
-          'Hybrid retrieval, cache-aligned prefixes, tiered model routing, refusal gates, and per-workflow latency/cost telemetry.',
-        outcome: 'Outcome: 60–85% inference cost reduction without accuracy degradation.',
-        href: '/en/answers/what-is-agentops',
-        linkLabel: 'Read AgentOps architecture brief',
+          'Deterministic floor/FX constraint solving paired with cache-aligned LLM synthesis and per-run latency/cost telemetry.',
+        outcome: 'Outcome: 4h spreadsheet cycle compressed to <90s with 60–85% token savings.',
+        systemId: 'fsi-pricing-engine',
+        linkLabel: 'Inspect financial solver blueprint',
       },
       {
-        tag: 'Architecture 03',
-        title: 'Local-first on-device AI & memory egress guard',
+        tag: 'Topology 03',
+        title: 'Local-first on-device AI & RAM egress guard',
         subtitle:
-          'Native audio capture, on-device Whisper v3 Turbo, deterministic in-RAM secret redaction, local Ollama inference, and 484 automated CI assertions.',
+          'Native macOS audio capture, on-device Whisper v3 Turbo, deterministic in-RAM secret redaction, local Ollama inference, and 484 CI checks.',
         outcome: 'Outcome: low-latency local inference with verifiable open-source privacy.',
         href: 'https://github.com/paulopierrondi/deixa',
-        linkLabel: 'Inspect open-source repository',
+        linkLabel: 'Inspect Deixa open-source repo',
         external: true,
       },
       {
-        tag: 'Architecture 04',
-        title: 'Regulated FSI system of action & data conformance',
+        tag: 'Topology 04',
+        title: 'Financial data graph conformance & 24h rollback',
         subtitle:
-          'Financial data graphs, multi-constraint pricing/policy rules, specialized agents, 24-hour snapshot rollback, and measurable value attribution.',
-        outcome: 'Outcome: auditable automation velocity inside Tier-1 financial services.',
+          'Declarative Python/FastAPI validation across 61K+ entities with >= 0.95 remediation threshold and reversible snapshots.',
+        outcome: 'Outcome: auditable data integrity inside Tier-1 financial architectures.',
         href: 'https://csdm-validator-production.up.railway.app',
-        linkLabel: 'Open live FSDM conformance engine',
+        linkLabel: 'Open live FSDM engine',
         external: true,
       },
     ] as ArchitectureItem[],
     investor: {
-      eyebrow: 'Direct technical connection',
-      title: 'Building AI systems where precision, risk bounds, and shipping velocity matter.',
+      eyebrow: 'DIRECT ENGINEERING CHANNEL',
+      title: 'Ready for high-signal conversations on applied AI, financial tooling, and decision systems.',
       body:
-        'Independent personal engineering portfolio — does not represent any employer or client. For conversations on applied AI systems engineering, quantitative/financial tooling, and multi-agent infrastructure, reach out directly.',
+        'Independent personal engineering dossier — does not represent any employer or client. Reach out directly at paulo@pierrondi.dev for technical discussions and live code walkthroughs.',
       bullets: [
-        'Applied AI Systems',
-        'Deterministic Guardrails',
-        'Financial Services Domain',
+        'paulo@pierrondi.dev',
+        'Applied AI & Decision Systems',
+        'Financial Constraint Engineering',
         'Python · TypeScript · Swift',
       ],
-      emailLabel: 'Direct Email',
+      emailLabel: 'Email paulo@pierrondi.dev',
       githubLabel: 'GitHub (@paulopierrondi)',
       linkedinLabel: 'LinkedIn',
-      portfolioLabel: 'Full English Portfolio',
+      portfolioLabel: '80-System Engineering Atlas',
       portfolioHref: '/en/portfolio',
+      legalNote: 'Independent personal engineering portfolio. Views and software shown here are strictly personal, built without confidential employer or client data.',
+      privacyLabel: 'Privacy',
+      privacyHref: '/privacy',
+      termsLabel: 'Legal Notice',
+      termsHref: '/terms',
+    },
+  },
+  pt: {
+    topBar: {
+      role: 'ENGENHARIA DE SISTEMAS DE IA & ARQUITETURA FSI',
+      edge: 'Diferencial',
+      labs: 'Simuladores',
+      systems: 'Sistemas',
+      motion: 'Topologias',
+      contact: 'Contato',
+      copyBtn: 'Copiar e-mail',
+      copiedBtn: 'Copiado!',
+      emailCta: 'paulo@pierrondi.dev',
+      language: 'EN',
+      languageHref: '/en/paulo',
+      languageLabel: 'Abrir versão em inglês (/en/paulo)',
+      motionOnLabel: 'Pausar animações de sinal',
+      motionOffLabel: 'Ativar animações de sinal',
+    },
+    hero: {
+      eyebrow: 'DOSSIÊ EXECUTIVO DE ENGENHARIA // APPLIED AI · SISTEMAS FINANCEIROS & AGÊNTICOS',
+      title: 'Sistemas determinísticos ao redor de IA probabilística.',
+      subtitle: 'Construídos onde rigor financeiro, controle de risco e velocidade de código convergem.',
+      lead:
+        'Engenheiro de software de formação atuando em Serviços Financeiros Tier-1 — estruturando arquiteturas institucionais multi-ano e construindo planos de controle multi-agente, solvers determinísticos de precificação, runtimes locais notarizados pela Apple e 20 apps na App Store em Python, TypeScript e Swift.',
+      specs: [
+        ['DOMÍNIO FINANCEIRO', 'FSI Regulado Tier-1 · Modelagem Multi-Restrição & Risco'],
+        ['STACK DE CÓDIGO', 'Python · TypeScript · Swift · FastAPI · PostgreSQL'],
+        ['DECISION RUNTIME', 'Roteamento JEV · Gates SHA-256 · Inferência Local/Híbrida'],
+        [' HISTÓRICO REAL', '80 Sistemas Catalogados · 20 Apps iOS · 484 Testes CI'],
+      ] as const,
+      ctaPrimary: 'paulo@pierrondi.dev',
+      ctaSecondary: 'Testar Solvers Interativos',
+      portrait: 'Retrato executivo de Paulo Pierrondi',
+      statusLabel: 'PERFIL ASSIMÉTRICO DE ENGENHARIA',
+      statusStrong: 'Domínio financeiro real + execução profunda em código',
+    },
+    edgeSection: {
+      title: 'A assimetria rara entre arquitetura institucional e código em produção.',
+      lead:
+        'Combinação direta de estruturação financeira complexa em grandes instituições com capacidade comprovada de projetar, codificar, testar e operar sistemas completos ponta a ponta:',
+      items: [
+        {
+          index: '01 // MODELAGEM FINANCEIRA & RESTRIÇÕES',
+          title: 'Regras institucionais complexas convertidas em código exato',
+          metric: '4h Excel -> <90s código',
+          body:
+            'Substituição de cascatas frágeis de planilhas por motores determinísticos que reconciliam baseline histórico, pisos MTP, corredores cambiais e matrizes de alçada em segundos.',
+        },
+        {
+          index: '02 // DECISÃO SOB INCERTEZA (JEV)',
+          title: 'Envelopes de valor esperado ao redor de modelos probabilísticos',
+          metric: 'Bandas >= 0.85 / 0.60',
+          body:
+            'LLMs puros falham nas caudas de variância. Meu motor JEV aplica bandas de confiança posterior, atestação SHA-256 de contexto, trava de raio de impacto e fallback determinístico.',
+        },
+        {
+          index: '03 // VELOCIDADE EXTREMA DE ENTREGA',
+          title: 'Zero slideware — propriedade técnica do backend ao binário',
+          metric: '80 sistemas · 20 apps iOS',
+          body:
+            'Motores Python/FastAPI auditando grafos de 61K+ registros financeiros, runtime macOS nativo em Swift + Whisper + Ollama notarizado pela Apple e 60+ agentes orquestrados.',
+        },
+      ] as AsymmetricEdgeItem[],
+    },
+    labsSection: {
+      title: 'Teste os mecanismos ao vivo na página.',
+      lead:
+        'Altere os parâmetros abaixo para estressar dois motores reais da minha arquitetura: o solver determinístico de precificação/MTP e o roteador probabilístico JEV.',
+    },
+    metrics: [
+      ['60+', 'agentes especialistas sob gates criptográficos SHA-256'],
+      ['484', 'testes automatizados verdes no runtime macOS Deixa'],
+      ['61K+', 'entidades em grafo financeiro avaliadas com confiança >=0.95'],
+      ['60–85%', 'compressão de custo LLM via prefix cache estável e tiers'],
+    ] as const,
+    systemsSection: {
+      title: 'Sistemas em produção & blueprints técnicos.',
+      lead:
+        'Cada sistema abre sua especificação técnica completa na própria página e aponta direto para repositórios abertos, binários notarizados ou motores rodando.',
+      items: [
+        {
+          id: 'deixa',
+          tag: 'OPEN SOURCE · APPLE NOTARIZED',
+          status: 'macOS 15+ · Apple Silicon · v0.4.0',
+          title: 'Deixa — Runtime Local-First de IA em Tempo Real',
+          summary:
+            'Engine nativa macOS combinando ScreenCaptureKit e transcrição local Whisper Large v3 Turbo com pipeline dual Ollama (local) / DeepSeek sob opt-in.',
+          mechanism:
+            'Construída para ambientes críticos: modo volátil somente em RAM, egress-guard determinístico para redação de segredos antes da rede e 484 testes no CI.',
+          stack: ['Swift', 'ScreenCaptureKit', 'Whisper v3 Turbo', 'Ollama', 'Node.js'],
+          blueprintLabel: 'Abrir Blueprint Técnico',
+          blueprintInvariants: [
+            'ZERO_DISK_LEAK: Modo volátil em RAM não grava artefatos sensíveis em disco.',
+            'EGRESS_GUARD_DETERMINISTIC: Redação determinística em memória antes de qualquer chamada externa.',
+            'APPLE_NOTARIZED_CI: 484 testes automatizados + DMG assinado e notarizado pela Apple.',
+          ],
+          blueprintContract: `AudioCapture(ScreenCaptureKit)
+  -> OnDeviceASR(WhisperLargeV3Turbo, metal=true)
+  -> EgressGuard(redact_secrets_in_ram=true)
+  -> Router(local=Ollama_Qwen | opt_in=DeepSeek_PrefixCached)`,
+          actions: [
+            { label: 'Repositório GitHub', href: 'https://github.com/paulopierrondi/deixa', external: true },
+            { label: 'Baixar DMG Notarizado', href: '/downloads/deixa', download: true },
+          ],
+        },
+        {
+          id: 'agent-hub',
+          tag: 'CONTROL PLANE · MOTOR TIPADO JEV',
+          status: 'Em produção · 60+ Agentes · 170+ Repos',
+          title: 'Agent Hub + JEV — Sistema Operacional Multi-Agente',
+          summary:
+            'Plano de controle coordenando 60+ agentes de código, pesquisa e validação com worktrees isoladas, memória estruturada e handoffs auditáveis.',
+          mechanism:
+            'Envolve modelos probabilísticos no motor JEV (>= 0.85 executa, >= 0.60 retém, abaixo cai em regra determinística) com manifesto SHA-256 host-verified.',
+          stack: ['Python', 'TypeScript', 'MCP', 'SHA-256 Gates', 'Eval Harness'],
+          blueprintLabel: 'Abrir Blueprint Técnico',
+          blueprintInvariants: [
+            'HOST_VERIFIED_BOOTSTRAP: Verificação fail-closed por digest SHA-256 antes de escrita em repositório.',
+            'SINGLE_WRITER_CONCURRENCY: Trava de writer único + worktree isolada contra colisão.',
+            'CACHE_PREFIX_DISCIPLINE: Prefixo estático estável reduz custo recorrente de tokens em 60–85%.',
+          ],
+          blueprintContract: `CoderBootstrap(sha256_manifest)
+  -> JevDecisionEngine(band_a=0.85, band_b=0.60)
+  -> IsolatedWorktree(single_writer_lock=true)
+  -> ComplexityAndTestGate(hard_violations=0)`,
+          actions: [
+            { label: 'Perfil GitHub (@paulopierrondi)', href: 'https://github.com/paulopierrondi', external: true },
+          ],
+        },
+        {
+          id: 'fsi-pricing-engine',
+          tag: 'ENGENHARIA FINANCEIRA · ARQUITETURA ANONIMIZADA',
+          status: 'Solver Determinístico + Síntese Agêntica',
+          title: 'Motor Multi-Restrição de Precificação & Modelagem FSI',
+          summary:
+            'Arquitetura de software que substitui cascatas manuais em planilhas complexas na estruturação de contratos institucionais multi-ano.',
+          mechanism:
+            'Reconcilia baseline histórico, pisos MTP, buffers cambiais e dependências de portfólio para emitir estruturas validadas em menos de 90 segundos.',
+          stack: ['Python', 'TypeScript', 'Constraint Solver', 'Workflow APIs', 'Audit Ledger'],
+          blueprintLabel: 'Abrir Blueprint Técnico',
+          blueprintInvariants: [
+            'ZERO_SPREADSHEET_DRIFT: Elimina upload manual de planilhas via reconciliação programática tipada.',
+            'HARD_FLOOR_ENFORCEMENT: Piso MTP e preservação de valor validados deterministicamente.',
+            'SUB_90S_TURNAROUND: Comprime 4+ horas de modelagem manual para execução auditável em segundos.',
+          ],
+          blueprintContract: `HistoricalLedger + ContractConstraints(MTP, FX, Term)
+  -> DeterministicWaterfallSolver(latency < 5ms)
+  -> PolicyAndApprovalMatrix(tier_check)
+  -> ValidatedStructurePayload(audit_trail=immutable)`,
+          actions: [
+            { label: 'Testar no Solver Acima', href: '#labs' },
+          ],
+        },
+        {
+          id: 'fsdm-validator',
+          tag: 'GRAFO DECLARATIVO · MULTIPLATAFORMA',
+          status: 'Engine Python Live + 20 Apps App Store',
+          title: 'Motor FSDM / CSDM 61K & 20 Aplicativos na App Store',
+          summary:
+            'Engine declarativa em Python/FastAPI avaliando 61.000+ registros de grafo financeiro, sugerindo correções com confiança >= 0.95 e rollback de 24h.',
+          mechanism:
+            'Acompanhada de produtos autorais como CantuStudio (harmonização coral por IA + MusicXML) e 20 aplicativos nativos iOS/iPadOS na App Store.',
+          stack: ['Python', 'FastAPI', 'Pydantic', 'Next.js', 'SwiftUI'],
+          blueprintLabel: 'Abrir Blueprint Técnico',
+          blueprintInvariants: [
+            'CONFIDENCE_THRESHOLD_095: Propostas de correção exigem score determinístico >= 0.95.',
+            'SNAPSHOT_ROLLBACK_24H: Snapshot pré-mutação com janela reversível de 24 horas.',
+            'SHIPPED_STOREFRONT_PROOF: 20 apps nativos aprovados e publicados na App Store (US/BR).',
+          ],
+          blueprintContract: `FinancialDataGraph(nodes=61000+)
+  -> DeclarativeRuleEngine(FastAPI + Pydantic)
+  -> RemediationPlanner(min_confidence=0.95, rollback_ttl="24h")`,
+          actions: [
+            {
+              label: 'Abrir FSDM Engine Live',
+              href: 'https://csdm-validator-production.up.railway.app',
+              external: true,
+            },
+            { label: 'Atlas de 80 Sistemas', href: '/portfolio' },
+          ],
+        },
+      ] as ShippedSystemItem[],
+    },
+    operating: {
+      title: 'Disciplina de engenharia para ambientes de alto risco.',
+      body:
+        'Em operações financeiras e sistemas críticos, modelos generativos puros falham nas caudas. Minha especialidade é construir o envelope determinístico que torna a IA verificável, contida e rápida.',
+    },
+    capabilities: [
+      {
+        icon: ShieldCheck,
+        title: 'Guardrails determinísticos & limites de risco',
+        copy:
+          'Bandas de confiança, refusal gates, schemas tipados, atestação SHA-256 de contexto e travas de raio de impacto ao redor de LLMs.',
+      },
+      {
+        icon: Network,
+        title: 'Solvers financeiros & grafos de domínio',
+        copy:
+          'Modelagem contratual multi-variável, conformidade declarativa FSDM/CSDM, reconciliação idempotente e ledgers auditáveis.',
+      },
+      {
+        icon: BrainCircuit,
+        title: 'Inferência híbrida & engenharia de custo',
+        copy:
+          'RAG híbrido (vetor + FTS), prefix prompt caching (60–85% de economia), roteamento Ollama local + frontier e eval harnesses.',
+      },
+      {
+        icon: Cpu,
+        title: 'Velocidade full-stack e nativa ponta a ponta',
+        copy:
+          'De motores Python/FastAPI e sistemas Next.js/TypeScript até binários macOS notarizados pela Apple e 20 apps iOS em Swift.',
+      },
+    ] as CapabilityItem[],
+    architectureTitle: 'Topologias de runtime em sinal vivo.',
+    architectureLead:
+      'Quatro fluxos em produção mostrando como intenção, dados financeiros, política de risco e inferência local/cloud convergem.',
+    architectures: [
+      {
+        tag: 'Topologia 01',
+        title: 'Roteamento probabilístico tipado & gates de risco',
+        subtitle:
+          'Intento passa por manifesto SHA-256, bandas de confiança posterior, raio de impacto e gate de política antes da execução.',
+        outcome: 'Resultado: velocidade multi-agente com zero mutação fora de escopo.',
+        systemId: 'agent-hub',
+        linkLabel: 'Inspecionar blueprint do JEV',
+      },
+      {
+        tag: 'Topologia 02',
+        title: 'Solver financeiro multi-restrição & prefix cache',
+        subtitle:
+          'Reconciliação determinística de pisos MTP/FX combinada a síntese LLM com prefixo estável e telemetria de custo.',
+        outcome: 'Resultado: ciclo de 4h em planilha comprimido para <90s com 60–85% menos tokens.',
+        systemId: 'fsi-pricing-engine',
+        linkLabel: 'Inspecionar blueprint do solver',
+      },
+      {
+        tag: 'Topologia 03',
+        title: 'IA local-first no dispositivo & Egress Guard em RAM',
+        subtitle:
+          'Captura nativa macOS, Whisper v3 Turbo on-device, redação determinística em memória, Ollama local e 484 testes CI.',
+        outcome: 'Resultado: baixa latência local com privacidade auditável em código aberto.',
+        href: 'https://github.com/paulopierrondi/deixa',
+        linkLabel: 'Abrir repositório do Deixa',
+        external: true,
+      },
+      {
+        tag: 'Topologia 04',
+        title: 'Conformidade de grafo financeiro & rollback 24h',
+        subtitle:
+          'Validação Python/FastAPI sobre 61K+ entidades com limiar >= 0.95 e snapshots reversíveis.',
+        outcome: 'Resultado: integridade auditável em arquiteturas financeiras Tier-1.',
+        href: 'https://csdm-validator-production.up.railway.app',
+        linkLabel: 'Abrir FSDM Engine ao vivo',
+        external: true,
+      },
+    ] as ArchitectureItem[],
+    investor: {
+      eyebrow: 'CANAL DIRETO DE ENGENHARIA',
+      title: 'Conversas diretas sobre engenharia de sistemas de IA, modelagem financeira e infraestrutura agêntica.',
+      body:
+        'Dossiê pessoal independente de engenharia — não representa empregadores ou clientes. Contato técnico direto via paulo@pierrondi.dev.',
+      bullets: [
+        'paulo@pierrondi.dev',
+        'Applied AI & Decision Systems',
+        'Financial Constraint Engineering',
+        'Python · TypeScript · Swift',
+      ],
+      emailLabel: 'Enviar e-mail (paulo@pierrondi.dev)',
+      githubLabel: 'GitHub (@paulopierrondi)',
+      linkedinLabel: 'LinkedIn',
+      portfolioLabel: 'Atlas de 80 Sistemas',
+      portfolioHref: '/portfolio',
+      legalNote: 'Portfólio pessoal independente de engenharia. Opiniões e softwares apresentados são autorais e construídos sem dados confidenciais de empregadores ou clientes.',
+      privacyLabel: 'Privacidade',
+      privacyHref: '/privacidade',
+      termsLabel: 'Aviso Legal',
+      termsHref: '/termos',
     },
   },
 }
