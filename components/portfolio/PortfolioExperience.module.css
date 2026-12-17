@@ -2388,6 +2388,66 @@
   width: 13px;
 }
 
+.installSnippet {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 1px solid rgba(245, 207, 159, 0.16);
+  background: rgba(7, 6, 5, 0.65);
+  color: #f7f1e8;
+  font: 500 11px/1.4 var(--font-mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.cardActions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
+  margin-top: 10px;
+  margin-bottom: -10px;
+}
+
+.cardActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: var(--font-size-display-md);
+  color: #f8f8f4;
+  font: 800 8px/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.cardActions a:hover {
+  color: var(--project-accent);
+}
+
+.cardActions a:focus-visible {
+  outline: 2px solid var(--color-primary, #f0a66b);
+  outline-offset: 4px;
+}
+
+.cardActions a svg {
+  width: 13px;
+  height: 13px;
+}
+
+.cardActions .secondaryAction {
+  color: var(--color-primary, #f0a66b);
+}
+
+.cardActions .secondaryAction:hover {
+  color: #f7f1e8;
+}
+
 .catalogEmpty {
   display: grid;
   max-width: var(--portfolio-max);

@@ -81,6 +81,10 @@ export interface PortfolioCatalogEntry {
   href?: string
   cta?: Localized
   external?: boolean
+  secondaryHref?: string
+  secondaryCta?: Localized
+  secondaryExternal?: boolean
+  installCommand?: string
   featured?: boolean
   recent?: boolean
 }
@@ -201,8 +205,10 @@ const CORE_PORTFOLIO_CATALOG: PortfolioCatalogEntry[] = [
     // O botão baixa o DMG pela rota do site (lib/downloads.ts); a versão publicada muda só lá.
     id: 'deixa', name: 'Deixa', shortCode: 'DX', category: 'products-saas', featured: true, recent: true, evidence: 'public-url',
     summary: localized('App macOS open-source (MIT) para reuniões: transcreve no próprio Mac e, se você ligar a IA, gera insights, OCR de prints e diagramas SVG durante a conversa.', 'Open-source (MIT) macOS meeting app: transcribes on your own Mac and, when you turn AI on, delivers insights, screenshot OCR, and SVG diagrams during the call.'),
-    proof: localized('Código aberto em github.com/paulopierrondi/deixa com DMG 0.3.0 assinado (Developer ID) e notarizado pela Apple; Whisper Large v3 Turbo roda local, sem conta.', 'Open-source at github.com/paulopierrondi/deixa with an Apple-notarized 0.3.0 Developer ID DMG; Whisper Large v3 Turbo runs locally with no account.'),
+    proof: localized('Código aberto (MIT) em github.com/paulopierrondi/deixa com CI macOS-15 (Node 22/26), DMG assinado e notarizado pela Apple e instalação via Homebrew Cask.', 'MIT open-source at github.com/paulopierrondi/deixa with macOS-15 CI (Node 22/26), Apple-notarized DMG, and one-line Homebrew Cask install.'),
     status: localized('Mac Apple Silicon · macOS 15+', 'Apple Silicon Mac · macOS 15+'), technologies: ['Swift', 'ScreenCaptureKit', 'Whisper', 'Node.js'], href: '/downloads/deixa', cta: localized('Baixar para Mac', 'Download for Mac'),
+    secondaryHref: 'https://github.com/paulopierrondi/deixa', secondaryExternal: true, secondaryCta: localized('Dar estrela no GitHub', 'Star on GitHub'),
+    installCommand: 'brew install --cask paulopierrondi/tap/deixa',
   }),
   item({
     id: 'faithschool', name: 'FaithSchool', shortCode: 'FS', category: 'products-saas', featured: true,
