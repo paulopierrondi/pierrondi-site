@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import PageHeader from '@/components/PageHeader'
 import Reveal from '@/components/Reveal'
 import ThankYouTracker from '@/components/ThankYouTracker'
+import { CONTACT } from '@/lib/contact'
 import styles from '@/app/obrigado/ObrigadoContent.module.css'
 
 export const metadata: Metadata = {
@@ -26,8 +27,8 @@ export default function Obrigado() {
           <div className={styles.card}>
             <p className={styles.contact}>
               Enquanto isso, se quiser falar direto:{' '}
-              <Link href="mailto:pierrondi@gmail.com" className={styles.contactLink}>
-                pierrondi@gmail.com
+              <Link href={`mailto:${CONTACT.email}`} className={styles.contactLink}>
+                {CONTACT.email}
               </Link>
             </p>
             <Link href="/" className={styles.btnPrimary}>Voltar ao site</Link>

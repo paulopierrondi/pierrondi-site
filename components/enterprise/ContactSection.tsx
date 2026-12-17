@@ -1,4 +1,5 @@
 import Reveal from '@/components/Reveal'
+import { CONTACT } from '@/lib/contact'
 import styles from './ContactSection.module.css'
 
 interface ContactSectionProps {
@@ -44,7 +45,7 @@ export default function ContactSection({
             >
               {primaryCta} <span aria-hidden="true">↗</span>
             </a>
-            <a href="mailto:pierrondi@gmail.com" className={styles.btnGhost}>
+            <a href={`mailto:${CONTACT.email}`} className={styles.btnGhost}>
               {secondaryCta} <span aria-hidden="true">→</span>
             </a>
           </div>

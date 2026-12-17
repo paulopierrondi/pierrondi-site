@@ -7,7 +7,7 @@ const read = (file) => readFile(new URL(file, root), 'utf8')
 
 const [links, home, feitos, about, sitemap] = await Promise.all([
   read('lib/seo/public-answer-links.ts'),
-  read('components/home-v2/sections/EngageSection.tsx'),
+  read('components/home-v2/sections/ContactSection.tsx'),
   read('app/feitos/FeitosIndexContent.tsx'),
   read('app/about/AboutAuthorityExperience.tsx'),
   read('app/sitemap.ts'),

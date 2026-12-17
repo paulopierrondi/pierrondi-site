@@ -60,7 +60,7 @@ export default function TermsOfServicePage() {
         <h2>5. Contact</h2>
         <p>
           Questions about this notice? Email{' '}
-          <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a>.
+          <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a>.
         </p>
     </LegalDocument>
   )

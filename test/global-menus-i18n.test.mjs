@@ -19,22 +19,18 @@ const siteFooterSource = await readFile(
   'utf8',
 )
 
-test('global header menu uses route language for PT and EN labels', () => {
+test('global header menu exposes the 5 high-signal executive links in PT and EN', () => {
   const requiredSnippets = [
-    "key: 'bio', label: 'Bio', href: '/about', homeSection: 'about'",
-    "label: 'Atuação', href: '/atuacao'",
-    "key: 'stack', label: 'Stack', href: '/#skills', homeSection: 'skills'",
-    "label: 'Portfólio', href: '/portfolio'",
-    "label: 'Feitos', href: '/feitos'",
-    "label: 'Ideias', href: '/blog'",
-    "label: 'Contato', href: '/contato'",
-    "label: 'About', href: '/en/about'",
-    "label: 'Work', href: '/en/atuacao'",
-    "key: 'stack', label: 'Stack', href: '/en#skills', homeSection: 'skills'",
-    "label: 'Portfolio', href: '/en/portfolio'",
-    "label: 'Proof', href: '/en/feitos'",
-    "label: 'Ideas', href: '/en/blog'",
-    "label: 'Contact', href: '/en/contato'",
+    "key: 'portfolio', label: 'Sistemas', href: '/portfolio', homeSection: 'projects'",
+    "key: 'proof', label: 'Arquitetura', href: '/feitos'",
+    "key: 'card', label: 'Dossiê', href: '/paulo'",
+    "key: 'bio', label: 'Sobre', href: '/about', homeSection: 'about'",
+    "key: 'contact', label: 'Contato', href: '/contato', homeSection: 'contact'",
+    "key: 'portfolio', label: 'Systems', href: '/en/portfolio', homeSection: 'projects'",
+    "key: 'proof', label: 'Architecture', href: '/en/feitos'",
+    "key: 'card', label: 'Executive Card', href: '/en/paulo'",
+    "key: 'bio', label: 'About', href: '/en/about', homeSection: 'about'",
+    "key: 'contact', label: 'Contact', href: '/en/contato', homeSection: 'contact'",
     "aria: 'Main navigation'",
   ]
 
@@ -49,14 +45,15 @@ test('global header menu uses route language for PT and EN labels', () => {
   assert.match(homeNavSource, /activeHref/)
 })
 
-test('global footer menu uses route language for PT and EN labels', () => {
+test('global footer menu uses route language, domain email, and keeps secondary routes discoverable', () => {
   const requiredSnippets = [
     'getCurrentLanguage(pathname)',
     "navHead: 'Navegação'",
     "navHead: 'Navigation'",
     "workHead: 'Atuação'",
     "workHead: 'Work'",
-    "secondaryCta: 'Send email'",
+    "primaryCta: 'Email paulo@pierrondi.dev'",
+    "secondaryCta: 'Executive Card (/card)'",
     "status: 'Open for good conversations'",
     "label: 'Privacy', href: '/privacy'",
     "label: 'Legal notice', href: '/terms'",

@@ -80,11 +80,9 @@ test('sitemap and language switcher register both engagement locales', () => {
   assert.equal(resolveLocalizedPath('/en/engajamento', 'pt'), '/engajamento')
 })
 
-test('home keeps a subtle engagement CTA without claiming the Fractional title', () => {
-  assert.match(hero, /data-hero-engagement/)
-  assert.match(hero, /href=\{lang === 'pt' \? '\/engajamento' : '\/en\/engajamento'\}/)
-  assert.match(hero, /Modelo de engajamento/)
-  assert.match(hero, /Engagement model/)
+test('home links the executive dossier in hero and keeps engagement in footer without claiming Fractional title', () => {
+  assert.match(hero, /data-hero-dossier/)
+  assert.match(hero, /href=\{lang === 'pt' \? '\/paulo' : '\/en\/paulo'\}/)
   assert.match(heroStyles, /\.engagementLink/)
   const ctaBlock = hero.match(/data-hero-ctas[\s\S]*?<\/motion\.div>/)?.[0] ?? ''
   assert.match(ctaBlock, /data-hero-ctas/)

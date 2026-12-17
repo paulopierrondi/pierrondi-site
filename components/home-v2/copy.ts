@@ -15,8 +15,8 @@ export const COPY: Record<Lang, SiteCopy> = {
       headlineLine1: 'Paulo Pierrondi',
       headlineLine2: 'Onde IA vira operação com evidência',
       description:
-        'Desenho o sistema operacional da IA: contexto, governança, AgentOps e trilha de evidência — para entregar resultado e automações mensuráveis, não horas soltas — em contas enterprise FSI na ServiceNow e em sistemas que eu mesmo construo e publico.',
-      ctaPrimary: { label: 'trazer um fluxo manual', href: '#contact' },
+        'Construo camadas determinísticas ao redor de IA probabilística — planos de controle multi-agente, roteamento tipado por confiança, motores de regras FSI e sistemas publicados em Python, TypeScript e Swift.',
+      ctaPrimary: { label: 'dossiê executivo', href: '/paulo' },
       ctaSecondary: { label: 'sistemas em produção', href: '#projects' },
       lanes: [
         {
@@ -324,7 +324,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     contact: {
       heading: 'Contato',
       intro:
-        'Traga um processo ou fluxo manual. Eu respondo com escopo e critério de aceite para uma automação mensurável — engajamento fractional, não horas soltas.',
+        'Conversas técnicas e estratégicas sobre engenharia de sistemas de IA, arquiteturas multi-agente, motores determinísticos e software em produção.',
       email: CONTACT.email,
       form: {
         nameLabel: 'Nome',
@@ -332,7 +332,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         emailLabel: 'Email',
         emailPlaceholder: 'voce@empresa.com',
         messageLabel: 'Mensagem',
-        messagePlaceholder: 'Qual processo manual você quer automatizar?',
+        messagePlaceholder: 'Contexto técnico, arquitetura ou oportunidade que deseja discutir.',
         submitLabel: 'Enviar mensagem',
         successMessage: 'Mensagem enviada. Respondo por email em breve.',
         errorMessage: 'Algo deu errado. Tente novamente ou envie um email direto.',
@@ -365,8 +365,8 @@ export const COPY: Record<Lang, SiteCopy> = {
       headlineLine1: 'Paulo Pierrondi',
       headlineLine2: 'Where AI becomes governed operations',
       description:
-        'I design the operating system for AI: context, governance, AgentOps and evidence trails — to deliver measurable outcomes and automations, not loose hours — across enterprise FSI accounts at ServiceNow and systems I build and ship myself.',
-      ctaPrimary: { label: 'bring a manual workflow', href: '#contact' },
+        'I engineer deterministic runtime layers around probabilistic AI — multi-agent control planes, typed confidence routers, financial constraint solvers, and shipped multi-platform software in Python, TypeScript, and Swift.',
+      ctaPrimary: { label: 'executive engineering card', href: '/en/paulo' },
       ctaSecondary: { label: 'systems in production', href: '#projects' },
       lanes: [
         {
@@ -674,7 +674,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     contact: {
       heading: 'Contact',
       intro:
-        'Bring one manual process or workflow. I reply with scope and acceptance criteria for a measurable automation — a fractional engagement, not loose hours.',
+        'Direct channel for applied AI systems engineering, quantitative and financial tooling, multi-agent infrastructure, and technical leadership conversations.',
       email: CONTACT.email,
       form: {
         nameLabel: 'Name',
@@ -682,13 +682,13 @@ export const COPY: Record<Lang, SiteCopy> = {
         emailLabel: 'Email',
         emailPlaceholder: 'you@company.com',
         messageLabel: 'Message',
-        messagePlaceholder: 'Which manual process do you want turned into an automation?',
+        messagePlaceholder: 'Engineering role, system architecture, or technical topic to discuss.',
         submitLabel: 'Send message',
         successMessage: 'Message sent. I will reply by email soon.',
         errorMessage: 'Something went wrong. Please try again or send an email directly.',
       },
       links: [
-        { label: 'LinkedIn', href: CONTACT.linkedin },
+        { label: 'LinkedIn', href: CONTACT.linkedinGlobal },
         { label: 'GitHub', href: CONTACT.github },
       ],
       footer: {

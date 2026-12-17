@@ -39,8 +39,11 @@ const footerCopy: Record<HomeLang, {
     navHead: 'Navegação',
     navLinks: [
       { label: 'Início', href: '/' },
-      { label: 'Bio', href: '/about' },
+      { label: 'Dossiê Executivo', href: '/paulo' },
+      { label: 'Sistemas', href: '/portfolio' },
+      { label: 'Sobre', href: '/about' },
       { label: 'Atuação', href: '/atuacao' },
+      { label: 'Studio', href: '/studio' },
       { label: 'Treinamentos', href: '/treinamentos' },
       { label: 'Feitos', href: '/feitos' },
       { label: 'Ideias', href: '/blog' },
@@ -76,13 +79,16 @@ const footerCopy: Record<HomeLang, {
     headlinePrefix: 'AI that becomes',
     headlineAccent: 'governed execution.',
     contactHref: '/en/contato',
-    primaryCta: 'Message Paulo on WhatsApp',
-    secondaryCta: 'Send email',
+    primaryCta: 'Email paulo@pierrondi.dev',
+    secondaryCta: 'Executive Card (/card)',
     navHead: 'Navigation',
     navLinks: [
       { label: 'Home', href: '/en' },
+      { label: 'Executive Card', href: '/en/paulo' },
+      { label: 'Systems', href: '/en/portfolio' },
       { label: 'About', href: '/en/about' },
       { label: 'Work', href: '/en/atuacao' },
+      { label: 'Studio', href: '/en/studio' },
       { label: 'Training', href: '/en/treinamentos' },
       { label: 'Proof', href: '/en/feitos' },
       { label: 'Ideas', href: '/en/blog' },
@@ -114,6 +120,60 @@ const footerCopy: Record<HomeLang, {
     ],
     toTop: 'Top',
   },
+}
+
+function FooterDirectoryColumns({
+  lang,
+  copy,
+  whatsappHref,
+}: {
+  lang: HomeLang
+  copy: (typeof footerCopy)[HomeLang]
+  whatsappHref: string
+}) {
+  return (
+    <div className={styles.cols}>
+      <div className={styles.col}>
+        <h3 className={styles.colHead}>{copy.navHead}</h3>
+        {copy.navLinks.map((link) => (
+          <Link key={link.href} href={link.href}>{link.label}</Link>
+        ))}
+      </div>
+      <div className={styles.col}>
+        <h3 className={styles.colHead}>{copy.workHead}</h3>
+        {copy.workLinks.map((link) => (
+          <Link key={link.href} href={link.href}>{link.label}</Link>
+        ))}
+      </div>
+      <div className={styles.col}>
+        <h3 className={styles.colHead}>{copy.productHead}</h3>
+        {copy.productLinks.map((link) => (
+          <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+          </a>
+        ))}
+      </div>
+      <div className={styles.col}>
+        <h3 className={styles.colHead}>{copy.contactHead}</h3>
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <a
+          href={lang === 'en' ? CONTACT.linkedinGlobal : CONTACT.linkedin}
+          target="_blank"
+          rel="noreferrer"
+        >
+          LinkedIn
+        </a>
+        <a href={CONTACT.github} target="_blank" rel="noreferrer">GitHub</a>
+        {lang === 'pt' ? (
+          <a href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a>
+        ) : null}
+        <span className={styles.status}>
+          <span className={styles.live} aria-hidden="true" />
+          {copy.status}
+        </span>
+      </div>
+    </div>
+  )
 }
 
 export default function SiteFooter() {
@@ -148,58 +208,29 @@ export default function SiteFooter() {
               <span className={styles.arrow} aria-hidden="true">→</span>
             </Link>
             <div className={styles.actions}>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.btnPrimary}
-              >
-                {copy.primaryCta} <span aria-hidden="true">↗</span>
-              </a>
-              <a href={`mailto:${CONTACT.email}`} className={styles.btnGhost}>
-                {copy.secondaryCta} <span aria-hidden="true">→</span>
-              </a>
+              {lang === 'en' ? (
+                <>
+                  <a href={`mailto:${CONTACT.email}`} className={styles.btnPrimary}>
+                    {copy.primaryCta} <span aria-hidden="true">→</span>
+                  </a>
+                  <Link href="/en/paulo" className={styles.btnGhost}>
+                    {copy.secondaryCta} <span aria-hidden="true">→</span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <a href={`mailto:${CONTACT.email}`} className={styles.btnPrimary}>
+                    {CONTACT.email} <span aria-hidden="true">→</span>
+                  </a>
+                  <a href={whatsappHref} target="_blank" rel="noreferrer" className={styles.btnGhost}>
+                    WhatsApp <span aria-hidden="true">↗</span>
+                  </a>
+                </>
+              )}
             </div>
           </div>
 
-          <div className={styles.cols}>
-            <div className={styles.col}>
-              <h3 className={styles.colHead}>{copy.navHead}</h3>
-              {copy.navLinks.map((link) => (
-                <Link key={link.href} href={link.href}>{link.label}</Link>
-              ))}
-            </div>
-            <div className={styles.col}>
-              <h3 className={styles.colHead}>{copy.workHead}</h3>
-              {copy.workLinks.map((link) => (
-                <Link key={link.href} href={link.href}>{link.label}</Link>
-              ))}
-            </div>
-            <div className={styles.col}>
-              <h3 className={styles.colHead}>{copy.productHead}</h3>
-              {copy.productLinks.map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                  {link.label}
-                </a>
-              ))}
-            </div>
-            <div className={styles.col}>
-              <h3 className={styles.colHead}>{copy.contactHead}</h3>
-              <a href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a>
-              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              <a
-                href={CONTACT.linkedin}
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-              <span className={styles.status}>
-                <span className={styles.live} aria-hidden="true" />
-                {copy.status}
-              </span>
-            </div>
-          </div>
+          <FooterDirectoryColumns lang={lang} copy={copy} whatsappHref={whatsappHref} />
         </div>
 
         <div className={styles.wordmark} aria-hidden="true">

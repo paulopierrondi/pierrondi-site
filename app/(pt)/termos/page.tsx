@@ -60,7 +60,7 @@ export default function TermosPage() {
         <h2>5. Contato</h2>
         <p>
           Dúvidas sobre este aviso? Escreva para{' '}
-          <a href="mailto:pierrondi@gmail.com">pierrondi@gmail.com</a>.
+          <a href="mailto:paulo@pierrondi.dev">paulo@pierrondi.dev</a>.
         </p>
     </LegalDocument>
   )

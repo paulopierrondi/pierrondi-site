@@ -1,0 +1,61 @@
+.chapter {
+  position: relative;
+  padding-top: 28px;
+  scroll-margin-top: 96px;
+}
+
+.rail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.indexTag {
+  flex: 0 0 auto;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f0a66b;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 166, 107, 0.26);
+  background: rgba(240, 166, 107, 0.06);
+}
+
+.track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(245, 207, 159, 0.11);
+  overflow: hidden;
+}
+
+.beam {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(240, 166, 107, 0.85) 0%, rgba(22, 196, 86, 0.65) 100%);
+}
+
+.telemetry {
+  flex: 0 0 auto;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #81766d;
+}
+
+.body {
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .telemetry {
+    display: none;
+  }
+}

@@ -3,6 +3,7 @@
    the home-v2 design tokens (see home-v2.css). */
 
 .hero {
+  scroll-margin-top: 72px;
   position: relative;
   width: 100%;
   height: 100%;

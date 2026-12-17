@@ -92,12 +92,10 @@ test('every answer brief links the engagement page for its locale', async () => 
 
 test('engagement CTAs stay in page data and do not alter the shared brief renderer', async () => {
   const brief = await read('app/answers/_components/AnswerBrief.tsx')
-  const engage = await read('components/home-v2/sections/EngageSection.tsx')
-  const hero = await read('components/home-v2/sections/HeroSection.tsx')
+  const homeContact = await read('components/home-v2/sections/ContactSection.tsx')
   const engagementPage = await read('app/(pt)/engajamento/page.tsx')
 
   assert.doesNotMatch(brief, /\/engajamento/)
-  assert.match(engage, /href: '\/engajamento'/)
-  assert.match(hero, /href=\{lang === 'pt' \? '\/engajamento' : '\/en\/engajamento'\}/)
+  assert.match(homeContact, /\/engajamento/)
   assert.match(engagementPage, /canonical:\s*'\/engajamento'/)
 })

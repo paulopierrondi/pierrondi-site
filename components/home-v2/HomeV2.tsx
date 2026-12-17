@@ -10,11 +10,11 @@ import SectionDots from './chrome/SectionDots'
 import SectionLabel from './chrome/SectionLabel'
 import HeroSection from './sections/HeroSection'
 import ProofSection from './sections/ProofSection'
-import EngageSection from './sections/EngageSection'
 import ProjectsSection from './sections/ProjectsSection'
 import AboutSection from './sections/AboutSection'
 import SkillsSection from './sections/SkillsSection'
 import ContactSection from './sections/ContactSection'
+import ScrollLogoReconstruction from '@/components/motion/ScrollLogoReconstruction'
 import styles from './HomeV2.module.css'
 import './home-v2.css'
 
@@ -112,6 +112,8 @@ export default function HomeV2({ lang }: HomeV2Props) {
         onNavigate={scrollTo}
       />
 
+      <ScrollLogoReconstruction lang={lang} skipHref="#hero" withTopNavOffset />
+
       <main className={styles.sections}>
         {copy.sections.map((meta) => {
           const Section = SECTION_COMPONENTS[meta.id]
@@ -127,7 +129,6 @@ export default function HomeV2({ lang }: HomeV2Props) {
                 <Section lang={lang} />
               </section>
               {meta.id === 'hero' ? <ProofSection lang={lang} /> : null}
-              {meta.id === 'hero' ? <EngageSection lang={lang} /> : null}
             </Fragment>
           )
         })}
