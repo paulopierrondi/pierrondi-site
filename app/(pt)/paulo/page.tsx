@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: '/paulo',
+    languages: {
+      'pt-BR': '/paulo',
+      'en-US': '/en/paulo',
+      'x-default': '/paulo',
+    },
   },
   openGraph: {
     title: 'Paulo Pierrondi - AI Operating Systems for enterprise execution',
@@ -32,6 +37,7 @@ export const metadata: Metadata = {
     siteName: 'pierrondi.dev',
     type: 'profile',
     locale: 'pt_BR',
+    alternateLocale: ['en_US'],
     images: [
       {
         url: '/assets/paulo-pierrondi-executive-neural.jpg',
@@ -76,7 +82,7 @@ export default function PauloPage() {
   return (
     <>
       <JsonLd data={personSchema} />
-      <PauloPortfolioExperience />
+      <PauloPortfolioExperience lang="pt" />
     </>
   )
 }

@@ -142,7 +142,7 @@ test('public App Store showcase excludes reserved enterprise work', () => {
 test('current Multi-LLM roster uses the approved six lanes only', () => {
   assert.deepEqual(
     MULTI_LLM_ROSTER.map((model) => model.name),
-    ['Codex', 'Claude Code', 'Kimi K3', 'DeepSeek V4', 'GLM', 'Grok'],
+    ['Codex', 'Claude Code', 'Ollama Local', 'DeepSeek V4', 'GLM', 'Grok'],
   )
 })
 
