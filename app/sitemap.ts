@@ -45,6 +45,7 @@ const staticRoutes: Array<{
   { path: '/en/contato', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/en/portfolio', priority: 0.84, changeFrequency: 'weekly' },
   { path: '/paulo', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/en/paulo', priority: 0.82, changeFrequency: 'monthly' },
   { path: '/design', priority: 0.72, changeFrequency: 'monthly' },
   { path: '/design/library', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/privacidade', priority: 0.3, changeFrequency: 'yearly' },

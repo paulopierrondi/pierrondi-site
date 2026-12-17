@@ -182,7 +182,7 @@ export function portfolioCatalogSearchText(entry: PortfolioCatalogEntry) {
 export const MULTI_LLM_ROSTER = [
   { name: 'Codex', role: localized('integração e engenharia', 'integration and engineering') },
   { name: 'Claude Code', role: localized('arquitetura e revisão', 'architecture and review') },
-  { name: 'Kimi K3', role: localized('pesquisa e varredura', 'research and broad scans') },
+  { name: 'Ollama Local', role: localized('inferência local e triagem', 'local inference and triage') },
   { name: 'DeepSeek V4', role: localized('execução T1/T2 delimitada', 'bounded T1/T2 execution') },
   { name: 'GLM', role: localized('validação independente', 'independent validation') },
   { name: 'Grok', role: localized('protótipo e segunda opinião', 'prototyping and second opinion') },

@@ -430,7 +430,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: '  release_guard   ○ waiting  human-gate', tone: 'plain' },
             ],
           },
-          ctaPrimary: { label: 'see details', href: '/automacoes' },
+          ctaPrimary: { label: 'engineering brief', href: '/en/paulo#systems' },
         },
         {
           id: 'ai-control-tower',
@@ -461,7 +461,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: 'Next review: 14:00 BRT', tone: 'output' },
             ],
           },
-          ctaPrimary: { label: 'open dashboard', href: '/control_tower' },
+          ctaPrimary: { label: 'inspect architecture', href: '/en/paulo#motion' },
         },
         {
           id: 'csdm-validator',
@@ -564,7 +564,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: 'sada.connect(ServiceNow).measureValue()', tone: 'function' },
             ],
           },
-          ctaPrimary: { label: 'see framework', href: '/feitos/sada-servicenow' },
+          ctaPrimary: { label: 'see framework', href: '/en/feitos' },
         },
         {
           id: 'cantustudio',
@@ -595,16 +595,16 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: 'Status: awaiting human review', tone: 'output' },
             ],
           },
-          ctaPrimary: { label: 'open app', href: 'https://cantustudio.app/gerar-arranjo-satb' },
+          ctaPrimary: { label: 'open app', href: 'https://cantustudio.app' },
         },
       ],
     },
     about: {
       heading: 'About',
       bio: [
-        'I am from Rio, lived for years in Dublin, and operate from São Paulo. I work at the frontier between what technology promises and what operations can absorb — that is where enterprise AI becomes value or risk.',
-        'As a Technical Account Executive / Enterprise Architect at ServiceNow, focused on financial services, I do not sell "using AI": I design the operating model that puts it into real work — context, policy, permissions, memory, validation, cost, and evidence.',
-        'The same discipline that governs enterprise accounts builds public products: frameworks, AgentOps, dashboards, validators, and apps. Method before tool; evidence trail before scale.',
+        'I am from Rio, lived for years in Dublin, and operate globally from Brazil across regulated Financial Services. I work where probabilistic AI meets high-stakes operations — turning model capability into deterministic, auditable software.',
+        'At ServiceNow, focused on Tier-1 financial institutions, I design the AI operating model and architecture that puts autonomous agents into governed workflows: context verification, typed decision routing, evaluation harnesses, cost compression, and evidence trails.',
+        'Hands-on software engineer by craft (Python, TypeScript, Swift, PostgreSQL): I build multi-agent control planes, open-source Apple-notarized macOS local-AI runtimes (Deixa), declarative financial data validators, and 20+ shipped App Store applications.',
       ],
       stats: [
         { value: 'FSI', label: 'focus on regulated financial services' },
@@ -694,9 +694,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       footer: {
         line: '© 2026 Paulo Pierrondi — built with Next.js + TypeScript',
         nav: [
-          { label: 'blog', href: '/en/blog' },
+          { label: 'engineering brief', href: '/en/paulo' },
           { label: 'portfolio', href: '/en/portfolio' },
           { label: 'about', href: '/en/about' },
+          { label: 'blog', href: '/en/blog' },
           { label: 'contact', href: '/en/contato' },
         ],
       },

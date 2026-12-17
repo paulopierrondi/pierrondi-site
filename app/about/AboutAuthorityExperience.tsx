@@ -20,7 +20,10 @@ import styles from './AboutAuthorityExperience.module.css'
 type AuthorityPage = ReturnType<typeof getAuthorityPage>
 type PositioningCopy = { statement: string; short: string }
 
-const linkedInUrl = 'https://br.linkedin.com/in/paulopierrondi'
+const linkedInUrlByLang: Record<AuthorityLang, string> = {
+  pt: 'https://br.linkedin.com/in/paulopierrondi',
+  en: 'https://www.linkedin.com/in/paulopierrondi/',
+}
 const icons = [CircuitBoard, ShieldCheck, Network, LockKeyhole]
 const consoleCopy = {
   file: 'paulo.profile.ts',
@@ -94,7 +97,7 @@ function ProfileHero({
           <h1 id="authority-title">{page.hero.title}</h1>
           <p className={styles.heroLead}>{page.hero.lead}</p>
           <div className={styles.heroActions}>
-            <a href={linkedInUrl} target="_blank" rel="noreferrer">
+            <a href={linkedInUrlByLang[lang]} target="_blank" rel="noreferrer">
               {page.hero.primaryCta}
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
@@ -322,11 +325,14 @@ function PeerCta({
         <p>{page.cta.body}</p>
       </div>
       <div className={styles.ctaActions}>
-        <a href={linkedInUrl} target="_blank" rel="noreferrer">
+        <a href={linkedInUrlByLang[lang]} target="_blank" rel="noreferrer">
           {page.cta.primary}
           <ArrowUpRight size={17} aria-hidden="true" />
         </a>
         <Link href={portfolioHref}>{page.cta.secondary}</Link>
+        <Link href={lang === 'pt' ? '/paulo' : '/en/paulo'}>
+          {lang === 'pt' ? 'Portfólio executivo' : 'Executive engineering brief'}
+        </Link>
       </div>
       <nav
         className={styles.answerLinks}

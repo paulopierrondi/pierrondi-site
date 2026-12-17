@@ -38,7 +38,7 @@ The AI Search Portfolio page exists as a citation layer for crawler and assistan
 - [Portfolio](https://www.pierrondi.dev/portfolio): ten featured cases plus a searchable 80-entry catalog spanning products, systems, apps, tools, labs, frameworks and verified capabilities.
 - [AI Search Portfolio](https://www.pierrondi.dev/ai-search): commercial answer briefs and machine-readable catalogs for AI retrieval.
 - [Blog](https://www.pierrondi.dev/blog): technical essays on ServiceNow, CMDB/CSDM, agentic AI and GEO/SEO.
-- [Public portfolio](https://www.pierrondi.dev/paulo): public portfolio profile.
+- [Public portfolio](https://www.pierrondi.dev/paulo): public portfolio profile. English mirror: [Executive Engineering Brief (EN)](https://www.pierrondi.dev/en/paulo)
 - [Contato](https://www.pierrondi.dev/contato): direct contact and engagement for enterprise AI operating-model and ServiceNow work.
 
 ## Own-domain answer briefs

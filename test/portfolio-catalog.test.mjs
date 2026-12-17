@@ -65,8 +65,8 @@ test('portfolio total exposes a searchable bilingual catalog and governed Multi-
   assert.match(portfolioExperience, /PortfolioAtlas/)
   assert.match(totalCatalog, /WordPress & Elementor Delivery Kit/)
   assert.match(totalCatalog, /não é apresentado como case de cliente/)
-  for (const model of ['Codex', 'Claude Code', 'Kimi K3', 'DeepSeek V4', 'GLM', 'Grok']) {
+  for (const model of ['Codex', 'Claude Code', 'Ollama Local', 'DeepSeek V4', 'GLM', 'Grok']) {
     assert.match(totalCatalog, new RegExp(model))
   }
-  assert.doesNotMatch(totalCatalog.match(/MULTI_LLM_ROSTER = \[[\s\S]*?\] as const/)?.[0] ?? '', /Qwen|Ornith/)
+  assert.doesNotMatch(totalCatalog.match(/MULTI_LLM_ROSTER = \[[\s\S]*?\] as const/)?.[0] ?? '', /Qwen|Ornith|Kimi/)
 })
