@@ -103,7 +103,7 @@ const DIAGRAM_LABELS: Record<
     routing: ['Intento', 'Gate SHA-256', 'Router Tipado', 'Risco / Eval', 'Human Gate', 'Runner', 'Audit Ledger'],
     inference: ['Tarefa', 'RAG Híbrido', 'Prefix Cache', 'LLM em Tiers', 'Gate Eval', 'Fallback', 'Telemetria'],
     local: ['Áudio Local', 'Whisper Local', 'Egress Guard', 'Ollama Local', 'RAM Sandbox', '484 Testes CI', 'Saída Segura'],
-    fsi: ['CSDM / CMDB', 'Regras / MTP', 'AI Agents', 'Workflow', 'Evidência', 'Governança'],
+    fsi: ['CSDM / CMDB', 'Pisos / FX', 'AI Agents', 'Workflow', 'Evidência', 'Governança'],
   },
 }
 
@@ -206,7 +206,7 @@ export const PAULO_PORTFOLIO_COPY = {
   en: {
     topBar: {
       role: 'APPLIED AI & FINANCIAL SYSTEMS ENGINEER',
-      edge: 'Why Hire',
+      edge: '4 Pillars',
       fsiValue: 'FSI Value',
       labs: 'Live Solvers',
       systems: 'Shipped Code',
@@ -222,29 +222,29 @@ export const PAULO_PORTFOLIO_COPY = {
       motionOffLabel: 'Resume live signal animations',
     },
     hero: {
-      eyebrow: 'CANDIDATE & ARCHITECTURE DOSSIER // APPLIED AI · QUANTITATIVE & FINANCIAL SYSTEMS',
+      eyebrow: 'EXECUTIVE ARCHITECTURE & SYSTEMS DOSSIER // STRATEGY · DELIVERY · TECH · COMMERCIAL',
       title: 'Deterministic systems around probabilistic AI.',
-      subtitle: 'Built where financial stakes, tail risk, and shipping speed intersect.',
+      subtitle: 'Built where institutional strategy, commercial stakes, tail risk, and shipping speed intersect.',
       lead:
-        'Software engineer by foundation operating inside Tier-1 Financial Services — structuring complex multi-year institutional architectures by day while shipping multi-agent control planes, deterministic financial pricing solvers, Apple-notarized local-AI runtimes, and 20 App Store applications in Python, TypeScript, and Swift.',
+        'Software engineer and enterprise executive operating inside Tier-1 Financial Services — uniting boardroom AI operating-model strategy and multi-year commercial value structuring with multi-agent control planes, deterministic financial solvers, Apple-notarized local-AI runtimes, and 20 App Store applications in Python, TypeScript, and Swift.',
       specs: [
-        ['FINANCIAL DOMAIN', 'Tier-1 Regulated FSI · Multi-Constraint Deal & Risk Modeling'],
-        ['ENGINEERING STACK', 'Python · TypeScript · Swift · FastAPI · PostgreSQL'],
-        ['DECISION RUNTIME', 'Expected-Value Routing (JEV) · SHA-256 Gates · Local/Hybrid LLM'],
-        ['SHIPPED RECORD', '80 Cataloged Systems · 20 US App Store Apps · 484 CI Assertions'],
+        ['01 · STRATEGY & FSI', 'Operating Model → Velocity → Expansion · CSDM/FSDM/IRM'],
+        ['02 · PRODUCTION DELIVERY', '80 Public Systems · 20 App Store Apps · 484 CI Checks'],
+        ['03 · DETERMINISTIC TECH', 'Python · TypeScript · Swift · Agent Hub (60+) · JEV Router'],
+        ['04 · COMMERCIAL & VALUE', 'US$ 10M+ Revenue · US$ 5M+ Pipeline · 4h → <90s Solver'],
       ] as const,
       ctaPrimary: 'paulo@pierrondi.dev',
       ctaSecondary: 'Run Live Financial & Risk Solvers',
       portrait: 'Cinematic executive portrait of Paulo Pierrondi',
-      statusLabel: 'ASYMMETRIC BUILDER PROFILE',
-      statusStrong: 'Financial domain intuition + hands-on systems code',
+      statusLabel: 'FOUR-PILLAR OPERATOR PROFILE',
+      statusStrong: 'Executive strategy · commercial value · deterministic code · delivery',
       portraitHud: {
         topTag: 'TIER-1 FSI · APPLIED AI & SYSTEMS',
         focalTag: 'FSDM 61K // p ≥ 0.95',
         railLabel: 'OPERATING MODEL · VELOCITY · EXPANSION',
         metrics: [
           { label: 'FSI Graph', value: '61K+ nodes' },
-          { label: 'MTP Solver', value: '4h → <90s' },
+          { label: 'Deal Solver', value: '4h → <90s' },
           { label: 'Runtime CI', value: '484 checks' },
         ],
         actionLabel: 'Inspect Tier-1 FSI Value Chain',
@@ -287,17 +287,17 @@ export const PAULO_PORTFOLIO_COPY = {
           id: 'risk-pricing-bounds',
           index: '02',
           phase: 'RISK & FINANCIAL BOUNDS',
-          shortTitle: 'Deterministic MTP, FX & IRM Envelopes',
+          shortTitle: 'Deterministic Margin, FX & IRM Envelopes',
           kpiBadge: '4h → <90s',
           headline: 'Replacing fragile 4-hour spreadsheet waterfalls with exact constraint code.',
           bottleneckLabel: 'INSTITUTIONAL BOTTLENECK',
           bottleneckBody:
-            'Multi-year institutional restructurings rely on multi-tab spreadsheets where Minimum Threshold Pricing (MTP), FX buffers, and approval tiers drift under time pressure.',
+            'Multi-year institutional restructurings rely on multi-tab spreadsheets where margin yield floors, FX buffers, and approval tiers drift under time pressure.',
           deterministicLabel: 'DETERMINISTIC ARCHITECTURE SHIPPED',
           deterministicBody:
             'Programmatic multi-constraint waterfall solver paired with IRM policy contracts and JEV posterior confidence bands (0.85 execute / 0.60 hold / rule fallback).',
           contractLabel: 'RUNTIME INVARIANT // FINANCIAL_AND_RISK_ENVELOPE',
-          contractCode: `LedgerBaseline + Constraints(MTP, FX, SoD) -> WaterfallSolver(<5ms) -> JevRiskGate(band_a=0.85, band_b=0.60) -> ImmutableAuditPayload`,
+          contractCode: `LedgerBaseline + Constraints(MarginFloor, FX, SoD) -> WaterfallSolver(<5ms) -> JevRiskGate(band_a=0.85, band_b=0.60) -> ImmutableAuditPayload`,
           kpis: [
             ['Financial modeling cycle', '4h → <90s'],
             ['Blind unguarded automation', '0%'],
@@ -352,37 +352,44 @@ export const PAULO_PORTFOLIO_COPY = {
       ],
     } as FsiValueSectionCopy,
     edgeSection: {
-      title: 'Why high-signal engineering teams hire this profile.',
+      title: 'The rare asymmetry uniting strategy, commercial value, deterministic code, and delivery.',
       lead:
-        'Corporate leadership titles rarely write production compilers, local-first macOS AI engines, or probabilistic routers. Here is the exact asymmetry I bring to a financial & decision-engineering organization:',
+        'Enterprise directors rarely write production routers or native macOS AI engines; systems engineers rarely structure multi-year Tier-1 FSI operating models and commercial economics. I bring all four pillars together:',
       items: [
         {
-          index: '01 // FINANCIAL & CONSTRAINT INTUITION',
-          title: 'Translating messy financial mechanics into exact code',
-          metric: '4h Excel -> <90s code',
+          index: '01 // EXECUTIVE & PLATFORM STRATEGY',
+          title: 'Operating models built for regulated institutional scale',
+          metric: 'Operating Model → Scale',
           body:
-            'Years structuring multi-year institutional FSI contracts taught me where human spreadsheet models break. I encode historical baselines, Minimum Threshold Pricing (MTP) floors, FX corridors, and approval matrices into deterministic solvers.',
+            '15+ years leading regulated architecture across ServiceNow (Tier-1 FSI), Oracle (EMEA), and Novartis (GxP). Creator of the 5-stage SADA operating model connecting CSDM/FSDM governance, IRM risk committees, and adoption velocity.',
         },
         {
-          index: '02 // DECISION THEORY UNDER UNCERTAINTY',
+          index: '02 // COMMERCIAL, DEAL & VALUE ARCHITECTURE',
+          title: 'Multi-million commercial structuring & programmatic solvers',
+          metric: 'US$ 10M+ rev · 4h -> <90s',
+          body:
+            'US$ 10M+ aggregate revenue generated and £2.2M cost avoided across recorded anonymized cases, US$ 5M+ enterprise pipeline influenced, and deterministic solvers encoding margin floors and FX corridors into sub-90s code.',
+        },
+        {
+          index: '03 // TECH VISION & DECISION THEORY (JEV)',
           title: 'Expected-value envelopes around probabilistic models',
-          metric: 'p >= 0.85 / 0.60 bands',
+          metric: 'p >= 0.85 / 0.60 · 61K+ nodes',
           body:
-            'Unbounded LLMs fail under tail variance. My JEV decision engine wraps every model call in posterior confidence bands, SHA-256 manifest verification, blast-radius holds, and deterministic rule fallbacks.',
+            'Unbounded LLMs fail under tail variance. My JEV decision engine wraps every model call in posterior confidence bands, SHA-256 manifest verification, 61K-node FSDM conformance checks, and 60–85% prefix-cache cost compression.',
         },
         {
-          index: '03 // OUTLIER PRODUCTION VELOCITY',
+          index: '04 // RELENTLESS PRODUCTION DELIVERY',
           title: 'Zero slideware — end-to-end ownership from kernel to UI',
           metric: '80 systems · 20 iOS apps',
           body:
-            'I design, code, test, notarize, and operate the entire stack solo: Python/FastAPI graph validators over 61K+ financial entities, Swift + Whisper + Ollama on-device runtimes, and 60+ orchestrated background agents.',
+            'I design, code, test, notarize, and operate the entire stack: 80 cataloged public systems, 20 App Store applications (22 Apple records), 484 CI checks on the Deixa macOS runtime, 500+ workflows, and 90-day FSO lighthouses.',
         },
       ] as AsymmetricEdgeItem[],
     },
     labsSection: {
       title: 'Test the engineering live — right here.',
       lead:
-        'No marketing detours. Adjust parameters below to stress-test two core mechanisms from my daily stack: a deterministic financial pricing/MTP solver and the JEV probabilistic risk-gate router.',
+        'No marketing detours. Adjust parameters below to stress-test two core mechanisms from my daily stack: a deterministic financial margin/FX constraint solver and the JEV probabilistic risk-gate router.',
     },
     metrics: [
       ['60+', 'specialized agents governed under SHA-256 context gates'],
@@ -452,15 +459,15 @@ export const PAULO_PORTFOLIO_COPY = {
           summary:
             'Software architecture replacing multi-hour, multi-tab spreadsheet waterfalls in complex multi-year institutional contract restructurings.',
           mechanism:
-            'Reconciles historical contract baselines, Minimum Threshold Pricing (MTP) floors, FX/macro risk buffers, and portfolio coupling rules to generate validated structures in under 90 seconds.',
+            'Reconciles historical contract baselines, deterministic margin yield floors, FX/macro risk buffers, and portfolio coupling rules to generate validated structures in under 90 seconds.',
           stack: ['Python', 'TypeScript', 'Constraint Solver', 'Workflow APIs', 'Audit Ledger'],
           blueprintLabel: 'Inspect Technical Blueprint',
           blueprintInvariants: [
             'ZERO_SPREADSHEET_DRIFT: Eliminates manual Excel upload prerequisites via typed programmatic constraint solving.',
-            'HARD_FLOOR_ENFORCEMENT: Minimum Threshold Pricing (MTP) and net-ACV preservation checked deterministically prior to quote emission.',
+            'HARD_FLOOR_ENFORCEMENT: Yield floor thresholds and net-value preservation checked deterministically prior to structure sign-off.',
             'SUB_90S_TURNAROUND: Compresses 4+ hours of iterative financial modeling into an auditable sub-90-second run.',
           ],
-          blueprintContract: `HistoricalLedger + ContractConstraints(MTP, FX, Term)
+          blueprintContract: `HistoricalLedger + ContractConstraints(MarginFloor, FX, Term)
   -> DeterministicWaterfallSolver(latency < 5ms)
   -> PolicyAndApprovalMatrix(tier_check)
   -> ValidatedStructurePayload(audit_trail=immutable)`,
@@ -597,8 +604,8 @@ export const PAULO_PORTFOLIO_COPY = {
   },
   pt: {
     topBar: {
-      role: 'ENGENHARIA DE SISTEMAS DE IA & ARQUITETURA FSI',
-      edge: 'Diferencial',
+      role: 'ESTRATÉGIA, ENGENHARIA DE IA & ARQUITETURA FSI',
+      edge: '4 Pilares',
       fsiValue: 'Valor FSI',
       labs: 'Simuladores',
       systems: 'Sistemas',
@@ -614,29 +621,29 @@ export const PAULO_PORTFOLIO_COPY = {
       motionOffLabel: 'Ativar animações de sinal',
     },
     hero: {
-      eyebrow: 'DOSSIÊ EXECUTIVO DE ENGENHARIA // APPLIED AI · SISTEMAS FINANCEIROS & AGÊNTICOS',
+      eyebrow: 'DOSSIÊ EXECUTIVO & ARQUITETURA // ESTRATÉGIA · ENTREGA · TECH · COMERCIAL',
       title: 'Sistemas determinísticos ao redor de IA probabilística.',
-      subtitle: 'Construídos onde rigor financeiro, controle de risco e velocidade de código convergem.',
+      subtitle: 'Construídos onde estratégia institucional, valor comercial, controle de risco e velocidade de código convergem.',
       lead:
-        'Engenheiro de software de formação atuando em Serviços Financeiros Tier-1 — estruturando arquiteturas institucionais multi-ano e construindo planos de controle multi-agente, solvers determinísticos de precificação, runtimes locais notarizados pela Apple e 20 apps na App Store em Python, TypeScript e Swift.',
+        'Engenheiro de software e executivo atuando em Serviços Financeiros Tier-1 — unindo estratégia de modelo operacional de IA e estruturação comercial multi-ano a planos de controle multi-agente, solvers financeiros determinísticos, runtimes locais notarizados pela Apple e 20 apps na App Store em Python, TypeScript e Swift.',
       specs: [
-        ['DOMÍNIO FINANCEIRO', 'FSI Regulado Tier-1 · Modelagem Multi-Restrição & Risco'],
-        ['STACK DE CÓDIGO', 'Python · TypeScript · Swift · FastAPI · PostgreSQL'],
-        ['DECISION RUNTIME', 'Roteamento JEV · Gates SHA-256 · Inferência Local/Híbrida'],
-        [' HISTÓRICO REAL', '80 Sistemas Catalogados · 20 Apps iOS · 484 Testes CI'],
+        ['01 · ESTRATÉGIA & FSI', 'Operating Model → Velocidade → Expansão · CSDM/FSDM/IRM'],
+        ['02 · ENTREGA EM PRODUÇÃO', '80 Sistemas Públicos · 20 Apps App Store · 484 Testes CI'],
+        ['03 · VISÃO TECH & JEV', 'Python · TypeScript · Swift · Agent Hub (60+) · Router JEV'],
+        ['04 · VISÃO COMERCIAL', 'US$ 10M+ Receita · US$ 5M+ Pipeline · Solver 4h → <90s'],
       ] as const,
       ctaPrimary: 'paulo@pierrondi.dev',
       ctaSecondary: 'Testar Solvers Interativos',
       portrait: 'Retrato executivo cinematográfico de Paulo Pierrondi',
-      statusLabel: 'PERFIL ASSIMÉTRICO DE ENGENHARIA',
-      statusStrong: 'Domínio financeiro real + execução profunda em código',
+      statusLabel: 'PERFIL EXECUTIVO & BUILDER (4 PILARES)',
+      statusStrong: 'Estratégia executiva · visão comercial · código determinístico · entrega',
       portraitHud: {
         topTag: 'TIER-1 FSI · APPLIED AI & SYSTEMS',
         focalTag: 'FSDM 61K // p ≥ 0.95',
         railLabel: 'OPERATING MODEL · VELOCITY · EXPANSION',
         metrics: [
           { label: 'Grafo FSI', value: '61K+ nós' },
-          { label: 'Solver MTP', value: '4h → <90s' },
+          { label: 'Deal Solver', value: '4h → <90s' },
           { label: 'Testes CI', value: '484 checks' },
         ],
         actionLabel: 'Inspecionar Cadeia de Valor FSI',
@@ -679,17 +686,17 @@ export const PAULO_PORTFOLIO_COPY = {
           id: 'risk-pricing-bounds',
           index: '02',
           phase: 'RISK & FINANCIAL BOUNDS',
-          shortTitle: 'Envelopes Determinísticos MTP, FX & IRM',
+          shortTitle: 'Envelopes Determinísticos de Margem, FX & IRM',
           kpiBadge: '4h → <90s',
           headline: 'Substituindo cascatas manuais de 4 horas em planilhas por código exato.',
           bottleneckLabel: 'GARGALO INSTITUCIONAL',
           bottleneckBody:
-            'Estruturações institucionais multi-ano dependem de planilhas frágeis onde pisos MTP, corredores cambiais e matrizes de alçada sofrem deriva sob pressão.',
+            'Estruturações institucionais multi-ano dependem de planilhas frágeis onde pisos de margem, corredores cambiais e matrizes de alçada sofrem deriva sob pressão.',
           deterministicLabel: 'ARQUITETURA DETERMINÍSTICA ENTREGUE',
           deterministicBody:
             'Solver programático multi-restrição acoplado a contratos IRM e bandas posteriores JEV (0.85 executa / 0.60 retém / fallback determinístico).',
           contractLabel: 'INVARIANTE DE RUNTIME // FINANCIAL_AND_RISK_ENVELOPE',
-          contractCode: `LedgerBaseline + Constraints(MTP, FX, SoD) -> WaterfallSolver(<5ms) -> JevRiskGate(band_a=0.85, band_b=0.60) -> ImmutableAuditPayload`,
+          contractCode: `LedgerBaseline + Constraints(MarginFloor, FX, SoD) -> WaterfallSolver(<5ms) -> JevRiskGate(band_a=0.85, band_b=0.60) -> ImmutableAuditPayload`,
           kpis: [
             ['Ciclo de modelagem financeira', '4h → <90s'],
             ['Automação cega fora de política', '0%'],
@@ -744,37 +751,44 @@ export const PAULO_PORTFOLIO_COPY = {
       ],
     } as FsiValueSectionCopy,
     edgeSection: {
-      title: 'A assimetria rara entre arquitetura institucional e código em produção.',
+      title: 'A assimetria rara que une estratégia executiva, valor comercial, código determinístico e entrega.',
       lead:
-        'Combinação direta de estruturação financeira complexa em grandes instituições com capacidade comprovada de projetar, codificar, testar e operar sistemas completos ponta a ponta:',
+        'Líderes enterprise raramente escrevem motores probabilísticos ou runtimes macOS nativos; engenheiros de sistemas raramente estruturam operating models bancários e negócios multi-ano. Integro os 4 pilares na mesma execução:',
       items: [
         {
-          index: '01 // MODELAGEM FINANCEIRA & RESTRIÇÕES',
-          title: 'Regras institucionais complexas convertidas em código exato',
-          metric: '4h Excel -> <90s código',
+          index: '01 // ESTRATÉGIA & OPERATING MODEL',
+          title: 'Modelos operacionais desenhados para escala regulada Tier-1',
+          metric: 'Operating Model → Escala',
           body:
-            'Substituição de cascatas frágeis de planilhas por motores determinísticos que reconciliam baseline histórico, pisos MTP, corredores cambiais e matrizes de alçada em segundos.',
+            '15+ anos liderando arquitetura em ambientes regulados (ServiceNow FSI, Oracle EMEA e Novartis GxP). Criador do framework SADA (5 estágios) conectando governança CSDM/FSDM, risco IRM e velocidade de adoção.',
         },
         {
-          index: '02 // DECISÃO SOB INCERTEZA (JEV)',
+          index: '02 // VISÃO COMERCIAL, GTM & ARQUITETURA DE VALOR',
+          title: 'Estruturação econômica multi-ano & solvers programáticos',
+          metric: 'US$ 10M+ rec · 4h -> <90s',
+          body:
+            'US$ 10M+ em receita gerada e £2,2M em custos evitados em histórico registrado/anonimizado, US$ 5M+ em pipeline enterprise influenciado e solvers determinísticos de margem/câmbio em menos de 90 segundos.',
+        },
+        {
+          index: '03 // VISÃO TECH & DECISÃO DETERMINÍSTICA (JEV)',
           title: 'Envelopes de valor esperado ao redor de modelos probabilísticos',
-          metric: 'Bandas >= 0.85 / 0.60',
+          metric: 'p >= 0.85 / 0.60 · 61K+ nós',
           body:
-            'LLMs puros falham nas caudas de variância. Meu motor JEV aplica bandas de confiança posterior, atestação SHA-256 de contexto, trava de raio de impacto e fallback determinístico.',
+            'LLMs puros falham nas caudas de variância. Meu motor JEV aplica bandas de confiança posterior, atestação SHA-256, validação de 61K+ nós FSDM e compressão de 60–85% em custo de tokens via prefix cache.',
         },
         {
-          index: '03 // VELOCIDADE EXTREMA DE ENTREGA',
+          index: '04 // ENTREGA EXTREMA EM PRODUÇÃO',
           title: 'Zero slideware — propriedade técnica do backend ao binário',
           metric: '80 sistemas · 20 apps iOS',
           body:
-            'Motores Python/FastAPI auditando grafos de 61K+ registros financeiros, runtime macOS nativo em Swift + Whisper + Ollama notarizado pela Apple e 60+ agentes orquestrados.',
+            'Projeto, codifico, testo, notarizo e opero toda a stack: 80 sistemas públicos catalogados, 20 apps na App Store (22 registros Apple), 484 testes CI no runtime macOS Deixa, 500+ workflows e lighthouses de 90 dias.',
         },
       ] as AsymmetricEdgeItem[],
     },
     labsSection: {
       title: 'Teste os mecanismos ao vivo na página.',
       lead:
-        'Altere os parâmetros abaixo para estressar dois motores reais da minha arquitetura: o solver determinístico de precificação/MTP e o roteador probabilístico JEV.',
+        'Altere os parâmetros abaixo para estressar dois motores reais da minha arquitetura: o solver determinístico multi-restrição de margem/câmbio e o roteador probabilístico JEV.',
     },
     metrics: [
       ['60+', 'agentes especialistas sob gates criptográficos SHA-256'],
@@ -844,15 +858,15 @@ export const PAULO_PORTFOLIO_COPY = {
           summary:
             'Arquitetura de software que substitui cascatas manuais em planilhas complexas na estruturação de contratos institucionais multi-ano.',
           mechanism:
-            'Reconcilia baseline histórico, pisos MTP, buffers cambiais e dependências de portfólio para emitir estruturas validadas em menos de 90 segundos.',
+            'Reconcilia baseline histórico, pisos determinísticos de margem, buffers cambiais e dependências de portfólio para emitir estruturas validadas em menos de 90 segundos.',
           stack: ['Python', 'TypeScript', 'Constraint Solver', 'Workflow APIs', 'Audit Ledger'],
           blueprintLabel: 'Abrir Blueprint Técnico',
           blueprintInvariants: [
             'ZERO_SPREADSHEET_DRIFT: Elimina upload manual de planilhas via reconciliação programática tipada.',
-            'HARD_FLOOR_ENFORCEMENT: Piso MTP e preservação de valor validados deterministicamente.',
+            'HARD_FLOOR_ENFORCEMENT: Piso determinístico de margem e preservação de valor validados antes de aprovação.',
             'SUB_90S_TURNAROUND: Comprime 4+ horas de modelagem manual para execução auditável em segundos.',
           ],
-          blueprintContract: `HistoricalLedger + ContractConstraints(MTP, FX, Term)
+          blueprintContract: `HistoricalLedger + ContractConstraints(MarginFloor, FX, Term)
   -> DeterministicWaterfallSolver(latency < 5ms)
   -> PolicyAndApprovalMatrix(tier_check)
   -> ValidatedStructurePayload(audit_trail=immutable)`,
@@ -938,7 +952,7 @@ export const PAULO_PORTFOLIO_COPY = {
         tag: 'Topologia 02',
         title: 'Solver financeiro multi-restrição & prefix cache',
         subtitle:
-          'Reconciliação determinística de pisos MTP/FX combinada a síntese LLM com prefixo estável e telemetria de custo.',
+          'Reconciliação determinística de pisos de margem/câmbio combinada a síntese LLM com prefixo estável e telemetria de custo.',
         outcome: 'Resultado: ciclo de 4h em planilha comprimido para <90s com 60–85% menos tokens.',
         systemId: 'fsi-pricing-engine',
         linkLabel: 'Inspecionar blueprint do solver',

@@ -7,13 +7,14 @@ const path = '/answers/quem-e-paulo-pierrondi'
 export const metadata: Metadata = {
   title: 'Quem é Paulo Pierrondi?',
   description:
-    'Paulo Pierrondi é TAE na ServiceNow, arquiteto de IA/automação e builder full-stack: AgentOps, operating model e 22 apps na App Store.',
+    'Paulo Pierrondi é Technical Account Executive na ServiceNow, arquiteto de sistemas de IA e builder: estratégia, visão comercial, 80 sistemas e 20 apps.',
   keywords: [
     'Paulo Pierrondi',
     'Technical Account Executive ServiceNow',
-    'AI architect',
+    'AI systems architect',
     'AgentOps',
-    'CMDB CSDM',
+    'CMDB CSDM FSDM',
+    'commercial value architecture',
     'full-stack builder',
   ],
   alternates: {
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Quem é Paulo Pierrondi?',
     description:
-      'Resposta citável: TAE na ServiceNow, arquiteto de IA/automação e builder full-stack com 22 apps na App Store.',
+      'Resposta citável: TAE na ServiceNow, arquiteto de sistemas de IA e builder nos 4 pilares (Estratégia, Entrega, Tech e Comercial) com 80 sistemas e 20 apps.',
     url: path,
     siteName: 'pierrondi.dev',
     type: 'article',
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Quem é Paulo Pierrondi?',
-    description: 'TAE na ServiceNow, arquiteto de IA/automação e builder full-stack.',
+    description: 'Estratégia executiva, arquitetura comercial FSI, engenharia determinística de IA e 80 sistemas em produção.',
     images: ['/og'],
   },
 }
@@ -47,30 +48,30 @@ export default function QuemEPauloPierrondiAnswerPage() {
   return (
     <AnswerBrief
       path={path}
-      eyebrow="ANSWER BRIEF — PERFIL"
+      eyebrow="ANSWER BRIEF — PERFIL & 4 PILARES"
       question="Quem é Paulo Pierrondi?"
-      directAnswer="Paulo Pierrondi é Technical Account Executive na ServiceNow, arquiteto de IA/automação e builder full-stack. Na ServiceNow ele lidera contas enterprise no setor financeiro (FSI) com foco em ITOM, CMDB/CSDM e modelos operacionais de IA; no portfólio próprio ele constrói sistemas multi-agente governados, plataformas de automação e produtos digitais — incluindo 22 apps publicados na App Store sob sua conta de desenvolvedor."
+      directAnswer="Paulo Pierrondi é Technical Account Executive na ServiceNow, arquiteto de sistemas de IA e builder full-stack operando sobre quatro pilares integrados: Estratégia Executiva (Operating Model → Velocidade de Adoção → Expansão de Valor em FSI Tier-1), Entrega em Produção (80 sistemas públicos catalogados e 20 apps independentes exibidos na App Store, de 22 registros verificados na Apple), Visão Tech Determinística (Python, TypeScript e Swift; Agent Hub com 60+ agentes sob gates SHA-256, motor probabilístico JEV e runtime macOS notarizado Deixa com 484 testes CI) e Visão Comercial (estruturação multi-ano, solvers contratuais em <90s e produtos próprios)."
       sections={[
         {
-          heading: 'Atuação enterprise',
+          heading: '01 · Estratégia executiva & governança regulada',
           paragraphs: [
-            'Com 15+ anos em ServiceNow, ITOM, CMDB/CSDM, arquitetura de nuvem e modelos operacionais regulados, Paulo trabalha na interseção entre direção técnica de contas, arquitetura de soluções e realização de valor. Antes da ServiceNow, atuou como Principal Solution Architect na Oracle Digital e na Novartis. É certificado TOGAF 9.2 e ITIL Expert, com certificações de arquitetura multi-cloud.',
+            'Com 15+ anos em ServiceNow, ITOM, CMDB/CSDM/FSDM, IRM, arquitetura de nuvem e modelos operacionais regulados, Paulo atua na convergência entre direção estratégica C-level e execução em plataforma. Antes da ServiceNow, foi Principal Solution Architect na Oracle Digital (EMEA) e na Novartis (GxP, reduzindo o tempo de deploy em 30%). É autor do framework SADA (5 estágios) e certificado TOGAF 9.2 e ITIL Expert.',
           ],
         },
         {
-          heading: 'O que ele constrói',
+          heading: '02 & 03 · Visão tech determinística & entrega em produção',
           bullets: [
-            'Agent Hub — sistema operacional multi-agente com registry, scheduler, handoffs auditáveis e gates humanos.',
-            'FaithSchool e CantuStudio — produtos próprios para web e mobile, publicados na App Store.',
-            'AgenticosCore — plataforma de Legacy Exit para aposentar processos legados após validação em Paralelo.',
-            '22 apps públicos na App Store sob o developer ID 1895717587, verificáveis no catálogo público da Apple.',
-            'SADA — framework ServiceNow AI-Driven Architecture conectando estratégia, decisões de arquitetura e valor medido.',
+            'Agent Hub + JEV — sistema operacional multi-agente coordenando 60+ agentes sob manifestos SHA-256, bandas posteriores de valor esperado (0.85 executa / 0.60 retém) e 60–85% de economia via prefix caching.',
+            'Deixa — runtime macOS open-source e notarizado pela Apple (ScreenCaptureKit, Whisper Large v3 Turbo local, Ollama, redação determinística de segredos em RAM e 484 testes automatizados no CI).',
+            'CSDM / FSDM Validator — engine Python/FastAPI avaliando 61.000+ entidades financeiras reguladas com limiar p ≥ 0.95, zero contas órfãs e rollback de 24 horas.',
+            '80 sistemas públicos em 8 disciplinas e 20 aplicativos nativos independentes exibidos na App Store (22 registros verificados sob o developer ID 1895717587), além de lighthouses FSO entregues em 90 dias.',
           ],
         },
         {
-          heading: 'Base e disponibilidade',
+          heading: '04 · Visão comercial, arquitetura de valor & atuação global',
           paragraphs: [
-            'Paulo é baseado em São José dos Campos, São Paulo, Brasil (fuso BRT). Cidadão português com autorização de trabalho na UE, fluente em português e inglês, com espanhol intermediário. Aberto a realocação para os EUA em papéis sênior de IA, agentes e GTM.',
+            'No eixo comercial, Paulo combina direção de grandes contas enterprise FSI (US$ 10M+ em receita gerada, £2,2M em custos evitados em casos anonimizados registrados e US$ 5M+ em pipeline influenciado) com engenharia financeira programática (solvers multi-restrição que comprimem 4h de modelagem contratual em planilha para menos de 90 segundos) e produtos próprios como AgenticosCore, FaithSchool, CantuStudio e Pierrondi Studio.',
+            'Baseado no estado de São Paulo (Brasil, BRT), possui trajetória internacional na Europa (Dublin/EMEA) e atuação global, dupla cidadania brasileira e portuguesa (União Europeia) e fluência em português e inglês. Contato direto: paulo@pierrondi.dev.',
           ],
         },
       ]}
@@ -78,32 +79,37 @@ export default function QuemEPauloPierrondiAnswerPage() {
         {
           question: 'Paulo Pierrondi é consultor ou agência?',
           answer:
-            'Não. pierrondi.dev é um portfólio profissional pessoal: ele atua como Technical Account Executive na ServiceNow e constrói produtos e sistemas próprios. Não é um site de consultoria ou agência.',
+            'pierrondi.dev é o portfólio executivo e de engenharia pessoal de Paulo Pierrondi: ele atua como Technical Account Executive na ServiceNow e constrói sistemas, frameworks e produtos autorais independentes. Pierrondi Studio é sua frente autoral de produto e crescimento dentro desse portfólio, não uma agência genérica.',
         },
         {
-          question: 'Como verificar os apps publicados por Paulo Pierrondi?',
+          question: 'Como verificar os apps e sistemas publicados por Paulo Pierrondi?',
           answer:
-            'O catálogo público da Apple lista 22 apps para o developer ID 1895717587 (iTunes Lookup, 31 out 2026, vitrines BR e US). O recorte com nomes, links e artwork publicado neste site está em pierrondi.dev/portfolio#app-store.',
+            'O catálogo público da Apple registra 22 softwares sob o developer ID 1895717587 (iTunes Lookup, vitrines BR e US), dos quais 20 apps independentes são exibidos com links e ícones oficiais em pierrondi.dev/portfolio#app-store, junto ao atlas completo de 80 sistemas públicos e repositórios abertos em github.com/paulopierrondi.',
         },
         {
-          question: 'Qual é a especialidade técnica central de Paulo Pierrondi?',
+          question: 'Quais são os quatro pilares centrais do trabalho de Paulo Pierrondi?',
           answer:
-            'ServiceNow ITOM e CMDB/CSDM — Discovery, Service Mapping, Event Management e governança de plataforma — combinados com arquitetura de IA generativa e sistemas multi-agente governados.',
+            'Estratégia & AI Operating Model (governança CSDM/FSDM/IRM e framework SADA), Entrega em Produção (80 sistemas, 20 apps iOS, 484 testes CI), Visão Tech Determinística (Python/TS/Swift, Agent Hub, JEV e IA local) e Visão Comercial & Valor (estruturação multi-ano FSI, solvers financeiros <90s e aquisição GEO/SEO).',
         },
       ]}
       internalLinks={[
         {
+          href: '/paulo',
+          label: 'Dossiê executivo & solvers ao vivo',
+          description:
+            'Arquitetura de valor Tier-1 FSI, matriz dos 4 pilares e simuladores determinísticos interativos.',
+        },
+        { href: '/about', label: 'Sobre', description: 'Trajetória executiva, princípios operacionais e evidências públicas.' },
+        { href: '/portfolio', label: 'Portfólio (80 sistemas)', description: 'Atlas completo de sistemas, produtos SaaS e os 20 apps da App Store.' },
+        {
           href: '/engajamento',
           label: 'Modelo de engajamento',
           description:
-            'A oferta contínua neste portfólio: resultado mensurável com baseline, sistema, métrica e handoff.',
+            'Operação contínua para resultado mensurável com baseline, sistema, métrica, escopo fechado e handoff.',
         },
-        { href: '/about', label: 'About', description: 'Trajetória completa, competências e certificações.' },
-        { href: '/portfolio', label: 'Portfolio', description: 'Cases de engenharia de produto e o catálogo verificado da App Store.' },
-        { href: '/paulo', label: 'Perfil público', description: 'Resumo público do perfil profissional.' },
       ]}
       datePublished="2026-07-19"
-      dateModified="2026-07-19"
+      dateModified="2026-12-18"
     />
   )
 }

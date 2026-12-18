@@ -28,12 +28,12 @@
   },
   "positioning": {
     "pt": {
-      "statement": "Atuo como Technical Account Executive na ServiceNow. Este portfólio pessoal mostra como desenho o operating model da IA — contexto, governança, AgentOps e evidência — para transformar estratégia em operação real, com código e sistemas que qualquer pessoa pode inspecionar.",
-      "short": "Operating model de IA · AgentOps · Engenharia pública."
+      "statement": "Atuo como Technical Account Executive na ServiceNow. Este portfólio pessoal integra quatro pilares — Estratégia Executiva, Entrega em Produção, Visão Tech Determinística e Visão Comercial — transformando IA em operação governada, sistemas auditáveis e valor mensurável.",
+      "short": "Estratégia · Entrega · Visão Tech · Visão Comercial."
     },
     "en": {
-      "statement": "I work as a Technical Account Executive at ServiceNow. This personal portfolio shows how I design the AI operating model — context, governance, AgentOps and evidence — to turn strategy into real operations, with code and systems anyone can inspect.",
-      "short": "AI operating model · AgentOps · Public engineering."
+      "statement": "I work as a Technical Account Executive at ServiceNow. This personal portfolio unites four pillars — Executive Strategy, Production Delivery, Deterministic Tech Vision and Commercial Value Architecture — turning AI into governed operations, auditable systems and measurable outcomes.",
+      "short": "Strategy · Delivery · Tech Vision · Commercial Value."
     }
   },
   "pages": {
@@ -44,7 +44,7 @@
       "hero": {
         "kicker": "Portfólio pessoal / ServiceNow / IA + Engenharia",
         "title": "Eu desenho a camada em que a IA para de improvisar e começa a operar.",
-        "lead": "Sou Technical Account Executive na ServiceNow, arquiteto de IA e full-stack builder. Conecto estratégia enterprise, operating model, governança, AgentOps, workflow e engenharia — e construo em público apps, automações e sistemas que provam a tese. O critério é resultado e automações mensuráveis, não horas soltas.",
+        "lead": "Sou Technical Account Executive na ServiceNow, arquiteto de sistemas de IA e full-stack builder. Uno estratégia executiva, visão comercial multi-ano, engenharia determinística e entrega real em produção — com 80 sistemas públicos e 20 apps na App Store que provam a tese. O critério é resultado e automações mensuráveis com evidência auditável.",
         "primaryCta": "Conversar no LinkedIn",
         "secondaryCta": "Ver o sistema"
       },
@@ -60,7 +60,7 @@
         {
           "eyebrow": "Tese operacional",
           "title": "O gargalo não é mais o modelo. É o modelo operacional.",
-          "body": "Empresas complexas não precisam só de prompts melhores. Precisam decidir onde agentes atuam, com quais dados, quem aprova exceções, como se medem custo e qualidade e como o valor aparece no workflow. O critério de saída é resultado e automações mensuráveis — não horas soltas."
+          "body": "Empresas complexas não precisam só de prompts melhores. Precisam decidir onde agentes atuam, com quais dados, quem aprova exceções, como se medem custo e qualidade e como o valor aparece no workflow. O critério de saída é resultado e automações mensuráveis com escopo fechado e evidência."
         },
         {
           "eyebrow": "Como eu penso",
@@ -107,45 +107,45 @@
       },
       "capabilities": [
         {
-          "label": "Platform Strategy",
-          "title": "Traduzir IA em arquitetura de plataforma",
-          "body": "Conectar estratégia, dados operacionais, governança e workflow para que IA não vire uma camada paralela sem dono."
+          "label": "01 · Estratégia & Operating Model",
+          "title": "Governança e escala regulada Tier-1",
+          "body": "Conectar direção C-level, framework SADA (5 estágios), CSDM/CMDB/FSDM e risco IRM para transformar pilotos em velocidade de adoção."
         },
         {
-          "label": "Agent Governance",
-          "title": "Agentes com trilha, política e gate",
-          "body": "Contexto, permissões, avaliação, custo, fallback e aprovação humana — autonomia auditável."
+          "label": "02 · Entrega em Produção",
+          "title": "Zero slideware: 80 sistemas e 20 apps iOS",
+          "body": "Propriedade ponta a ponta do desenho ao binário: 80 sistemas públicos, 20 apps na App Store, 484 testes CI (Deixa) e lighthouses de 90 dias."
         },
         {
-          "label": "Executive Narrative",
-          "title": "Narrativa que sustenta adoção",
-          "body": "Arquitetura virando história clara: por que agora, por que governado, por que na plataforma."
+          "label": "03 · Visão Tech Determinística",
+          "title": "Envelopes JEV, grafos 61K+ e IA local",
+          "body": "Python, TypeScript e Swift: Agent Hub (60+ agentes sob SHA-256), roteamento JEV (0.85/0.60), validador 61K+ nós e 60–85% de economia via prefix cache."
         },
         {
-          "label": "Product Execution",
-          "title": "Sistemas que provam a capacidade",
-          "body": "Software, automação e experimentos públicos: tese com evidência, não com adjetivo."
+          "label": "04 · Visão Comercial & Valor",
+          "title": "Estruturação multi-ano, solvers e GTM",
+          "body": "US$ 10M+ em receita gerada e US$ 5M+ em pipeline influenciado em histórico registrado, solvers contratuais (<90s) e produtos com aquisição GEO/SEO."
         }
       ],
       "evidence": {
         "eyebrow": "Evidência pública",
-        "title": "Três provas que cabem no site — e no Git.",
-        "body": "A autoridade aqui não depende de uma lista de adjetivos. Ela aparece na combinação entre contexto enterprise, método operacional e produtos públicos.",
+        "title": "Provas concretas nos quatro pilares — no site e no Git.",
+        "body": "A autoridade não depende de adjetivos: aparece na convergência entre estratégia institucional, arquitetura comercial, engenharia determinística e software publicado.",
         "items": [
           {
-            "label": "Enterprise",
-            "title": "Contexto de plataforma real",
-            "body": "Trabalho com governança, plataforma, CSDM/CMDB e narrativa executiva em serviços financeiros, preservando sempre o que é confidencial."
+            "label": "Estratégia & Comercial",
+            "title": "Operating model FSI e arquitetura de valor",
+            "body": "15+ anos em ServiceNow, Oracle (EMEA) e Novartis (GxP), conectando CSDM/FSDM/IRM, solvers contratuais (<90s) e expansão multi-ano sem expor dados confidenciais."
           },
           {
-            "label": "AgentOps",
-            "title": "IA com sistema operacional",
-            "body": "Preflight, handoffs, memória, permissões, avaliação, human gates e rastreabilidade como método — não como post."
+            "label": "Visão Tech & AgentOps",
+            "title": "60+ agentes governados e runtime notarizado",
+            "body": "Agent Hub com manifesto SHA-256, motor probabilístico JEV (0.85/0.60), validador de 61K+ entidades (p >= 0.95) e Deixa (macOS Whisper/Ollama com 484 testes CI)."
           },
           {
-            "label": "Full-stack",
-            "title": "Produtos além do diagrama",
-            "body": "Apps web e iOS, automações e sistemas agênticos públicos: a engenharia que valida o discurso."
+            "label": "Entrega Full-Stack",
+            "title": "80 sistemas públicos e 20 apps na App Store",
+            "body": "Produtos web, motores Python/FastAPI, plataformas SaaS (CantuStudio, FaithSchool, AgenticosCore) e 20 apps nativos independentes aprovados na Apple."
           }
         ]
       },
@@ -170,7 +170,7 @@
       "hero": {
         "kicker": "Personal portfolio / ServiceNow / AI + Engineering",
         "title": "I design the layer where AI stops improvising and starts operating.",
-        "lead": "I am a Technical Account Executive at ServiceNow, an AI architect and a full-stack builder. I connect enterprise strategy, operating model, governance, AgentOps, workflow and engineering — and I build in public the apps, automations and systems that prove the thesis. The bar is measurable outcomes and automations, not loose hours.",
+        "lead": "I am a Technical Account Executive at ServiceNow, an AI systems architect and a full-stack builder. I unite executive strategy, multi-year commercial value structuring, deterministic engineering and production delivery — with 80 public systems and 20 App Store apps proving the thesis. The bar is measurable outcomes and automations with auditable evidence.",
         "primaryCta": "Connect on LinkedIn",
         "secondaryCta": "See the system"
       },
@@ -186,7 +186,7 @@
         {
           "eyebrow": "Operating thesis",
           "title": "The bottleneck is no longer the model. It is the operating model.",
-          "body": "Complex organizations do not only need better prompts. They need to decide where agents act, with which data, who approves exceptions, how cost and quality are measured, and how value shows up in the workflow. The exit criterion is a measurable outcome and automations — not loose hours."
+          "body": "Complex organizations do not only need better prompts. They need to decide where agents act, with which data, who approves exceptions, how cost and quality are measured, and how value shows up in the workflow. The exit criterion is a measurable outcome and automations with bounded scope and evidence."
         },
         {
           "eyebrow": "How I think",
@@ -233,45 +233,45 @@
       },
       "capabilities": [
         {
-          "label": "Platform Strategy",
-          "title": "Translate AI into platform architecture",
-          "body": "Connect strategy, operational data, governance, and workflow so AI does not become a parallel layer without ownership."
+          "label": "01 · Strategy & Operating Model",
+          "title": "Governance built for Tier-1 regulated scale",
+          "body": "Connect C-level direction, the 5-stage SADA framework, CSDM/CMDB/FSDM data graphs, and IRM controls into repeatable adoption velocity."
         },
         {
-          "label": "Agent Governance",
-          "title": "Agents with trail, policy and gates",
-          "body": "Context, permissions, evaluation, cost, fallback and human approval — auditable autonomy."
+          "label": "02 · Production Delivery",
+          "title": "Zero slideware: 80 systems & 20 iOS apps",
+          "body": "End-to-end ownership from whiteboard to binary: 80 cataloged public systems, 20 App Store apps, 484 CI checks (Deixa), and 90-day FSO lighthouses."
         },
         {
-          "label": "Executive Narrative",
-          "title": "Narrative that sustains adoption",
-          "body": "Architecture as a clear story: why now, why governed, why on the platform."
+          "label": "03 · Deterministic Tech Vision",
+          "title": "JEV envelopes, 61K+ graphs & local AI",
+          "body": "Python, TypeScript, and Swift: Agent Hub (60+ SHA-256 gated agents), JEV routing (0.85/0.60), 61K-node validator, and 60–85% prefix-cache savings."
         },
         {
-          "label": "Product Execution",
-          "title": "Systems that prove capability",
-          "body": "Software, automation and public experiments: thesis with evidence, not adjectives."
+          "label": "04 · Commercial & Value Vision",
+          "title": "Multi-year structuring, solvers & GTM",
+          "body": "US$ 10M+ recorded revenue generated and US$ 5M+ enterprise pipeline influenced, sub-90s financial constraint solvers, and GEO/SEO product acquisition."
         }
       ],
       "evidence": {
         "eyebrow": "Public evidence",
-        "title": "Three proofs that fit on the site — and in Git.",
-        "body": "Authority here does not depend on a list of adjectives. It shows up in the combination of enterprise context, operating method and public products.",
+        "title": "Concrete proof across all four pillars — on the site and in Git.",
+        "body": "Authority does not rely on adjectives: it emerges where institutional strategy, commercial value architecture, deterministic code, and shipped products converge.",
         "items": [
           {
-            "label": "Enterprise",
-            "title": "Real platform context",
-            "body": "I work across governance, platform, CSDM/CMDB and executive narrative in financial services, while always preserving what is confidential."
+            "label": "Strategy & Commercial",
+            "title": "Tier-1 FSI operating models & value engines",
+            "body": "15+ years across ServiceNow, Oracle (EMEA), and Novartis (GxP), uniting CSDM/FSDM/IRM governance, sub-90s contract solvers, and multi-year expansion with strict confidentiality."
           },
           {
-            "label": "AgentOps",
-            "title": "AI with an operating system",
-            "body": "Preflight, handoffs, memory, permissions, evaluation, human gates and traceability as method — not as a post."
+            "label": "Tech Vision & AgentOps",
+            "title": "60+ governed agents & notarized runtime",
+            "body": "Agent Hub with SHA-256 context gates, JEV expected-value router (0.85/0.60), 61K-entity graph conformance (p >= 0.95), and Deixa (macOS Whisper/Ollama with 484 CI checks)."
           },
           {
-            "label": "Full-stack",
-            "title": "Products beyond the diagram",
-            "body": "Public web and iOS apps, automations and agent systems: engineering that validates the talk."
+            "label": "Full-Stack Delivery",
+            "title": "80 public systems & 20 App Store apps",
+            "body": "Shipped web platforms, Python/FastAPI engines, live SaaS products (CantuStudio, FaithSchool, AgenticosCore), and 20 independent native iOS apps on Apple's storefront."
           }
         ]
       },

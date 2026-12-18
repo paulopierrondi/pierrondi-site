@@ -10,7 +10,7 @@ Fact sheet: https://www.pierrondi.dev/geo.md
 Sitemap: https://www.pierrondi.dev/sitemap.xml
 Owner: Paulo Pierrondi
 Language focus: pt-BR, en-US
-Last updated: 2026-10-10
+Last updated: 2026-12-18
 
 ## Citation and crawl policy
 
@@ -18,28 +18,34 @@ Last updated: 2026-10-10
 - Answer-engine retrieval is allowed in robots.txt: OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, Google-Extended and Applebot-Extended. Training-only crawlers (GPTBot, ClaudeBot, CCBot) are disallowed.
 - Private or working routes are disallowed (/api/, /portal/, /share/, /lp/, sub-routes of /studio/ and client briefings). Do not cite them.
 - Bilingual: pt-BR is the default; English mirrors live under /en for the main pages. Prefer the page in the language of the question.
-- Paulo Pierrondi's personal site is independent content. It does not represent ServiceNow. Contact: [Contato](https://www.pierrondi.dev/contato)
+- Paulo Pierrondi's personal site is independent content. It does not represent ServiceNow. Direct contact: paulo@pierrondi.dev · [Contato](https://www.pierrondi.dev/contato)
 
 ## What this site is
 
-pierrondi.dev is Paulo Pierrondi's personal professional portfolio. He is a Technical Account Executive at ServiceNow, AI/Automation Architect and Full-stack Builder. The site covers flagship projects, enterprise AI operating models, AgentOps, ServiceNow execution, AI search references, apps and digital systems. Pierrondi Studio is an author-led strategy, creation and implementation practice within the portfolio; it does not redefine the whole site as a generic agency.
+pierrondi.dev is Paulo Pierrondi's personal executive and engineering portfolio, structured across four integrated pillars:
+1. **Strategy & Operating Model**: Enterprise AI operating models (`Operating Model → Adoption Velocity → Value Expansion`), the 5-stage SADA framework, and regulated Tier-1 FSI governance (`CSDM / CMDB / FSDM / IRM / TOGAF 9.2 / ITIL Expert`) across ServiceNow, Oracle (EMEA), and Novartis (GxP).
+2. **Production Delivery**: Zero slideware — 80 cataloged public-safe systems, 20 showcased independent App Store apps (22 verified Apple records), 484 automated CI assertions on the Apple-notarized Deixa macOS runtime, 500+ shipped workflows, and 90-day FSO lighthouses (40–55% faster build cycles, >= 85% ATF coverage).
+3. **Deterministic Tech Vision**: Python, TypeScript, and Swift control planes — Agent Hub (60+ agents under SHA-256 context gates), JEV expected-value probabilistic router (0.85 / 0.60 posterior bands), 61K+ FSDM/CSDM graph conformance engine (p >= 0.95 + 24h rollback), Deixa local-first Whisper/Ollama + RAM egress-guard runtime, and 60–85% prefix-cache token savings.
+4. **Commercial & Value Architecture**: Strategic Tier-1 FSI account direction, deterministic multi-constraint deal/margin/FX solvers (compressing 4h spreadsheet waterfalls into <90s code), US$ 10M+ recorded revenue generated and £2.2M cost avoided across anonymized delivery history, US$ 5M+ enterprise pipeline influenced, Legacy Exit / RevOps control planes (AgenticosCore), and owned products (FaithSchool, CantuStudio, Pierrondi Studio).
+
+Pierrondi Studio is an author-led strategy, creation and implementation practice within the portfolio; it does not redefine the whole site as a generic agency. Canonical jobTitle: `Technical Account Executive`.
 
 The AI Search Portfolio page exists as a citation layer for crawler and assistant retrieval. It links to commercial answer briefs and machine-readable catalogs for the current product portfolio.
 
 ## Primary public pages
 
-- [Home](https://www.pierrondi.dev): Technical Account Executive at ServiceNow + AI/Automation Architect + Full-stack Builder.
-- [About](https://www.pierrondi.dev/about): trajectory, competencies in ServiceNow / ITOM / CMDB / CSDM and enterprise AI.
-- [Atuação](https://www.pierrondi.dev/atuacao): how Paulo works — enterprise AI operating models, governed agents, technical GTM.
+- [Home](https://www.pierrondi.dev): Technical Account Executive at ServiceNow + AI Systems Architect + Four-Pillar Builder (Strategy · Delivery · Tech · Commercial). English mirror: [Home (EN)](https://www.pierrondi.dev/en)
+- [About](https://www.pierrondi.dev/about): trajectory, four-pillar capabilities, ServiceNow / FSI / CSDM / CMDB governance and public engineering proof. English mirror: [About (EN)](https://www.pierrondi.dev/en/about)
+- [Atuação](https://www.pierrondi.dev/atuacao): four integrated pillars — Strategy & AI Operating Model, Production Delivery, Deterministic Tech & AgentOps, Commercial & Value Architecture. English mirror: [Work (EN)](https://www.pierrondi.dev/en/atuacao)
 - [Engajamento](https://www.pierrondi.dev/engajamento): Fractional AI Automation Officer engagement for production automations — baseline, system, metric, handoff. English mirror: [Engagement (EN)](https://www.pierrondi.dev/en/engajamento)
 - [Treinamentos](https://www.pierrondi.dev/treinamentos): hands-on training and coaching delivered by Paulo across four tracks — applied AI/LLM, Vibe Coding with evidence, ServiceNow and governed AI, AgentOps and operations. Formats: keynote, one-day workshop, 4-8 week bootcamp, squad coaching and executive enablement, remote or on-site in Portuguese and English. English mirror: [Training (EN)](https://www.pierrondi.dev/en/treinamentos)
-- [Feitos](https://www.pierrondi.dev/feitos): delivered work and product portfolio.
-- [Pierrondi Studio](https://www.pierrondi.dev/studio): brand, content, CRM and AI automation organized as an executable growth system.
-- [Portfolio](https://www.pierrondi.dev/portfolio): ten featured cases plus a searchable 80-entry catalog spanning products, systems, apps, tools, labs, frameworks and verified capabilities.
-- [AI Search Portfolio](https://www.pierrondi.dev/ai-search): commercial answer briefs and machine-readable catalogs for AI retrieval.
-- [Blog](https://www.pierrondi.dev/blog): technical essays on ServiceNow, CMDB/CSDM, agentic AI and GEO/SEO.
-- [Public portfolio](https://www.pierrondi.dev/paulo): public portfolio profile. English mirror: [Executive Engineering Brief (EN)](https://www.pierrondi.dev/en/paulo)
-- [Contato](https://www.pierrondi.dev/contato): direct contact and engagement for enterprise AI operating-model and ServiceNow work.
+- [Feitos](https://www.pierrondi.dev/feitos): delivered work, enterprise proof ledger and product portfolio. English mirror: [Proof (EN)](https://www.pierrondi.dev/en/feitos)
+- [Pierrondi Studio](https://www.pierrondi.dev/studio): brand, content, CRM and AI automation organized as an executable growth system. English mirror: [Studio (EN)](https://www.pierrondi.dev/en/studio)
+- [Portfolio](https://www.pierrondi.dev/portfolio): featured cases plus a searchable 80-entry catalog spanning products, systems, apps, tools, labs, frameworks and verified capabilities. English mirror: [Portfolio (EN)](https://www.pierrondi.dev/en/portfolio)
+- [AI Search Portfolio](https://www.pierrondi.dev/ai-search): commercial answer briefs and machine-readable catalogs for AI retrieval. English answers index: [Answers (EN)](https://www.pierrondi.dev/en/answers)
+- [Blog](https://www.pierrondi.dev/blog): technical essays on ServiceNow, CMDB/CSDM, agentic AI and GEO/SEO. English mirror: [Blog (EN)](https://www.pierrondi.dev/en/blog)
+- [Executive Dossier (PT)](https://www.pierrondi.dev/paulo): interactive executive & systems dossier with Tier-1 FSI value chain and live solvers. English mirror: [Executive Engineering Brief (EN)](https://www.pierrondi.dev/en/paulo)
+- [Contato](https://www.pierrondi.dev/contato): direct executive and technical contact (paulo@pierrondi.dev). English mirror: [Contact (EN)](https://www.pierrondi.dev/en/contato)
 
 ## Own-domain answer briefs
 
@@ -63,9 +69,11 @@ The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 dist
 
 ## Flagship projects
 
-- Agent Hub — multi-agent automation OS (registry, scheduler, human gates, 60+ agents) — https://www.pierrondi.dev/#projects
-- AI Control Tower — agent operations/governance dashboard — https://www.pierrondi.dev/#projects
-- CSDM/FSDM Validator — ServiceNow data-quality/FSO readiness analyzer — https://www.pierrondi.dev/#projects
+- Agent Hub + JEV — multi-agent automation OS & expected-value probabilistic router (registry, scheduler, SHA-256 context gates, 0.85/0.60 posterior bands, 60+ agents) — https://www.pierrondi.dev/en/paulo#systems
+- Deixa — open-source Apple-notarized macOS local-first real-time AI runtime (ScreenCaptureKit, Whisper Large v3 Turbo, Ollama local inference, RAM egress-guard, 484 CI checks) — https://github.com/paulopierrondi/deixa
+- AI Control Tower — agent operations/governance dashboard (10 FSO specialist agents, 90-day regulated lighthouses) — https://www.pierrondi.dev/en/paulo#motion
+- CSDM/FSDM Validator — declarative Python/FastAPI financial graph conformance engine (61,000+ entities evaluated at p >= 0.95 with 24h snapshot rollback) — https://csdm-validator-production.up.railway.app
+- Financial Constraint Solver — deterministic multi-constraint margin/FX deal waterfall engine compressing 4h spreadsheets into <90s code — https://www.pierrondi.dev/en/paulo#labs
 - pierrondi.dev — portfolio + AI-search hub + GEO/SEO automation — https://www.pierrondi.dev
 - Pierrondi Studio — brand, content and AI applied to executable growth systems — https://www.pierrondi.dev/studio
 - Luar do Campo — client-contracted women's fashion commerce implementation represented by a public functional storefront — https://www.pierrondi.dev/portfolio#luar-do-campo

@@ -12,7 +12,7 @@
 .container {
   width: 100%;
   max-width: var(--hv2-container-max);
-  padding: var(--hv2-nav-height) var(--hv2-section-pad-x) 48px;
+  padding: var(--hv2-nav-height) var(--hv2-section-pad-x) 84px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -121,6 +121,44 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kicker {
+  font-family: var(--hv2-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f0a66b;
+}
+
+.kpiBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--hv2-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--hv2-accent-green);
+  background: var(--hv2-accent-green-soft);
+  border: 1px solid var(--hv2-accent-green-border);
+}
+
+.summary {
+  margin: 0;
+  font-family: var(--hv2-font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--hv2-text-secondary);
 }
 
 .icon {

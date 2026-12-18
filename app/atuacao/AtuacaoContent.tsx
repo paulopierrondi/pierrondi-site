@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Reveal, { RevealStagger, RevealStaggerItem } from '@/components/Reveal'
+import { CONTACT } from '@/lib/contact'
 import styles from './Atuacao.module.css'
 
 export type AtuacaoLang = 'pt' | 'en'
@@ -22,6 +23,9 @@ const copy: Record<
       h2: string
       p: string
       cta: string
+      proofHref: string
+      dossierCta: string
+      dossierHref: string
       trainingCta: string
       trainingHref: string
       engagementCta: string
@@ -34,15 +38,18 @@ const copy: Record<
 > = {
   pt: {
     header: {
-      eyebrow: 'ATUAÇÃO',
+      eyebrow: 'ATUAÇÃO · 4 PILARES',
       title: <>Onde eu <span className="text-primary">gero valor.</span></>,
-      lead: 'Quatro pilares de atuação para levar IA enterprise de intenção a execução governada — sem preços, sem pacotes, sem linguagem de agência.',
-      chips: ['AI Operating Model', 'ServiceNow', 'AgentOps', 'Estratégia'],
+      lead: 'Quatro pilares integrados — Estratégia Executiva, Entrega em Produção, Visão Tech Determinística e Visão Comercial — para levar IA de intenção a resultado auditável.',
+      chips: ['Estratégia & Operating Model', 'Entrega em Produção', 'Visão Tech & AgentOps', 'Visão Comercial & Valor'],
     },
     final: {
-      h2: 'Quer ver aplicações concretas?',
-      p: 'Os feitos mostram como esses pilares viram sistema, demo e execução. Para instalar esses pilares dentro do seu time, os treinamentos cobrem IA aplicada, Vibe Coding, ServiceNow e AgentOps. O modelo de engajamento é o passo contínuo: baseline, métrica e resultado mensurável, sem horas soltas.',
+      h2: 'Quer inspecionar a execução real?',
+      p: 'Os feitos e o dossiê executivo mostram como esses quatro pilares viram arquitetura, solvers interativos e software rodando. Para instalar essa disciplina no seu time, os treinamentos cobrem IA aplicada, Vibe Coding, ServiceNow e AgentOps. O modelo de engajamento estrutura a operação contínua com baseline, métrica, escopo fechado e resultado mensurável.',
       cta: 'Ver os feitos',
+      proofHref: '/feitos',
+      dossierCta: 'Dossiê executivo',
+      dossierHref: '/paulo',
       trainingCta: 'Ver os treinamentos',
       trainingHref: '/treinamentos',
       engagementCta: 'Modelo de engajamento',
@@ -55,15 +62,18 @@ const copy: Record<
   },
   en: {
     header: {
-      eyebrow: 'WORK',
+      eyebrow: 'WORK · 4 PILLARS',
       title: <>Where I <span className="text-primary">create value.</span></>,
-      lead: 'Four pillars to take enterprise AI from intent to governed execution — no pricing, no packages, no agency speak.',
-      chips: ['AI Operating Model', 'ServiceNow', 'AgentOps', 'Strategy'],
+      lead: 'Four integrated pillars — Executive Strategy, Production Delivery, Deterministic Tech Vision, and Commercial Value Architecture — turning AI intent into governed outcomes.',
+      chips: ['Strategy & Operating Model', 'Production Delivery', 'Deterministic Tech & AgentOps', 'Commercial & Value Vision'],
     },
     final: {
-      h2: 'Want to see concrete applications?',
-      p: 'The work index shows how these pillars become systems, demos, and execution. To install these pillars inside your team, the training tracks cover applied AI, Vibe Coding, ServiceNow, and AgentOps. The engagement model is the continuous step: baseline, metric, and a measurable outcome, not loose hours.',
+      h2: 'Want to inspect concrete execution?',
+      p: 'The work index and executive dossier show how these four pillars become architecture, live solvers, and running software. To install this discipline inside your team, the training tracks cover applied AI, Vibe Coding, ServiceNow, and AgentOps. The engagement model structures continuous execution around baseline, metric, bounded scope, and a measurable outcome.',
       cta: 'See the work',
+      proofHref: '/en/feitos',
+      dossierCta: 'Executive brief',
+      dossierHref: '/en/paulo',
       trainingCta: 'See the training',
       trainingHref: '/en/treinamentos',
       engagementCta: 'Engagement model',
@@ -80,57 +90,57 @@ const services: Record<AtuacaoLang, Service[]> = {
     {
       id: 'operating-model',
       no: '01',
-      category: 'AI Operating Model',
-      title: 'De piloto isolado para operação repetível.',
-      outcome: 'Arquitetura de valor que conecta intenção a resultado mensurável.',
-      desc: 'Desenho a cadeia que conecta intenção, contexto, controle, ação e evidência. O foco não é o modelo, mas como a IA entra em trabalho real: política, permissão, memória, validação, custo e auditoria.',
+      category: 'Estratégia & AI Operating Model',
+      title: 'De piloto isolado para modelo operacional escalável.',
+      outcome: 'Operating model → velocidade de adoção → expansão sustentável de valor.',
+      desc: 'Desenho a arquitetura executiva que conecta intenção C-level, contexto de dados (CSDM/CMDB/FSDM), risco IRM, controle e evidência — com bagagem prática em Serviços Financeiros Tier-1, ServiceNow, Oracle (EMEA) e Novartis (GxP).',
       items: [
-        { k: '01', t: 'Mapeamento de casos de uso por domínio de negócio e risco.' },
-        { k: '02', t: 'Modelo de governança com human gates, escopo e fallback.' },
-        { k: '03', t: 'Métricas de adoção, qualidade e valor antes da escala.' },
-        { k: '04', t: 'Artefatos executivos: arquitetura, roadmap e enablement.' },
+        { k: '01', t: 'Framework proprietário SADA (5 estágios) para priorização por domínio e risco.' },
+        { k: '02', t: 'Governança regulatória com human gates, segregação de funções e fallback.' },
+        { k: '03', t: 'Fundação de dados CSDM, CMDB, FSDM e Service Graph antes da autonomia.' },
+        { k: '04', t: 'Roteiros executivos para board, comitês de risco e lideranças técnicas.' },
       ],
     },
     {
       id: 'servicenow',
       no: '02',
-      category: 'ServiceNow & IA Governada',
-      title: 'IA enterprise com fundação, não só licença.',
-      outcome: 'Now Assist e AI Agents conectados a CMDB, CSDM e resultado de negócio.',
-      desc: 'Trabalho com ServiceNow há anos em contas FSI. Conecto Now Assist, AI Agents, CSDM, CMDB e Service Graph a um operating model que produz adoção e evidência, não apenas POCs bonitas.',
+      category: 'Entrega & Plataforma em Produção',
+      title: 'Zero slideware: do desenho arquitetural ao software publicado.',
+      outcome: '80 sistemas públicos, 20 apps na App Store e lighthouses regulados em 90 dias.',
+      desc: 'Propriedade completa ponta a ponta: acelero programas enterprise FSO/ServiceNow com ciclos 40–55% menores e cobertura ATF ≥ 85%, enquanto publico plataformas web, engines Python e binários nativos notarizados pela Apple.',
       items: [
-        { k: '01', t: 'Arquitetura de valor para Now Assist e AI Agents.' },
-        { k: '02', t: 'CSDM, CMDB e Service Graph como fundação de contexto.' },
-        { k: '03', t: 'Governança, compliance e trilha de auditoria.' },
-        { k: '04', t: 'Enablement de arquitetos e times de entrega.' },
+        { k: '01', t: '80 sistemas públicos catalogados em 8 disciplinas de engenharia e produto.' },
+        { k: '02', t: '20 aplicativos nativos independentes aprovados na Apple App Store (22 registros).' },
+        { k: '03', t: '484 testes automatizados de CI no runtime macOS open-source Deixa.' },
+        { k: '04', t: 'Separação Build-time vs. Runtime para entregas reguladas FSO em 90 dias.' },
       ],
     },
     {
       id: 'agentops',
       no: '03',
-      category: 'AgentOps & Governança',
-      title: 'Agentes que operam sob controle.',
-      outcome: 'Registry, scheduler, handoffs e runners que transformam agentes em operação auditável.',
-      desc: 'Construo os sistemas que tornam agentes confiáveis: registry, scheduler, handoffs, memória, human gates e runners. O objetivo é tirar a execução da conversa solta e colocá-la em workflow com trilha de evidência.',
+      category: 'Visão Tech, Sistemas Determinísticos & AgentOps',
+      title: 'Envelopes determinísticos ao redor de modelos probabilísticos.',
+      outcome: '60+ agentes sob gates SHA-256, motor JEV, grafo 61K+ e 60–85% menos custo LLM.',
+      desc: 'Codifico em Python, TypeScript e Swift os planos de controle que tornam agentes verificáveis: roteamento por valor esperado (JEV), validação declarativa de 61K+ entidades financeiras, IA local (Whisper/Ollama) e prefix caching.',
       items: [
-        { k: '01', t: 'Registry e scheduler de agentes e workflows.' },
-        { k: '02', t: 'Human-in-the-loop e aprovações explícitas.' },
-        { k: '03', t: 'Memória, observabilidade e aprendizado contínuo.' },
-        { k: '04', t: 'Execução auditável e rollback seguro.' },
+        { k: '01', t: 'Agent Hub + JEV: bandas posteriores (0.85 executa / 0.60 retém) e manifesto SHA-256.' },
+        { k: '02', t: 'Validador FSDM/CSDM avaliando 61K+ entidades com p ≥ 0.95 e rollback de 24h.' },
+        { k: '03', t: 'Runtime local-first Deixa com redação determinística de segredos em RAM.' },
+        { k: '04', t: 'Engenharia de inferência híbrida com 60–85% de economia via prefix cache estável.' },
       ],
     },
     {
       id: 'lideranca',
       no: '04',
-      category: 'Estratégia & Liderança',
-      title: 'Narrativa que move board, arquitetura e entrega.',
-      outcome: 'Decisões de IA traduzidas em linguagem executiva e técnica ao mesmo tempo.',
-      desc: 'Atuo como ponte entre estratégia e execução: traduzir decisões de board para arquitetos, e complexidade técnica para executivos. Crio narrativa, enablement e clareza para decisões de alto impacto.',
+      category: 'Visão Comercial, GTM & Arquitetura de Valor',
+      title: 'Engenharia conectada a estruturação econômica, receita e aquisição.',
+      outcome: 'Estruturação multi-ano enterprise, solvers contratuais em <90s e produtos próprios.',
+      desc: 'Uno direção técnica-comercial de grandes contas FSI à engenharia de valor: converto cascatas de 4h em planilhas contratuais em solvers determinísticos (<90s) e opero produtos próprios com máquina de aquisição GEO/SEO.',
       items: [
-        { k: '01', t: 'Narrativa executiva para programas de IA.' },
-        { k: '02', t: 'Workshops e enablement de liderança técnica.' },
-        { k: '03', t: 'Frameworks de decisão: risco, custo, valor, adoção.' },
-        { k: '04', t: 'Arquitetura de comunicação entre squads e stakeholders.' },
+        { k: '01', t: 'Direção estratégica e comercial de contas enterprise com foco em expansão multi-ano.' },
+        { k: '02', t: 'Financial Constraint Solver: pisos de margem e corredores cambiais em <90 segundos.' },
+        { k: '03', t: 'Produtos e control planes comerciais: AgenticosCore, CantuStudio, FaithSchool e Studio.' },
+        { k: '04', t: 'Arquitetura própria de distribuição orgânica via SEO técnico e GEO multi-engine.' },
       ],
     },
   ],
@@ -138,57 +148,57 @@ const services: Record<AtuacaoLang, Service[]> = {
     {
       id: 'operating-model',
       no: '01',
-      category: 'AI Operating Model',
-      title: 'From isolated pilot to repeatable operation.',
-      outcome: 'Value architecture that connects intent to measurable outcome.',
-      desc: 'I design the chain connecting intent, context, control, action, and evidence. The focus is not the model, but how AI enters real work: policy, permission, memory, validation, cost, and audit.',
+      category: 'Strategy & AI Operating Model',
+      title: 'From isolated pilots to a scalable institutional operating model.',
+      outcome: 'Operating model → adoption velocity → compounding platform value.',
+      desc: 'I architect the executive chain connecting C-level intent, data-graph integrity (CSDM/CMDB/FSDM), IRM risk controls, and auditable evidence — backed by 15+ years across Tier-1 FSI, ServiceNow, Oracle (EMEA), and Novartis (GxP).',
       items: [
-        { k: '01', t: 'Use-case mapping by business domain and risk.' },
-        { k: '02', t: 'Governance model with human gates, scope, and fallback.' },
-        { k: '03', t: 'Adoption, quality, and value metrics before scale.' },
-        { k: '04', t: 'Executive artifacts: architecture, roadmap, and enablement.' },
+        { k: '01', t: 'Proprietary 5-stage SADA operating-model framework prioritized by domain and risk.' },
+        { k: '02', t: 'Regulated governance with human gates, Segregation of Duties, and deterministic fallback.' },
+        { k: '03', t: 'CSDM, CMDB, FSDM, and Service Graph data foundations prior to agent autonomy.' },
+        { k: '04', t: 'Boardroom roadmaps aligning risk committees, architects, and delivery squads.' },
       ],
     },
     {
       id: 'servicenow',
       no: '02',
-      category: 'ServiceNow & Governed AI',
-      title: 'Enterprise AI with foundation, not just license.',
-      outcome: 'Now Assist and AI Agents connected to CMDB, CSDM, and business outcomes.',
-      desc: 'I have worked with ServiceNow for years in FSI accounts. I connect Now Assist, AI Agents, CSDM, CMDB, and Service Graph into an operating model that produces adoption and evidence, not just beautiful POCs.',
+      category: 'Production Delivery & Platform Scale',
+      title: 'Zero slideware: from architectural thesis to shipped software.',
+      outcome: '80 public systems, 20 App Store apps, and 90-day regulated FSO lighthouses.',
+      desc: 'End-to-end delivery ownership: compressing enterprise FSO/ServiceNow build cycles by 40–55% with ≥ 85% ATF coverage while shipping full-stack web platforms, Python engines, and Apple-notarized native binaries.',
       items: [
-        { k: '01', t: 'Value architecture for Now Assist and AI Agents.' },
-        { k: '02', t: 'CSDM, CMDB, and Service Graph as the context foundation.' },
-        { k: '03', t: 'Governance, compliance, and audit trails.' },
-        { k: '04', t: 'Enablement for architects and delivery teams.' },
+        { k: '01', t: '80 distinct public-safe systems cataloged across 8 engineering and product disciplines.' },
+        { k: '02', t: '20 independent native iOS/iPadOS applications live on the Apple App Store (22 records).' },
+        { k: '03', t: '484 automated CI assertions passing on the open-source Deixa macOS runtime.' },
+        { k: '04', t: 'Build-time vs. Runtime agent split delivering regulated FSO lighthouses in 90 days.' },
       ],
     },
     {
       id: 'agentops',
       no: '03',
-      category: 'AgentOps & Governance',
-      title: 'Agents that operate under control.',
-      outcome: 'Registry, scheduler, handoffs, and runners that turn agents into auditable operations.',
-      desc: 'I build the systems that make agents reliable: registry, scheduler, handoffs, memory, human gates, and runners. The goal is to move execution out of loose chat and into workflows with evidence trails.',
+      category: 'Tech Vision, Deterministic Systems & AgentOps',
+      title: 'Deterministic envelopes around probabilistic models.',
+      outcome: '60+ SHA-256 gated agents, JEV router, 61K+ graph validator, and 60–85% LLM cost cut.',
+      desc: 'I write the Python, TypeScript, and Swift control planes that make agents verifiable: expected-value routing (JEV), declarative conformance across 61K+ financial entities, local-first AI (Whisper/Ollama), and prefix caching.',
       items: [
-        { k: '01', t: 'Agent and workflow registry and scheduler.' },
-        { k: '02', t: 'Human-in-the-loop review and explicit approvals.' },
-        { k: '03', t: 'Memory, observability, and continuous learning.' },
-        { k: '04', t: 'Auditable execution and safe rollback.' },
+        { k: '01', t: 'Agent Hub + JEV: posterior confidence bands (0.85 execute / 0.60 hold) and SHA-256 gates.' },
+        { k: '02', t: 'FSDM/CSDM conformance engine scoring 61K+ entities at p ≥ 0.95 with 24h rollback.' },
+        { k: '03', t: 'Deixa local-first runtime with deterministic in-RAM secret redaction.' },
+        { k: '04', t: 'Hybrid inference engineering cutting recurring token spend by 60–85% via prefix cache.' },
       ],
     },
     {
       id: 'lideranca',
       no: '04',
-      category: 'Strategy & Leadership',
-      title: 'Narrative that moves the board, architecture, and delivery.',
-      outcome: 'AI decisions translated into executive and technical language at the same time.',
-      desc: 'I act as a bridge between strategy and execution: translating board decisions for architects and technical complexity for executives. I create narrative, enablement, and clarity for high-impact decisions.',
+      category: 'Commercial Vision, GTM & Value Architecture',
+      title: 'Engineering wired directly to deal economics, revenue, and distribution.',
+      outcome: 'Multi-year institutional structuring, sub-90s financial solvers, and commercial products.',
+      desc: 'I pair Tier-1 FSI technical account direction with commercial systems code: replacing 4-hour contract spreadsheet waterfalls with sub-90-second deterministic solvers and scaling owned products through multi-engine GEO/SEO.',
       items: [
-        { k: '01', t: 'Executive narrative for AI programs.' },
-        { k: '02', t: 'Workshops and enablement for technical leaders.' },
-        { k: '03', t: 'Decision frameworks: risk, cost, value, adoption.' },
-        { k: '04', t: 'Communication architecture across squads and stakeholders.' },
+        { k: '01', t: 'Strategic account and GTM leadership focused on multi-year value realization.' },
+        { k: '02', t: 'Financial Constraint Solver encoding margin floors and FX corridors in under 90 seconds.' },
+        { k: '03', t: 'Commercial products and control planes: AgenticosCore, CantuStudio, FaithSchool, Studio.' },
+        { k: '04', t: 'Owned multi-engine acquisition architecture across technical SEO and GEO answer graphs.' },
       ],
     },
   ],
@@ -208,7 +218,7 @@ export default function AtuacaoContent({ lang }: { lang: AtuacaoLang }) {
                 <h2 id={`${svc.id}-title`}>{svc.category}</h2>
                 <p className={styles.outcome}>{svc.outcome}</p>
                 <a
-                  href="https://br.linkedin.com/in/paulopierrondi"
+                  href={lang === 'en' ? CONTACT.linkedinGlobal : CONTACT.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className={styles.cta}
@@ -247,8 +257,11 @@ export default function AtuacaoContent({ lang }: { lang: AtuacaoLang }) {
             {c.final.consultancyRest}
           </p>
           <div className={styles.finalActions}>
-            <Link href="/feitos" className={styles.btnPrimary}>
+            <Link href={c.final.proofHref} className={styles.btnPrimary}>
               {c.final.cta} <span aria-hidden="true">→</span>
+            </Link>
+            <Link href={c.final.dossierHref} className={styles.btnGhost}>
+              {c.final.dossierCta} <span aria-hidden="true">→</span>
             </Link>
             <Link href={c.final.trainingHref} className={styles.btnGhost}>
               {c.final.trainingCta} <span aria-hidden="true">→</span>

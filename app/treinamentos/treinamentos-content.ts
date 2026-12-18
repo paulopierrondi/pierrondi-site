@@ -67,7 +67,7 @@ export const TREINAMENTOS_COPY: Record<HomeLang, TreinamentosCopy> = {
   pt: {
     header: {
       eyebrow: 'TREINAMENTOS',
-      lead: 'Formação prática e sob medida em ServiceNow: CSDM, CMDB e Service Graph como fundação para Now Assist e AI Agents, junto com IA aplicada, Vibe Coding e AgentOps. O critério não é conteúdo entregue — é capacidade instalada: no fim, o time executa com contexto, gate e evidência, em direção a resultado e automações mensuráveis, não horas soltas.',
+      lead: 'Formação prática e sob medida em ServiceNow: CSDM, CMDB e Service Graph como fundação para Now Assist e AI Agents, junto com IA aplicada, Vibe Coding e AgentOps. O critério não é conteúdo entregue — é capacidade instalada: no fim, o time executa com contexto, gate e evidência, em direção a resultado e automações mensuráveis com evidência auditável.',
       chips: ['IA & LLM', 'Vibe Coding', 'ServiceNow', 'AgentOps', 'Resultado mensurável', 'Liderança'],
     },
     faq: {
@@ -217,7 +217,7 @@ export const TREINAMENTOS_COPY: Record<HomeLang, TreinamentosCopy> = {
     },
     final: {
       h2: 'Vamos desenhar a trilha do seu time?',
-      p: 'Me conte o time, o nível e o problema que precisa sair do papel. Eu volto com uma trilha, um formato e o critério de saída — resultado mensurável, não horas soltas. Para seguir em operação contínua, o modelo de engajamento descreve baseline, métrica e handoff.',
+      p: 'Me conte o time, o nível e o problema que precisa sair do papel. Eu volto com uma trilha, um formato e o critério de saída — resultado mensurável com artefato rodando. Para seguir em operação contínua, o modelo de engajamento descreve baseline, métrica e handoff.',
       primary: 'Falar sobre um treinamento',
       engagement: 'Ver o modelo de engajamento',
       secondary: 'Ver os feitos',
@@ -229,7 +229,7 @@ export const TREINAMENTOS_COPY: Record<HomeLang, TreinamentosCopy> = {
   en: {
     header: {
       eyebrow: 'TRAINING',
-      lead: 'Hands-on, team-specific ServiceNow training: CSDM, CMDB and Service Graph as the foundation for Now Assist and AI Agents, plus applied AI, Vibe Coding and AgentOps. The bar is not content delivered — it is capability installed: by the end, the team ships with context, gates and evidence, toward measurable outcomes and automations, not loose hours.',
+      lead: 'Hands-on, team-specific ServiceNow training: CSDM, CMDB and Service Graph as the foundation for Now Assist and AI Agents, plus applied AI, Vibe Coding and AgentOps. The bar is not content delivered — it is capability installed: by the end, the team ships with context, gates and evidence, toward measurable outcomes and automations with auditable evidence.',
       chips: ['AI & LLM', 'Vibe Coding', 'ServiceNow', 'AgentOps', 'Measurable outcomes', 'Leadership'],
     },
     faq: {
@@ -379,7 +379,7 @@ export const TREINAMENTOS_COPY: Record<HomeLang, TreinamentosCopy> = {
     },
     final: {
       h2: 'Shall we design your team’s track?',
-      p: 'Tell me the team, the level and the problem that needs to leave the slide. I come back with a track, a format and the exit criterion — a measurable outcome, not loose hours. For continuous operation, the engagement model describes baseline, metric and handoff.',
+      p: 'Tell me the team, the level and the problem that needs to leave the slide. I come back with a track, a format and the exit criterion — a measurable outcome with a running artifact. For continuous operation, the engagement model describes baseline, metric and handoff.',
       primary: 'Talk about training',
       engagement: 'See the engagement model',
       secondary: 'See the work',

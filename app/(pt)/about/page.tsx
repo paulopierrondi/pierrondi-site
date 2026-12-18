@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     alternateLocale: ['en_US'],
     images: [
       {
-        url: '/assets/paulo-pierrondi-executive-neural.jpg',
-        width: 900,
-        height: 900,
+        url: '/assets/paulo-pierrondi-cinematic-fsi.jpg',
+        width: 960,
+        height: 1200,
         alt: 'Paulo Pierrondi',
       },
     ],
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: page.metadataTitle,
     description: page.metadataDescription,
-    images: ['/assets/paulo-pierrondi-executive-neural.jpg'],
+    images: ['/assets/paulo-pierrondi-cinematic-fsi.jpg'],
   },
 }
 

@@ -66,7 +66,7 @@ export const ENGAJAMENTO_COPY: Record<
     locale: 'pt-BR',
     metaName: 'Fractional AI Automation Officer',
     metaDescription:
-      'Engajamento contínuo para mid-market e ops que precisam de automação em produção: baseline, sistema, métrica e handoff — resultado mensurável, não horas soltas.',
+      'Engajamento contínuo para mid-market e ops que precisam de automação em produção: baseline, sistema, métrica e handoff com escopo fechado e evidência.',
     serviceType: 'Engajamento Fractional AI Automation Officer',
     blocks: [
       {
@@ -75,7 +75,7 @@ export const ENGAJAMENTO_COPY: Record<
         category: 'Para quem',
         title: 'Ops que precisam de automação em produção.',
         outcome: 'Mid-market e times de operação — sem logos inventados e sem ICP de vitrine.',
-        desc: 'O encaixe é operacional, não de marca. Serve quem já tem intenção de IA ou automação e precisa de um sistema que rode no trabalho real: fila, exceção, evidência e dono. Não é um pacote de horas soltas nem um sprint isolado.',
+        desc: 'O encaixe é operacional, não de marca. Serve quem já tem intenção de IA ou automação e precisa de um sistema que rode no trabalho real: fila, exceção, evidência e dono. Opera com escopo fechado, critério verificável e continuidade governada.',
         items: [
           { k: '01', t: 'Mid-market e ops que precisam sair de piloto e entrar em produção.' },
           { k: '02', t: 'Times que já têm ferramenta e ainda não têm operating model.' },
@@ -87,7 +87,7 @@ export const ENGAJAMENTO_COPY: Record<
         id: 'oferta',
         no: '02',
         category: 'O que se vende',
-        title: 'Resultado e automações mensuráveis, não horas soltas.',
+        title: 'Resultado e automações mensuráveis com evidência auditável.',
         outcome: 'Baseline → sistema → métrica → handoff.',
         desc: 'A oferta é um engajamento contínuo como Fractional AI Automation Officer: instalar a cadeia que liga trabalho atual a automação governada. O valor não é presença. É o sistema que o time consegue operar depois.',
         items: [
@@ -117,7 +117,7 @@ export const ENGAJAMENTO_COPY: Record<
       p: 'A prova deste site é o índice de feitos — sistemas, demos e execução com recorte público. Esta página não inventa métrica, cliente ou case.',
       cta: 'Ver os feitos',
       answer: 'O que é Fractional AI Automation Officer?',
-      answerLead: 'Definição citável da oferta — sem métrica nova e sem twin EN (o site não tem /en/answers).',
+      answerLead: 'Definição citável da oferta em português — sem métrica inventada (brief PT-BR específico).',
       measure: 'Como medir resultado de IA operacional?',
       measureLead: 'Framework honesto: baseline → métrica → evidência / AgentOps — sem número inventado.',
       consultancy: 'Consultoria de automação com IA para empresas',
@@ -137,7 +137,7 @@ export const ENGAJAMENTO_COPY: Record<
     locale: 'en-US',
     metaName: 'Fractional AI Automation Officer',
     metaDescription:
-      'Ongoing engagement for mid-market and ops teams that need production automations: baseline, system, metric, and handoff — measurable outcomes, not loose hours.',
+      'Ongoing engagement for mid-market and ops teams that need production automations: baseline, system, metric, and handoff with bounded scope and evidence.',
     serviceType: 'Fractional AI Automation Officer engagement',
     blocks: [
       {
@@ -146,7 +146,7 @@ export const ENGAJAMENTO_COPY: Record<
         category: 'Who it is for',
         title: 'Ops teams that need automation in production.',
         outcome: 'Mid-market and operations teams — no invented logos and no showcase ICP.',
-        desc: 'Fit is operational, not brand theater. It serves teams that already intend to use AI or automation and need a system that runs in real work: queue, exception, evidence, and an owner. It is not a bucket of loose hours and not a one-off sprint.',
+        desc: 'Fit is operational, not brand theater. It serves teams that already intend to use AI or automation and need a system that runs in real work: queue, exception, evidence, and an owner. Execution follows bounded scope, verifiable criteria, and governed continuity.',
         items: [
           { k: '01', t: 'Mid-market and ops teams that need to leave the pilot and enter production.' },
           { k: '02', t: 'Teams that already have tools and still lack an operating model.' },
@@ -158,7 +158,7 @@ export const ENGAJAMENTO_COPY: Record<
         id: 'oferta',
         no: '02',
         category: 'What you buy',
-        title: 'Measurable outcomes and automations, not loose hours.',
+        title: 'Measurable outcomes and automations with auditable evidence.',
         outcome: 'Baseline → system → metric → handoff.',
         desc: 'The offer is an ongoing Fractional AI Automation Officer engagement: install the chain that connects current work to governed automation. The value is not presence. It is the system the team can operate afterwards.',
         items: [
@@ -188,10 +188,10 @@ export const ENGAJAMENTO_COPY: Record<
       p: 'The public proof on this site is the work index — systems, demos, and execution with a public cut. This page does not invent a metric, client, or case.',
       cta: 'See the work',
       answer: 'What is a Fractional AI Automation Officer?',
-      answerLead: 'Citable definition of the offer — no new metric. PT-first: there is no /en/answers pattern on this site.',
+      answerLead: 'Citable definition of the offer — no invented metric (Portuguese-first brief for this specific topic).',
       measure: 'How to measure operational AI results?',
       measureLead:
-        'Honest framework: baseline → metric → evidence / AgentOps — no invented number. PT-first: there is no /en/answers pattern.',
+        'Honest framework: baseline → metric → evidence / AgentOps — no invented number (Portuguese-first brief).',
       consultancy: 'Consultoria de automação com IA para empresas',
       consultancyLead:
         'Portuguese brief: what the consultancy delivers to operations teams, with acceptance criteria and handoff.',

@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { getCurrentLanguage } from '@/lib/i18n/site-language'
 import SiteJsonLd from './SiteJsonLd'
 
 export default function SiteJsonLdWrapper() {
@@ -10,5 +11,5 @@ export default function SiteJsonLdWrapper() {
     return null
   }
 
-  return <SiteJsonLd />
+  return <SiteJsonLd lang={getCurrentLanguage(pathname || '/')} />
 }

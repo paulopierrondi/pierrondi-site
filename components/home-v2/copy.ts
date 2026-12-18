@@ -1,5 +1,6 @@
 import type { SiteCopy, Lang } from './types'
 import { CONTACT } from '@/lib/contact'
+import { FOUR_PILLARS } from '@/lib/positioning/four-pillars'
 
 export const COPY: Record<Lang, SiteCopy> = {
   pt: {
@@ -7,7 +8,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { id: 'hero', label: 'hero', index: '01' },
       { id: 'projects', label: 'projetos', index: '02' },
       { id: 'about', label: 'sobre', index: '03' },
-      { id: 'skills', label: 'skills', index: '04' },
+      { id: 'skills', label: 'pilares', index: '04' },
       { id: 'contact', label: 'contato', index: '05' },
     ],
     hero: {
@@ -61,7 +62,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           {
             stage: '02 · Risco & Precificação',
             metric: '4h → <90s',
-            detail: 'Contratos IRM/SoD e solvers determinísticos MTP/FX substituindo planilhas frágeis.',
+            detail: 'Contratos IRM/SoD e solvers determinísticos de margem/câmbio substituindo planilhas frágeis.',
           },
           {
             stage: '03 · Adoção Agêntica',
@@ -114,7 +115,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: '  release_guard   ○ waiting  human-gate', tone: 'plain' },
             ],
           },
-          ctaPrimary: { label: 'ver detalhes', href: '/automacoes' },
+          ctaPrimary: { label: 'blueprint técnico', href: '/paulo#systems' },
         },
         {
           id: 'ai-control-tower',
@@ -145,7 +146,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: 'Next review: 14:00 BRT', tone: 'output' },
             ],
           },
-          ctaPrimary: { label: 'abrir painel', href: '/control_tower' },
+          ctaPrimary: { label: 'ver arquitetura', href: '/paulo#motion' },
         },
         {
           id: 'csdm-validator',
@@ -287,9 +288,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       eyebrow: 'ARQUITETURA DE VALOR EM SERVIÇOS FINANCEIROS REGULADOS (FSI)',
       heading: 'Sobre & Valor em FSI',
       bio: [
-        'Sou carioca, vivi anos em Dublin e opero de São Paulo liderando arquitetura e direção técnica em **Serviços Financeiros Tier-1**. Atuo exatamente onde promessa de IA encontra escrutínio regulatório, risco operacional e metas reais de eficiência e receita.',
-        'Como **Technical Account Executive / Enterprise AI Architect na ServiceNow**, desenho a cadeia completa **operating model → velocidade de adoção → expansão de valor**: integridade de grafo CMDB/CSDM/FSDM, contratos de risco IRM, roteamento agêntico tipado e governança econômica de tokens.',
-        'Diferente de abordagens puramente consultivas, **codifico os motores que sustentam essa tese** em Python, TypeScript e Swift — de solvers financeiros multi-restrição e validadores de 61K+ entidades até runtimes macOS notarizados pela Apple e 20+ apps na App Store.',
+        'Sou carioca, vivi anos em Dublin e opero de São Paulo liderando estratégia executiva, arquitetura comercial e sistemas de IA em **Serviços Financeiros Tier-1**. Atuo onde promessa de IA encontra escrutínio regulatório, estruturação econômica multi-ano e metas reais de eficiência e receita.',
+        'Como **Technical Account Executive / Enterprise AI Architect na ServiceNow**, conecto a cadeia completa **operating model → velocidade de adoção → expansão de valor**: integridade de grafo CMDB/CSDM/FSDM, contratos IRM, roteamento agêntico tipado e estruturação comercial multi-ano em contas estratégicas.',
+        'Diferente de abordagens puramente consultivas, **codifico e entrego os motores que sustentam essa tese** em Python, TypeScript e Swift — de solvers financeiros multi-restrição e validadores de 61K+ entidades até runtimes macOS notarizados pela Apple (Deixa, 484 testes CI), 80 sistemas públicos e 20 apps independentes na App Store.',
       ],
       fsiMatrixHeading: 'Cadeia de Valor Tier-1 FSI // Operating Model → Velocidade → Expansão',
       fsiValueStages: [
@@ -307,7 +308,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           title: 'Envelopes determinísticos de risco, IRM e modelagem financeira',
           metric: '4h Excel → <90s código',
           mechanism:
-            'Reconciliação programática de pisos MTP, corredores cambiais, alçadas e bandas JEV (0.85 / 0.60) com zero automação cega fora de política.',
+            'Reconciliação programática de pisos de margem, corredores cambiais, alçadas e bandas JEV (0.85 / 0.60) com zero automação cega fora de política.',
         },
         {
           index: '03',
@@ -335,7 +336,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         statusStrong: 'Operating model institucional + execução determinística em código',
         metrics: [
           { label: 'Grafo FSI', value: '61K+ nós' },
-          { label: 'Solver MTP', value: '<90s run' },
+          { label: 'Deal Solver', value: '<90s run' },
           { label: 'Cache LLM', value: '-60–85%' },
         ],
         actionLabel: 'Abrir Dossiê FSI & Solvers Interativos',
@@ -345,66 +346,22 @@ export const COPY: Record<Lang, SiteCopy> = {
         { value: '61K+', label: 'entidades de grafo FSI auditadas (p ≥ 0.95)' },
         { value: '60+', label: 'agentes sob gates criptográficos SHA-256' },
         { value: '90d', label: 'lighthouse regulado FSO + IRM em produção' },
-        { value: '21', label: 'apps publicados na Apple App Store' },
+        { value: '20', label: 'apps independentes na Apple App Store (22 registros)' },
       ],
       testimonials: [],
     },
     skills: {
-      heading: 'Stack',
+      heading: '4 Pilares: Estratégia, Entrega, Tech & Comercial',
       intro:
-        'A mesma disciplina opera contas enterprise e constrói produtos: arquitetura de IA, engenharia full-stack, automação de plataformas e liderança executiva.',
-      categories: [
-        {
-          title: 'AI & Agents',
-          icon: 'BrainCircuit',
-          skills: [
-            { name: 'Multi-agent orchestration', note: 'registry · handoffs' },
-            { name: 'LLMOps' },
-            { name: 'RAG' },
-            { name: 'MCP / A2A' },
-            { name: 'Claude · GPT · Gemini' },
-            { name: 'Eval harnesses' },
-            { name: 'Human gates' },
-          ],
-        },
-        {
-          title: 'Full-stack Engineering',
-          icon: 'Terminal',
-          skills: [
-            { name: 'TypeScript' },
-            { name: 'Next.js / React' },
-            { name: 'Node' },
-            { name: 'Python' },
-            { name: 'Swift / iOS' },
-            { name: 'PostgreSQL' },
-            { name: 'FastAPI' },
-          ],
-        },
-        {
-          title: 'Automation & Platforms',
-          icon: 'Workflow',
-          skills: [
-            { name: 'ServiceNow' },
-            { name: 'Fluent SDK' },
-            { name: 'Action Fabric' },
-            { name: 'CI/CD' },
-            { name: 'n8n-style pipelines' },
-            { name: 'Observability' },
-          ],
-        },
-        {
-          title: 'Enterprise & Leadership',
-          icon: 'Landmark',
-          skills: [
-            { name: 'Account direction' },
-            { name: 'AI operating models' },
-            { name: 'Governance' },
-            { name: 'FSI' },
-            { name: 'CSDM / CMDB' },
-            { name: 'Value architecture' },
-          ],
-        },
-      ],
+        'Síntese rara em um único operador: desenho o modelo operacional executivo, estruturo a arquitetura comercial multi-ano, codifico os motores determinísticos e entrego software real em produção.',
+      categories: FOUR_PILLARS.pt.map((pillar) => ({
+        kicker: `${pillar.index} // ${pillar.kicker}`,
+        kpiBadge: pillar.kpiBadge,
+        title: pillar.title,
+        summary: pillar.summary,
+        icon: pillar.icon,
+        skills: pillar.badges,
+      })),
     },
     contact: {
       heading: 'Contato',
@@ -442,7 +399,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { id: 'hero', label: 'hero', index: '01' },
       { id: 'projects', label: 'projects', index: '02' },
       { id: 'about', label: 'about', index: '03' },
-      { id: 'skills', label: 'skills', index: '04' },
+      { id: 'skills', label: 'pillars', index: '04' },
       { id: 'contact', label: 'contact', index: '05' },
     ],
     hero: {
@@ -496,7 +453,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           {
             stage: '02 · Risk & Deal Bounds',
             metric: '4h → <90s',
-            detail: 'IRM/SoD risk contracts + deterministic MTP/FX financial solvers replacing fragile spreadsheets.',
+            detail: 'IRM/SoD risk contracts + deterministic margin/FX financial solvers replacing fragile spreadsheets.',
           },
           {
             stage: '03 · Agentic Velocity',
@@ -722,9 +679,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       eyebrow: 'REGULATED TIER-1 FINANCIAL SERVICES (FSI) · VALUE ARCHITECTURE',
       heading: 'About & FSI Value',
       bio: [
-        'Born in Rio, shaped over years in Dublin, and operating globally across **Tier-1 Regulated Financial Services**. I work at the exact fault line where probabilistic AI meets institutional risk committees, capital constraints, and mission-critical banking operations.',
-        'At **ServiceNow**, focused on major financial institutions, I architect the end-to-end chain **operating model → adoption velocity → measurable value expansion**: FSDM/CSDM graph conformance, IRM policy envelopes, confidence-banded decision routing, and inference cost engineering.',
-        'Unlike slide-only architects, **I write the production software behind the thesis** in Python, TypeScript, and Swift — shipping deterministic multi-constraint financial solvers, 61K-node graph validators, Apple-notarized local-AI runtimes (Deixa), and 20+ US App Store applications.',
+        'Born in Rio, shaped over years in Dublin, and operating globally across **Tier-1 Regulated Financial Services**. I work where probabilistic AI meets institutional risk committees, multi-year commercial structuring, and mission-critical banking execution.',
+        'At **ServiceNow**, focused on major financial institutions, I lead the full chain **operating model → adoption velocity → measurable value expansion**: FSDM/CSDM graph conformance, IRM policy envelopes, typed agent routing, and multi-year commercial value structuring.',
+        'Unlike slide-only executives, **I write and ship the production software behind the strategy** in Python, TypeScript, and Swift — delivering deterministic financial solvers, 61K-node graph validators, Apple-notarized local-AI runtimes (Deixa, 484 CI assertions), 80 public systems, and 20 independent App Store applications.',
       ],
       fsiMatrixHeading: 'Tier-1 FSI Value Chain // Operating Model → Velocity → Expansion',
       fsiValueStages: [
@@ -742,7 +699,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           title: 'Deterministic IRM controls & financial constraint solvers',
           metric: '4h Excel → <90s code',
           mechanism:
-            'Programmatic MTP floor, FX corridor, and approval-tier reconciliation paired with JEV posterior confidence bands (0.85 / 0.60) and zero blind automation.',
+            'Programmatic margin floor, FX corridor, and approval-tier reconciliation paired with JEV posterior confidence bands (0.85 / 0.60) and zero blind automation.',
         },
         {
           index: '03',
@@ -770,7 +727,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         statusStrong: 'Institutional FSI domain intuition + deterministic systems code',
         metrics: [
           { label: 'FSI Graph', value: '61K+ nodes' },
-          { label: 'MTP Solver', value: '<90s run' },
+          { label: 'Deal Solver', value: '<90s run' },
           { label: 'LLM Cache', value: '-60–85%' },
         ],
         actionLabel: 'Open FSI Dossier & Live Solvers',
@@ -780,66 +737,22 @@ export const COPY: Record<Lang, SiteCopy> = {
         { value: '61K+', label: 'regulated FSI graph entities validated (p ≥ 0.95)' },
         { value: '60+', label: 'agents governed under SHA-256 context gates' },
         { value: '90d', label: 'regulated FSO + IRM lighthouse delivery window' },
-        { value: '21', label: 'shipped apps published on the App Store' },
+        { value: '20', label: 'independent apps published on the App Store (22 records)' },
       ],
       testimonials: [],
     },
     skills: {
-      heading: 'Stack',
+      heading: '4 Pillars: Strategy, Delivery, Tech & Commercial',
       intro:
-        'The same discipline operates enterprise accounts and builds products: AI architecture, full-stack engineering, platform automation, and executive leadership.',
-      categories: [
-        {
-          title: 'AI & Agents',
-          icon: 'BrainCircuit',
-          skills: [
-            { name: 'Multi-agent orchestration', note: 'registry · handoffs' },
-            { name: 'LLMOps' },
-            { name: 'RAG' },
-            { name: 'MCP / A2A' },
-            { name: 'Claude · GPT · Gemini' },
-            { name: 'Eval harnesses' },
-            { name: 'Human gates' },
-          ],
-        },
-        {
-          title: 'Full-stack Engineering',
-          icon: 'Terminal',
-          skills: [
-            { name: 'TypeScript' },
-            { name: 'Next.js / React' },
-            { name: 'Node' },
-            { name: 'Python' },
-            { name: 'Swift / iOS' },
-            { name: 'PostgreSQL' },
-            { name: 'FastAPI' },
-          ],
-        },
-        {
-          title: 'Automation & Platforms',
-          icon: 'Workflow',
-          skills: [
-            { name: 'ServiceNow' },
-            { name: 'Fluent SDK' },
-            { name: 'Action Fabric' },
-            { name: 'CI/CD' },
-            { name: 'n8n-style pipelines' },
-            { name: 'Observability' },
-          ],
-        },
-        {
-          title: 'Enterprise & Leadership',
-          icon: 'Landmark',
-          skills: [
-            { name: 'Account direction' },
-            { name: 'AI operating models' },
-            { name: 'Governance' },
-            { name: 'FSI' },
-            { name: 'CSDM / CMDB' },
-            { name: 'Value architecture' },
-          ],
-        },
-      ],
+        'Four disciplines rarely united in one operator: I set executive operating-model strategy, structure multi-year commercial architectures, write deterministic systems code, and ship production software at scale.',
+      categories: FOUR_PILLARS.en.map((pillar) => ({
+        kicker: `${pillar.index} // ${pillar.kicker}`,
+        kpiBadge: pillar.kpiBadge,
+        title: pillar.title,
+        summary: pillar.summary,
+        icon: pillar.icon,
+        skills: pillar.badges,
+      })),
     },
     contact: {
       heading: 'Contact',

@@ -31,8 +31,8 @@ export default function ContatoPage() {
       <PageHeader
         eyebrow="CONTATO"
         title={<>Vamos <span className="text-primary">abrir uma boa conversa.</span></>}
-        lead="WhatsApp para começar direto, email para trazer contexto e LinkedIn para uma conexão profissional. Sem agenda comercial — uma boa conversa é sempre bem-vinda."
-        chips={['WhatsApp direto', 'Email com contexto', 'Técnico + executivo']}
+        lead="Email corporativo (paulo@pierrondi.dev) para contexto estruturado, LinkedIn para conexão executiva e WhatsApp para alinhamento rápido."
+        chips={['paulo@pierrondi.dev', 'LinkedIn executivo', 'Técnico + estratégico']}
       />
       <ContatoPageContent lang="pt" />
     </>

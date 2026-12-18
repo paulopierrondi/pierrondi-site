@@ -165,7 +165,10 @@ export interface SkillItem {
 }
 
 export interface SkillCategory {
+  kicker?: string
+  kpiBadge?: string
   title: string
+  summary?: string
   /** Lucide icon name in kebab or Pascal case understood by the section, e.g. 'Bot' */
   icon?: string
   skills: SkillItem[]

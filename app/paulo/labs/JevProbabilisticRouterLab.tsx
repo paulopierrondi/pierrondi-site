@@ -26,7 +26,7 @@ const SCENARIOS: JevScenario[] = [
   {
     id: 'deal-reprice',
     label: 'Multi-Year Repricing Run',
-    task: 'Reconcile 3-year contract extension against MTP floor & historical ledger',
+    task: 'Reconcile 3-year contract extension against margin floor & historical ledger',
     defaultConfidence: 0.88,
     blastRadius: 'bounded_model',
     cacheHitPct: 79,
@@ -52,6 +52,107 @@ const SCENARIOS: JevScenario[] = [
   },
 ]
 
+interface JevDecision {
+  gate: string
+  band: string
+  tone: 'pass' | 'hold' | 'block'
+  route: string
+}
+
+function evaluateJevDecision(current: JevScenario, confidence: number, shaTampered: boolean): JevDecision {
+  if (shaTampered) {
+    return {
+      gate: 'FAIL_CLOSED // SHA256_MISMATCH',
+      band: 'CRYPTO_BLOCK',
+      tone: 'block',
+      route: 'halt_execution -> require_host_verified_manifest',
+    }
+  }
+  if (current.blastRadius === 'prod_mutation' && confidence < 0.95) {
+    return {
+      gate: 'HUMAN_GATE_REQUIRED',
+      band: 'HIGH_BLAST_RADIUS_HOLD',
+      tone: 'block',
+      route: 'stage_proposal_only -> await_explicit_operator_signoff',
+    }
+  }
+  if (confidence >= 0.85) {
+    return {
+      gate: 'EXECUTE_BOUNDED',
+      band: 'BAND_A (>= 0.85)',
+      tone: 'pass',
+      route: current.targetRoute,
+    }
+  }
+  if (confidence >= 0.6) {
+    return {
+      gate: 'ADVISORY_HOLD',
+      band: 'BAND_B (0.60 - 0.84)',
+      tone: 'hold',
+      route: 'hold_mutation -> escalate_typed_diff_for_review',
+    }
+  }
+  return {
+    gate: 'DETERMINISTIC_FALLBACK',
+    band: 'BAND_C (< 0.60)',
+    tone: 'block',
+    route: 'bypass_llm -> run_rule_engine_only',
+  }
+}
+
+function getToneClass(tone: JevDecision['tone']) {
+  if (tone === 'pass') return styles.badgePass
+  if (tone === 'hold') return styles.badgeHold
+  return styles.badgeBlock
+}
+
+function JevTelemetryView({
+  isEn,
+  current,
+  confidence,
+  shaTampered,
+  decision,
+}: {
+  isEn: boolean
+  current: JevScenario
+  confidence: number
+  shaTampered: boolean
+  decision: JevDecision
+}) {
+  return (
+    <>
+      <div className={styles.metricsStrip}>
+        <div className={styles.metricBox}>
+          <span className={styles.metricKey}>{isEn ? 'Decision Band' : 'Banda'}</span>
+          <span className={styles.metricVal}>{decision.band}</span>
+        </div>
+        <div className={styles.metricBox}>
+          <span className={styles.metricKey}>{isEn ? 'Blast Radius' : 'Raio de Impacto'}</span>
+          <span className={styles.metricVal}>{current.blastRadius}</span>
+        </div>
+        <div className={styles.metricBox}>
+          <span className={styles.metricKey}>{isEn ? 'Prefix Cache Hit' : 'Hit Prefix Cache'}</span>
+          <span className={styles.metricVal}>{current.cacheHitPct}%</span>
+        </div>
+      </div>
+
+      <pre className={styles.codeOutput}>
+        {JSON.stringify(
+          {
+            task: current.task,
+            manifest_sha256: shaTampered ? 'TAMPER_DETECTED_0xDEAD' : 'a425c27fc164...cb86 (host_verified)',
+            confidence_p: Number(confidence.toFixed(2)),
+            verdict: decision.gate,
+            execution_pipe: decision.route,
+          },
+          null,
+          2,
+        )}
+      </pre>
+    </>
+  )
+}
+
 export default function JevProbabilisticRouterLab({ lang = 'en' }: { lang?: 'en' | 'pt' }) {
   const isEn = lang === 'en'
   const [scenarioId, setScenarioId] = useState('signal-extract')
@@ -59,60 +160,18 @@ export default function JevProbabilisticRouterLab({ lang = 'en' }: { lang?: 'en'
   const [shaTampered, setShaTampered] = useState(false)
 
   const current = SCENARIOS.find((item) => item.id === scenarioId) ?? SCENARIOS[0]
+  const decision = useMemo(
+    () => evaluateJevDecision(current, confidence, shaTampered),
+    [confidence, current, shaTampered],
+  )
 
-  const selectScenario = (item: JevScenario) => {
-    setScenarioId(item.id)
-    setConfidence(item.defaultConfidence)
-    setShaTampered(false)
-  }
-
-  const decision = useMemo(() => {
-    if (shaTampered) {
-      return {
-        gate: 'FAIL_CLOSED // SHA256_MISMATCH',
-        band: 'CRYPTO_BLOCK',
-        tone: 'block' as const,
-        route: 'halt_execution -> require_host_verified_manifest',
-      }
-    }
-    if (current.blastRadius === 'prod_mutation' && confidence < 0.95) {
-      return {
-        gate: 'HUMAN_GATE_REQUIRED',
-        band: 'HIGH_BLAST_RADIUS_HOLD',
-        tone: 'block' as const,
-        route: 'stage_proposal_only -> await_explicit_operator_signoff',
-      }
-    }
-    if (confidence >= 0.85) {
-      return {
-        gate: 'EXECUTE_BOUNDED',
-        band: 'BAND_A (>= 0.85)',
-        tone: 'pass' as const,
-        route: current.targetRoute,
-      }
-    }
-    if (confidence >= 0.6) {
-      return {
-        gate: 'ADVISORY_HOLD',
-        band: 'BAND_B (0.60 - 0.84)',
-        tone: 'hold' as const,
-        route: 'hold_mutation -> escalate_typed_diff_for_review',
-      }
-    }
-    return {
-      gate: 'DETERMINISTIC_FALLBACK',
-      band: 'BAND_C (< 0.60)',
-      tone: 'block' as const,
-      route: 'bypass_llm -> run_rule_engine_only',
-    }
-  }, [confidence, current.blastRadius, current.targetRoute, shaTampered])
-
-  const badgeClass =
-    decision.tone === 'pass'
-      ? styles.badgePass
-      : decision.tone === 'hold'
-        ? styles.badgeHold
-        : styles.badgeBlock
+  const tamperLabel = shaTampered
+    ? isEn
+      ? 'SHA-256 Drift: SIMULATED (Blocked)'
+      : 'Drift SHA-256: SIMULADO (Bloqueado)'
+    : isEn
+      ? 'Simulate SHA-256 Context Tamper'
+      : 'Simular Violação SHA-256'
 
   return (
     <article className={styles.labCard} data-lab="jev-probabilistic-router">
@@ -120,7 +179,7 @@ export default function JevProbabilisticRouterLab({ lang = 'en' }: { lang?: 'en'
         <span className={styles.kicker}>
           {isEn ? 'LIVE LAB 02 // JEV PROBABILISTIC ROUTER & RISK GATES' : 'LAB VIVO 02 // ROUTER PROBABILÍSTICO JEV & GATES DE RISCO'}
         </span>
-        <span className={`${styles.badge} ${badgeClass}`}>{decision.gate}</span>
+        <span className={`${styles.badge} ${getToneClass(decision.tone)}`}>{decision.gate}</span>
       </div>
 
       <h3 className={styles.labTitle}>
@@ -139,7 +198,11 @@ export default function JevProbabilisticRouterLab({ lang = 'en' }: { lang?: 'en'
           <button
             key={item.id}
             type="button"
-            onClick={() => selectScenario(item)}
+            onClick={() => {
+              setScenarioId(item.id)
+              setConfidence(item.defaultConfidence)
+              setShaTampered(false)
+            }}
             className={`${styles.presetBtn} ${scenarioId === item.id ? styles.presetBtnActive : ''}`}
           >
             {item.label}
@@ -171,44 +234,17 @@ export default function JevProbabilisticRouterLab({ lang = 'en' }: { lang?: 'en'
           aria-pressed={shaTampered}
           className={`${styles.tamperBtn} ${shaTampered ? styles.tamperBtnActive : ''}`}
         >
-          {shaTampered
-            ? isEn
-              ? 'SHA-256 Drift: SIMULATED (Blocked)'
-              : 'Drift SHA-256: SIMULADO (Bloqueado)'
-            : isEn
-              ? 'Simulate SHA-256 Context Tamper'
-              : 'Simular Violação SHA-256'}
+          {tamperLabel}
         </button>
       </div>
 
-      <div className={styles.metricsStrip}>
-        <div className={styles.metricBox}>
-          <span className={styles.metricKey}>{isEn ? 'Decision Band' : 'Banda'}</span>
-          <span className={styles.metricVal}>{decision.band}</span>
-        </div>
-        <div className={styles.metricBox}>
-          <span className={styles.metricKey}>{isEn ? 'Blast Radius' : 'Raio de Impacto'}</span>
-          <span className={styles.metricVal}>{current.blastRadius}</span>
-        </div>
-        <div className={styles.metricBox}>
-          <span className={styles.metricKey}>{isEn ? 'Prefix Cache Hit' : 'Hit Prefix Cache'}</span>
-          <span className={styles.metricVal}>{current.cacheHitPct}%</span>
-        </div>
-      </div>
-
-      <pre className={styles.codeOutput}>
-        {JSON.stringify(
-          {
-            task: current.task,
-            manifest_sha256: shaTampered ? 'TAMPER_DETECTED_0xDEAD' : 'a425c27fc164...cb86 (host_verified)',
-            confidence_p: Number(confidence.toFixed(2)),
-            verdict: decision.gate,
-            execution_pipe: decision.route,
-          },
-          null,
-          2,
-        )}
-      </pre>
+      <JevTelemetryView
+        isEn={isEn}
+        current={current}
+        confidence={confidence}
+        shaTampered={shaTampered}
+        decision={decision}
+      />
     </article>
   )
 }
