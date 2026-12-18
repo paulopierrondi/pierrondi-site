@@ -45,6 +45,9 @@
 
 .section[data-hv2-section='about'] {
   --hv2-section-rgb: 245 207 159;
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
 }
 
 .section[data-hv2-section='skills'] {

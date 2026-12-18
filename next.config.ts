@@ -51,6 +51,7 @@ const CANONICAL_REDIRECTS = [
   { source: '/login', destination: '/crm/login', permanent: true },
   { source: '/sobre', destination: '/about', permanent: true },
   { source: '/whypaulo', destination: '/about', permanent: true },
+  { source: '/itau/:path+', destination: '/about', permanent: false },
   { source: '/card', destination: '/en/paulo', permanent: true },
   { source: '/en/card', destination: '/en/paulo', permanent: true },
   { source: '/signup', destination: '/contato', permanent: true },

@@ -1,5 +1,6 @@
 import type { SiteCopy, Lang } from './types'
 import { CONTACT } from '@/lib/contact'
+import { FOUR_PILLARS } from '@/lib/positioning/four-pillars'
 
 export const COPY: Record<Lang, SiteCopy> = {
   pt: {
@@ -7,7 +8,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { id: 'hero', label: 'hero', index: '01' },
       { id: 'projects', label: 'projetos', index: '02' },
       { id: 'about', label: 'sobre', index: '03' },
-      { id: 'skills', label: 'skills', index: '04' },
+      { id: 'skills', label: 'pilares', index: '04' },
       { id: 'contact', label: 'contato', index: '05' },
     ],
     hero: {
@@ -45,6 +46,40 @@ export const COPY: Record<Lang, SiteCopy> = {
         'Clientes e empresas permanecem anonimizados. Os resultados, a escala e a arquitetura descritos abaixo vêm do histórico de execução registrado.',
       ledgerLabel: 'EVIDENCE LEDGER / 2026',
       cta: { label: 'Ver provas de execução', href: '/feitos' },
+      fsiSpotlight: {
+        badge: 'TIER-1 REGULATED FSI · ARQUITETURA DE VALOR',
+        title: 'Operating model que transforma IA probabilística em velocidade e expansão auditável em FSI.',
+        thesis:
+          'Em instituições financeiras reguladas, valor não nasce de pilotos isolados: nasce quando grafo de dados, contratos determinísticos de risco/precificação e agentes especializados operam sob a mesma trilha de evidência.',
+        portraitAlt: 'Retrato cinematográfico executivo de Paulo Pierrondi',
+        roleTag: 'PAULO PIERRONDI · TIER-1 FSI & AI SYSTEMS',
+        pillars: [
+          {
+            stage: '01 · Grafo & Fundação',
+            metric: '61K+ nós FSDM',
+            detail: 'Validação declarativa com confiança ≥ 0.95, 0 contas órfãs e rollback de 24h.',
+          },
+          {
+            stage: '02 · Risco & Precificação',
+            metric: '4h → <90s',
+            detail: 'Contratos IRM/SoD e solvers determinísticos de margem/câmbio substituindo planilhas frágeis.',
+          },
+          {
+            stage: '03 · Adoção Agêntica',
+            metric: '90 dias FSO',
+            detail: '10 agentes especialistas em disputas/claims com ciclo 40–55% mais rápido e ≥ 85% ATF.',
+          },
+          {
+            stage: '04 · Expansão Econômica',
+            metric: '60–85% economia',
+            detail: 'Prefix caching estável + ledger 100% auditável conectando operação à expansão multi-ano.',
+          },
+        ],
+        deepDiveLabel: 'Explorar matriz FSI na página',
+        deepDiveHref: '#about',
+        dossierLabel: 'Abrir dossiê FSI & solvers ao vivo',
+        dossierHref: '/paulo#fsi-value',
+      },
     },
     projects: {
       heading: 'Projetos selecionados',
@@ -80,7 +115,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: '  release_guard   ○ waiting  human-gate', tone: 'plain' },
             ],
           },
-          ctaPrimary: { label: 'ver detalhes', href: '/automacoes' },
+          ctaPrimary: { label: 'blueprint técnico', href: '/paulo#systems' },
         },
         {
           id: 'ai-control-tower',
@@ -111,7 +146,7 @@ export const COPY: Record<Lang, SiteCopy> = {
               { text: 'Next review: 14:00 BRT', tone: 'output' },
             ],
           },
-          ctaPrimary: { label: 'abrir painel', href: '/control_tower' },
+          ctaPrimary: { label: 'ver arquitetura', href: '/paulo#motion' },
         },
         {
           id: 'csdm-validator',
@@ -250,76 +285,83 @@ export const COPY: Record<Lang, SiteCopy> = {
       ],
     },
     about: {
-      heading: 'Sobre',
+      eyebrow: 'ARQUITETURA DE VALOR EM SERVIÇOS FINANCEIROS REGULADOS (FSI)',
+      heading: 'Sobre & Valor em FSI',
       bio: [
-        'Sou carioca, vivi anos em Dublin e opero de São Paulo. Trabalho na fronteira entre o que a tecnologia promete e o que a operação aguenta — é ali que IA enterprise vira valor ou vira risco.',
-        'Como Technical Account Executive / Enterprise Architect na ServiceNow, em serviços financeiros, não vendo "usar IA": desenho o operating model que a coloca em trabalho real — contexto, política, permissões, memória, validação, custo e evidência.',
-        'A mesma disciplina que governa contas enterprise constrói produtos públicos: frameworks, AgentOps, painéis, validators e apps. Método antes da ferramenta; trilha de evidência antes da escala.',
+        'Sou carioca, vivi anos em Dublin e opero de São Paulo liderando estratégia executiva, arquitetura comercial e sistemas de IA em **Serviços Financeiros Tier-1**. Atuo onde promessa de IA encontra escrutínio regulatório, estruturação econômica multi-ano e metas reais de eficiência e receita.',
+        'Como **Technical Account Executive / Enterprise AI Architect na ServiceNow**, conecto a cadeia completa **operating model → velocidade de adoção → expansão de valor**: integridade de grafo CMDB/CSDM/FSDM, contratos IRM, roteamento agêntico tipado e estruturação comercial multi-ano em contas estratégicas.',
+        'Diferente de abordagens puramente consultivas, **codifico e entrego os motores que sustentam essa tese** em Python, TypeScript e Swift — de solvers financeiros multi-restrição e validadores de 61K+ entidades até runtimes macOS notarizados pela Apple (Deixa, 484 testes CI), 80 sistemas públicos e 20 apps independentes na App Store.',
       ],
+      fsiMatrixHeading: 'Cadeia de Valor Tier-1 FSI // Operating Model → Velocidade → Expansão',
+      fsiValueStages: [
+        {
+          index: '01',
+          phase: 'OPERATING MODEL',
+          title: 'Integridade de Grafo FSDM / CSDM antes da autonomia',
+          metric: '61K+ nós · p ≥ 0.95',
+          mechanism:
+            'Motor Python/FastAPI elimina contas órfãs e inconsistências estruturais com snapshot reversível de 24h, criando terreno auditável para agentes em produção.',
+        },
+        {
+          index: '02',
+          phase: 'RISK & PRICING BOUNDS',
+          title: 'Envelopes determinísticos de risco, IRM e modelagem financeira',
+          metric: '4h Excel → <90s código',
+          mechanism:
+            'Reconciliação programática de pisos de margem, corredores cambiais, alçadas e bandas JEV (0.85 / 0.60) com zero automação cega fora de política.',
+        },
+        {
+          index: '03',
+          phase: 'ADOPTION VELOCITY',
+          title: 'Separação Build-time vs. Runtime para escala em 90 dias',
+          metric: '40–55% ciclo menor',
+          mechanism:
+            'Agentes de autoria geram mapeamentos FSDM, regras IRM e testes ATF (≥ 85%), enquanto 10 agentes especialistas operam disputas, claims e risco.',
+        },
+        {
+          index: '04',
+          phase: 'VALUE EXPANSION',
+          title: 'Economia de inferência e expansão institucional baseada em prova',
+          metric: '60–85% menos custo LLM',
+          mechanism:
+            'Prefix caching byte-estável, roteamento híbrido local/cloud e telemetria de valor convertem adoção governada em expansão sustentável multi-ano.',
+        },
+      ],
+      portraitHud: {
+        alt: 'Retrato executivo cinematográfico de Paulo Pierrondi',
+        topTag: 'TIER-1 FSI · ARQUITETURA & CÓDIGO',
+        focalTag: 'FSDM 61K // p ≥ 0.95',
+        railLabel: 'OPERATING MODEL · VELOCITY · EXPANSION',
+        statusLabel: 'PAULO PIERRONDI // FSI & AI SYSTEMS',
+        statusStrong: 'Operating model institucional + execução determinística em código',
+        metrics: [
+          { label: 'Grafo FSI', value: '61K+ nós' },
+          { label: 'Deal Solver', value: '<90s run' },
+          { label: 'Cache LLM', value: '-60–85%' },
+        ],
+        actionLabel: 'Abrir Dossiê FSI & Solvers Interativos',
+        actionHref: '/paulo#fsi-value',
+      },
       stats: [
-        { value: 'FSI', label: 'foco em serviços financeiros regulados' },
-        { value: '60+', label: 'agentes registrados no Agent Hub' },
-        { value: '21', label: 'apps publicados na App Store' },
-        { value: '5', label: 'estágios do operating model' },
+        { value: '61K+', label: 'entidades de grafo FSI auditadas (p ≥ 0.95)' },
+        { value: '60+', label: 'agentes sob gates criptográficos SHA-256' },
+        { value: '90d', label: 'lighthouse regulado FSO + IRM em produção' },
+        { value: '20', label: 'apps independentes na Apple App Store (22 registros)' },
       ],
       testimonials: [],
     },
     skills: {
-      heading: 'Stack',
+      heading: '4 Pilares: Estratégia, Entrega, Tech & Comercial',
       intro:
-        'A mesma disciplina opera contas enterprise e constrói produtos: arquitetura de IA, engenharia full-stack, automação de plataformas e liderança executiva.',
-      categories: [
-        {
-          title: 'AI & Agents',
-          icon: 'BrainCircuit',
-          skills: [
-            { name: 'Multi-agent orchestration', note: 'registry · handoffs' },
-            { name: 'LLMOps' },
-            { name: 'RAG' },
-            { name: 'MCP / A2A' },
-            { name: 'Claude · GPT · Gemini' },
-            { name: 'Eval harnesses' },
-            { name: 'Human gates' },
-          ],
-        },
-        {
-          title: 'Full-stack Engineering',
-          icon: 'Terminal',
-          skills: [
-            { name: 'TypeScript' },
-            { name: 'Next.js / React' },
-            { name: 'Node' },
-            { name: 'Python' },
-            { name: 'Swift / iOS' },
-            { name: 'PostgreSQL' },
-            { name: 'FastAPI' },
-          ],
-        },
-        {
-          title: 'Automation & Platforms',
-          icon: 'Workflow',
-          skills: [
-            { name: 'ServiceNow' },
-            { name: 'Fluent SDK' },
-            { name: 'Action Fabric' },
-            { name: 'CI/CD' },
-            { name: 'n8n-style pipelines' },
-            { name: 'Observability' },
-          ],
-        },
-        {
-          title: 'Enterprise & Leadership',
-          icon: 'Landmark',
-          skills: [
-            { name: 'Account direction' },
-            { name: 'AI operating models' },
-            { name: 'Governance' },
-            { name: 'FSI' },
-            { name: 'CSDM / CMDB' },
-            { name: 'Value architecture' },
-          ],
-        },
-      ],
+        'Síntese rara em um único operador: desenho o modelo operacional executivo, estruturo a arquitetura comercial multi-ano, codifico os motores determinísticos e entrego software real em produção.',
+      categories: FOUR_PILLARS.pt.map((pillar) => ({
+        kicker: `${pillar.index} // ${pillar.kicker}`,
+        kpiBadge: pillar.kpiBadge,
+        title: pillar.title,
+        summary: pillar.summary,
+        icon: pillar.icon,
+        skills: pillar.badges,
+      })),
     },
     contact: {
       heading: 'Contato',
@@ -357,7 +399,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       { id: 'hero', label: 'hero', index: '01' },
       { id: 'projects', label: 'projects', index: '02' },
       { id: 'about', label: 'about', index: '03' },
-      { id: 'skills', label: 'skills', index: '04' },
+      { id: 'skills', label: 'pillars', index: '04' },
       { id: 'contact', label: 'contact', index: '05' },
     ],
     hero: {
@@ -395,6 +437,40 @@ export const COPY: Record<Lang, SiteCopy> = {
         'Clients and companies remain anonymized. The results, scale, and architecture below come from the recorded delivery history.',
       ledgerLabel: 'EVIDENCE LEDGER / 2026',
       cta: { label: 'View execution proof', href: '/en/feitos' },
+      fsiSpotlight: {
+        badge: 'TIER-1 REGULATED FSI · VALUE ARCHITECTURE',
+        title: 'An operating model turning probabilistic AI into governed velocity and compounding FSI value.',
+        thesis:
+          'Inside Tier-1 financial institutions, value never comes from isolated model demos — it compounds when data-graph integrity, deterministic risk/pricing envelopes, and specialized agents share one verifiable audit ledger.',
+        portraitAlt: 'Cinematic executive portrait of Paulo Pierrondi',
+        roleTag: 'PAULO PIERRONDI · TIER-1 FSI & AI SYSTEMS',
+        pillars: [
+          {
+            stage: '01 · Graph Foundation',
+            metric: '61K+ FSDM nodes',
+            detail: 'Declarative conformance at ≥ 0.95 confidence, 0 orphan accounts, and 24h snapshot rollback.',
+          },
+          {
+            stage: '02 · Risk & Deal Bounds',
+            metric: '4h → <90s',
+            detail: 'IRM/SoD risk contracts + deterministic margin/FX financial solvers replacing fragile spreadsheets.',
+          },
+          {
+            stage: '03 · Agentic Velocity',
+            metric: '90-day FSO',
+            detail: '10 specialist dispute/claims agents with 40–55% faster build cycles and ≥ 85% ATF coverage.',
+          },
+          {
+            stage: '04 · Economic Expansion',
+            metric: '60–85% cost cut',
+            detail: 'Byte-stable prefix caching + 100% auditable execution ledger driving multi-year expansion.',
+          },
+        ],
+        deepDiveLabel: 'Inspect FSI Value Matrix below',
+        deepDiveHref: '#about',
+        dossierLabel: 'Open FSI Dossier & Live Solvers',
+        dossierHref: '/en/paulo#fsi-value',
+      },
     },
     projects: {
       heading: 'Selected projects',
@@ -600,76 +676,83 @@ export const COPY: Record<Lang, SiteCopy> = {
       ],
     },
     about: {
-      heading: 'About',
+      eyebrow: 'REGULATED TIER-1 FINANCIAL SERVICES (FSI) · VALUE ARCHITECTURE',
+      heading: 'About & FSI Value',
       bio: [
-        'I am from Rio, lived for years in Dublin, and operate globally from Brazil across regulated Financial Services. I work where probabilistic AI meets high-stakes operations — turning model capability into deterministic, auditable software.',
-        'At ServiceNow, focused on Tier-1 financial institutions, I design the AI operating model and architecture that puts autonomous agents into governed workflows: context verification, typed decision routing, evaluation harnesses, cost compression, and evidence trails.',
-        'Hands-on software engineer by craft (Python, TypeScript, Swift, PostgreSQL): I build multi-agent control planes, open-source Apple-notarized macOS local-AI runtimes (Deixa), declarative financial data validators, and 20+ shipped App Store applications.',
+        'Born in Rio, shaped over years in Dublin, and operating globally across **Tier-1 Regulated Financial Services**. I work where probabilistic AI meets institutional risk committees, multi-year commercial structuring, and mission-critical banking execution.',
+        'At **ServiceNow**, focused on major financial institutions, I lead the full chain **operating model → adoption velocity → measurable value expansion**: FSDM/CSDM graph conformance, IRM policy envelopes, typed agent routing, and multi-year commercial value structuring.',
+        'Unlike slide-only executives, **I write and ship the production software behind the strategy** in Python, TypeScript, and Swift — delivering deterministic financial solvers, 61K-node graph validators, Apple-notarized local-AI runtimes (Deixa, 484 CI assertions), 80 public systems, and 20 independent App Store applications.',
       ],
+      fsiMatrixHeading: 'Tier-1 FSI Value Chain // Operating Model → Velocity → Expansion',
+      fsiValueStages: [
+        {
+          index: '01',
+          phase: 'OPERATING MODEL',
+          title: '61K-node FSDM / CSDM graph integrity prior to autonomy',
+          metric: '61K+ nodes · p ≥ 0.95',
+          mechanism:
+            'Declarative Python/FastAPI engine eliminates orphan accounts and structural drift with 24h reversible snapshots before any agent mutates state.',
+        },
+        {
+          index: '02',
+          phase: 'RISK & PRICING BOUNDS',
+          title: 'Deterministic IRM controls & financial constraint solvers',
+          metric: '4h Excel → <90s code',
+          mechanism:
+            'Programmatic margin floor, FX corridor, and approval-tier reconciliation paired with JEV posterior confidence bands (0.85 / 0.60) and zero blind automation.',
+        },
+        {
+          index: '03',
+          phase: 'ADOPTION VELOCITY',
+          title: 'Build-time vs. Runtime lane split for 90-day FSO lighthouses',
+          metric: '40–55% faster build',
+          mechanism:
+            'Coding agents author deterministic FSDM mappings, IRM rules, and ATF suites (≥ 85% coverage) while 10 runtime agents govern card/ACH disputes and claims.',
+        },
+        {
+          index: '04',
+          phase: 'VALUE EXPANSION',
+          title: 'Inference unit-economics & evidence-backed platform scale',
+          metric: '60–85% LLM cost cut',
+          mechanism:
+            'Byte-stable prefix caching, local/frontier hybrid routing, and immutable audit trails convert governed adoption velocity into multi-year institutional value.',
+        },
+      ],
+      portraitHud: {
+        alt: 'Cinematic executive portrait of Paulo Pierrondi',
+        topTag: 'TIER-1 FSI · ARCHITECTURE & CODE',
+        focalTag: 'FSDM 61K // p ≥ 0.95',
+        railLabel: 'OPERATING MODEL · VELOCITY · EXPANSION',
+        statusLabel: 'PAULO PIERRONDI // FSI & AI SYSTEMS',
+        statusStrong: 'Institutional FSI domain intuition + deterministic systems code',
+        metrics: [
+          { label: 'FSI Graph', value: '61K+ nodes' },
+          { label: 'Deal Solver', value: '<90s run' },
+          { label: 'LLM Cache', value: '-60–85%' },
+        ],
+        actionLabel: 'Open FSI Dossier & Live Solvers',
+        actionHref: '/en/paulo#fsi-value',
+      },
       stats: [
-        { value: 'FSI', label: 'focus on regulated financial services' },
-        { value: '60+', label: 'agents registered in Agent Hub' },
-        { value: '21', label: 'apps published on the App Store' },
-        { value: '5', label: 'operating-model stages' },
+        { value: '61K+', label: 'regulated FSI graph entities validated (p ≥ 0.95)' },
+        { value: '60+', label: 'agents governed under SHA-256 context gates' },
+        { value: '90d', label: 'regulated FSO + IRM lighthouse delivery window' },
+        { value: '20', label: 'independent apps published on the App Store (22 records)' },
       ],
       testimonials: [],
     },
     skills: {
-      heading: 'Stack',
+      heading: '4 Pillars: Strategy, Delivery, Tech & Commercial',
       intro:
-        'The same discipline operates enterprise accounts and builds products: AI architecture, full-stack engineering, platform automation, and executive leadership.',
-      categories: [
-        {
-          title: 'AI & Agents',
-          icon: 'BrainCircuit',
-          skills: [
-            { name: 'Multi-agent orchestration', note: 'registry · handoffs' },
-            { name: 'LLMOps' },
-            { name: 'RAG' },
-            { name: 'MCP / A2A' },
-            { name: 'Claude · GPT · Gemini' },
-            { name: 'Eval harnesses' },
-            { name: 'Human gates' },
-          ],
-        },
-        {
-          title: 'Full-stack Engineering',
-          icon: 'Terminal',
-          skills: [
-            { name: 'TypeScript' },
-            { name: 'Next.js / React' },
-            { name: 'Node' },
-            { name: 'Python' },
-            { name: 'Swift / iOS' },
-            { name: 'PostgreSQL' },
-            { name: 'FastAPI' },
-          ],
-        },
-        {
-          title: 'Automation & Platforms',
-          icon: 'Workflow',
-          skills: [
-            { name: 'ServiceNow' },
-            { name: 'Fluent SDK' },
-            { name: 'Action Fabric' },
-            { name: 'CI/CD' },
-            { name: 'n8n-style pipelines' },
-            { name: 'Observability' },
-          ],
-        },
-        {
-          title: 'Enterprise & Leadership',
-          icon: 'Landmark',
-          skills: [
-            { name: 'Account direction' },
-            { name: 'AI operating models' },
-            { name: 'Governance' },
-            { name: 'FSI' },
-            { name: 'CSDM / CMDB' },
-            { name: 'Value architecture' },
-          ],
-        },
-      ],
+        'Four disciplines rarely united in one operator: I set executive operating-model strategy, structure multi-year commercial architectures, write deterministic systems code, and ship production software at scale.',
+      categories: FOUR_PILLARS.en.map((pillar) => ({
+        kicker: `${pillar.index} // ${pillar.kicker}`,
+        kpiBadge: pillar.kpiBadge,
+        title: pillar.title,
+        summary: pillar.summary,
+        icon: pillar.icon,
+        skills: pillar.badges,
+      })),
     },
     contact: {
       heading: 'Contact',

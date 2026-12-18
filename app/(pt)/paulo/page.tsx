@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Paulo Pierrondi - AI Operating Systems for enterprise execution',
+    title: 'Paulo Pierrondi — Dossiê Executivo: Estratégia, IA & Sistemas FSI',
     description:
-      'A bilingual executive portfolio on ServiceNow, LLM inference, agent governance and product execution.',
+      'Estratégia executiva, arquitetura comercial Tier-1 FSI, engenharia determinística de IA (Agent Hub + JEV + Deixa) e 80 sistemas em produção.',
     url: '/paulo',
     siteName: 'pierrondi.dev',
     type: 'profile',
@@ -40,19 +40,19 @@ export const metadata: Metadata = {
     alternateLocale: ['en_US'],
     images: [
       {
-        url: '/assets/paulo-pierrondi-executive-neural.jpg',
-        width: 900,
-        height: 900,
-        alt: 'Paulo Pierrondi',
+        url: '/assets/paulo-pierrondi-cinematic-fsi.jpg',
+        width: 960,
+        height: 1200,
+        alt: 'Paulo Pierrondi — Estratégia Executiva, Sistemas de IA & Arquitetura FSI',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Paulo Pierrondi - AI, ServiceNow and Agent OS',
+    title: 'Paulo Pierrondi — Estratégia, Sistemas de IA & Arquitetura FSI',
     description:
-      'Executive portfolio on ServiceNow, governed AI, LLM inference and agent operating systems.',
-    images: ['/assets/paulo-pierrondi-executive-neural.jpg'],
+      'Dossiê executivo: modelo operacional FSI, visão comercial, sistemas determinísticos de IA e entrega real em produção.',
+    images: ['/assets/paulo-pierrondi-cinematic-fsi.jpg'],
   },
 }
 
@@ -63,17 +63,15 @@ const personSchema = {
   name: 'Paulo Pierrondi',
   // Keep entity url on the homepage so /paulo does not fork the official brand URL.
   url: SITE_URL,
-  image: `${SITE_URL}/assets/paulo-pierrondi-executive-neural.jpg`,
-  jobTitle: 'Technical Account Executive, AI Operator and Agent OS Builder',
+  image: `${SITE_URL}/assets/paulo-pierrondi-cinematic-fsi.jpg`,
+  jobTitle: 'Technical Account Executive',
   knowsAbout: [
-    'ServiceNow',
-    'Enterprise AI governance',
-    'LLM inference',
-    'LLM training and evaluation',
-    'Agent operating systems',
-    'CSDM',
-    'Now Assist',
-    'Product execution',
+    'AI Operating Models and Enterprise Strategy',
+    'Commercial and Value Architecture in Tier-1 FSI',
+    'ServiceNow Architecture, CSDM, CMDB, FSDM and IRM',
+    'Deterministic AI Decision Systems and AgentOps',
+    'LLM Inference and Cost Engineering',
+    'Full-Stack and Native Software Delivery (Python, TypeScript, Swift)',
   ],
   sameAs: [...OFFICIAL_SAME_AS],
 }

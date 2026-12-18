@@ -29,10 +29,10 @@ export default function AtuacaoEnPage() {
   return (
     <>
       <PageHeader
-        eyebrow="WORK"
+        eyebrow="WORK · 4 PILLARS"
         title={<>Where I <span className="text-primary">create value.</span></>}
-        lead="Four pillars for taking enterprise AI from intent to governed execution — no pricing, no packages, no agency speak."
-        chips={['AI Operating Model', 'ServiceNow', 'AgentOps', 'Strategy']}
+        lead="Four integrated pillars — Executive Strategy, Production Delivery, Deterministic Tech Vision, and Commercial Value Architecture — from thesis to governed execution."
+        chips={['01 · Strategy', '02 · Delivery', '03 · Tech Vision', '04 · Commercial Vision']}
       />
       <AtuacaoContent lang="en" />
     </>

@@ -7,7 +7,7 @@ import { buildEngajamentoSchema } from '@/app/engajamento/engajamento-copy'
 export const metadata: Metadata = {
   title: 'Fractional AI Automation Officer',
   description:
-    'Ongoing engagement for mid-market and ops teams that need production automations: baseline, system, metric, and handoff — measurable outcomes, not loose hours.',
+    'Ongoing engagement for mid-market and ops teams that need production automations: baseline, system, metric, and handoff with bounded scope and evidence.',
   alternates: {
     canonical: '/en/engajamento',
     languages: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Fractional AI Automation Officer | pierrondi.dev',
     description:
-      'Production automations with baseline, system, metric, and handoff — not loose hours, and no published sprint offer.',
+      'Production automations with baseline, system, metric, and handoff — bounded scope, evidence, and no published sprint offer.',
     url: '/en/engajamento',
     siteName: 'pierrondi.dev',
     type: 'website',
@@ -42,7 +42,7 @@ export default function EngajamentoEnPage() {
       <PageHeader
         eyebrow="ENGAGEMENT"
         title={<>Fractional AI Automation <span className="text-primary">Officer</span></>}
-        lead="Ongoing engagement to put automations into production: outcomes and metrics, not loose hours. Baseline → system → metric → handoff."
+        lead="Ongoing engagement to put automations into production with bounded scope and measurable outcomes. Baseline → system → metric → handoff."
         chips={['AI Operating Model', 'AgentOps', 'Evidence trails', 'Handoff']}
       />
       <EngajamentoContent lang="en" />

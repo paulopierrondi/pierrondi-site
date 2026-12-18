@@ -31,8 +31,8 @@ export default function ContatoEnPage() {
       <PageHeader
         eyebrow="CONTACT"
         title={<>Let&apos;s <span className="text-primary">start a good conversation.</span></>}
-        lead="WhatsApp for a direct start, email for detailed context, and LinkedIn for a professional connection. No sales agenda — a good conversation is always welcome."
-        chips={['Direct WhatsApp', 'Email for context', 'Technical + executive']}
+        lead="Email (paulo@pierrondi.dev) for architectural context and executive discussions, LinkedIn for global connection, and GitHub for public code."
+        chips={['paulo@pierrondi.dev', 'Global LinkedIn', 'Technical + executive']}
       />
       <ContatoPageContent lang="en" />
     </>

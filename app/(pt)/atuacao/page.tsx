@@ -29,10 +29,10 @@ export default function AtuacaoPage() {
   return (
     <>
       <PageHeader
-        eyebrow="ATUAÇÃO"
+        eyebrow="ATUAÇÃO · 4 PILARES"
         title={<>Onde eu <span className="text-primary">gero valor.</span></>}
-        lead="Quatro pilares de atuação para levar IA enterprise de intenção a execução governada — sem preços, sem pacotes, sem linguagem de agência."
-        chips={['AI Operating Model', 'ServiceNow', 'AgentOps', 'Estratégia']}
+        lead="Quatro pilares integrados — Estratégia Executiva, Entrega em Produção, Visão Tech Determinística e Visão Comercial — da tese à execução governada."
+        chips={['01 · Estratégia', '02 · Entrega', '03 · Visão Tech', '04 · Visão Comercial']}
       />
       <AtuacaoContent lang="pt" />
     </>

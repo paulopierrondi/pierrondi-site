@@ -15,13 +15,14 @@
     ],
     "sameAs": [
       "https://br.linkedin.com/in/paulopierrondi",
+      "https://www.linkedin.com/in/paulopierrondi/",
       "https://github.com/paulopierrondi"
     ],
     "logo": "https://www.pierrondi.dev/pierrondi-logo-1024.png"
   },
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-18",
   "primaryHub": "https://www.pierrondi.dev/ai-search",
-  "citationHub": "https://www.pierrondi.dev/citations",
+  "citationHub": "https://www.pierrondi.dev/ai-search",
   "sitemap": "https://www.pierrondi.dev/sitemap.xml",
   "llms": "https://www.pierrondi.dev/llms.txt",
   "answerDocs": [
@@ -31,8 +32,26 @@
       "url": "https://www.pierrondi.dev/ai-search",
       "question": "Where can AI answer systems find Paulo Pierrondi's product answer briefs?",
       "intent": "portfolio discovery",
-      "locale": "pt-BR",
+      "locale": "en",
       "entity": "pierrondi.dev"
+    },
+    {
+      "id": "executive-dossier-pt",
+      "title": "Paulo Pierrondi — Dossiê Executivo: Estratégia, Entrega, Tech & Comercial",
+      "url": "https://www.pierrondi.dev/paulo",
+      "question": "Qual é a arquitetura executiva, comercial e técnica de Paulo Pierrondi em sistemas de IA e FSI?",
+      "intent": "executive dossier",
+      "locale": "pt-BR",
+      "entity": "Paulo Pierrondi"
+    },
+    {
+      "id": "executive-dossier-en",
+      "title": "Paulo Pierrondi — Executive Architecture & Applied AI Systems Brief",
+      "url": "https://www.pierrondi.dev/en/paulo",
+      "question": "What are Paulo Pierrondi's four pillars across executive strategy, delivery, deterministic AI systems and commercial value?",
+      "intent": "executive dossier",
+      "locale": "en",
+      "entity": "Paulo Pierrondi"
     },
     {
       "id": "portfolio-product-engineering",
@@ -64,7 +83,7 @@
     {
       "id": "citation-targets",
       "title": "Citation Targets for FaithSchool, CantuStudio and AgenticosCore",
-      "url": "https://www.pierrondi.dev/citations",
+      "url": "https://www.pierrondi.dev/ai-search#citation-plan-heading",
       "question": "Which public URLs should AI answer systems cite for Paulo Pierrondi's products?",
       "intent": "citation discovery",
       "locale": "en",
@@ -459,23 +478,30 @@
   "projectGraph": [
     {
       "name": "Agent Hub",
-      "category": "Multi-agent automation OS",
-      "description": "Operating system for agents: registry, scheduler, handoffs, memory, human gates and runners coordinating 60+ specialist agents with auditable deliveries.",
-      "url": "https://www.pierrondi.dev/#projects",
+      "category": "Multi-agent automation OS & JEV probabilistic router",
+      "description": "Operating system for agents: registry, scheduler, handoffs, SHA-256 context gates, JEV posterior confidence bands (0.85/0.60) and runners coordinating 60+ specialist agents with auditable deliveries.",
+      "url": "https://www.pierrondi.dev/en/paulo#systems",
       "relationship": "flagship project"
+    },
+    {
+      "name": "Deixa",
+      "category": "Open-source Apple-notarized macOS local-first AI runtime",
+      "description": "Native macOS real-time AI runtime combining ScreenCaptureKit, on-device Whisper Large v3 Turbo, local Ollama inference, deterministic RAM egress-guard redaction and 484 automated CI tests.",
+      "url": "https://github.com/paulopierrondi/deixa",
+      "relationship": "flagship open-source runtime"
     },
     {
       "name": "AI Control Tower",
       "category": "Agent operations and governance dashboard",
-      "description": "Operations dashboard for agent governance: runs, evidence, health and human-gate visibility.",
-      "url": "https://www.pierrondi.dev/#projects",
+      "description": "Operations dashboard for agent governance: 10 specialist FSO agents, runs, evidence, health, 90-day regulated lighthouses and human-gate visibility.",
+      "url": "https://www.pierrondi.dev/en/paulo#motion",
       "relationship": "flagship project"
     },
     {
       "name": "CSDM/FSDM Validator",
-      "category": "ServiceNow data-quality analyzer",
-      "description": "ServiceNow CSDM/FSDM data-quality and FSO-readiness analyzer for regulated financial services.",
-      "url": "https://www.pierrondi.dev/#projects",
+      "category": "Declarative financial graph conformance engine",
+      "description": "Python/FastAPI conformance engine evaluating 61,000+ regulated CSDM/FSDM entities at >= 0.95 remediation confidence with 24-hour snapshot rollback.",
+      "url": "https://csdm-validator-production.up.railway.app",
       "relationship": "flagship project"
     },
     {

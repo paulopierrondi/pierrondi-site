@@ -24,7 +24,7 @@ const ENGAGE: Record<Lang, EngageCopy> = {
   pt: {
     eyebrow: 'COMO ENGAJAR',
     heading: 'Fractional AI Automation Officer',
-    lead: 'Engajamento contínuo para resultado mensurável. A cadeia pública é baseline → métrica → handoff — o sistema que o time opera depois, não horas soltas.',
+    lead: 'Engajamento contínuo para resultado mensurável. A cadeia pública é baseline → métrica → handoff — o sistema auditável que o time opera depois.',
     chain: 'baseline → métrica → handoff',
     steps: [
       { k: '01', t: 'Baseline', d: 'O trabalho de hoje, as restrições e o que já existe.' },
@@ -39,7 +39,7 @@ const ENGAGE: Record<Lang, EngageCopy> = {
   en: {
     eyebrow: 'HOW TO ENGAGE',
     heading: 'Fractional AI Automation Officer',
-    lead: 'An ongoing engagement for a measurable outcome. The public chain is baseline → metric → handoff — the system the team operates afterwards, not loose hours.',
+    lead: 'An ongoing engagement for a measurable outcome. The public chain is baseline → metric → handoff — the auditable system the team operates afterwards.',
     chain: 'baseline → metric → handoff',
     steps: [
       { k: '01', t: 'Baseline', d: "Today's work, the constraints, and what already exists." },

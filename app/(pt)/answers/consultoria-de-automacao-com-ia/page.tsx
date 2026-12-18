@@ -130,70 +130,72 @@ export default function ConsultoriaDeAutomacaoComIaAnswerPage() {
             'Escopo de uma fatia, critério de aceite escrito antes, dono depois do handoff e governança com gates humanos. Sem esses quatro, o contrato descreve presença. Esta página não publica preço, cliente, depoimento ou taxa. A prova pública continua em [feitos](/feitos).',
         },
       ]}
-      internalLinks={[
-        {
-          href: '/engajamento',
-          label: 'Página de engajamento',
-          description: 'Próximo passo: a oferta contínua com baseline, sistema, métrica e handoff.',
-        },
-        {
-          href: '/answers/automacao-com-ia-preco-fixo',
-          label: 'Automação com IA com preço fixo',
-          description: 'Quando a mesma consultoria cabe num escopo fechado, sem valor publicado.',
-        },
-        {
-          href: '/answers/fractional-vs-consultoria-vs-agencia',
-          label: 'Fractional, consultoria, agência ou interno?',
-          description: 'Quatro vias no mesmo eixo, sem preço e sem cliente.',
-        },
-        {
-          href: '/feitos/plataformas-automacao-ia',
-          label: 'Plataformas para automação e execução com IA',
-          description: 'Feito público: registry, gates, scheduler e handoff numa esteira.',
-        },
-        {
-          href: '/blog/automacao-com-n8n-brasil',
-          label: 'Automação com n8n no Brasil',
-          description: 'Arquitetura, evidência e human gates para workflow em produção.',
-        },
-        {
-          href: '/ai-search',
-          label: 'Hub de respostas',
-          description: 'Índice dos briefs. A rota /answers redireciona para esta página.',
-        },
-        {
-          href: '/atuacao',
-          label: 'Atuação',
-          description: 'Pilares: AI Operating Model, ServiceNow, AgentOps e estratégia.',
-        },
-        {
-          href: '/answers/o-que-e-fractional-ai-automation-officer',
-          label: 'O que é Fractional AI Automation Officer?',
-          description: 'Definição citável da oferta. Resultado e evidência, não horas soltas.',
-        },
-        {
-          href: '/answers/como-medir-resultado-de-ia-operacional',
-          label: 'Como medir resultado de IA operacional',
-          description: 'Baseline, métrica e evidência AgentOps, sem número inventado.',
-        },
-        {
-          href: '/answers/o-que-e-agentops',
-          label: 'O que é AgentOps?',
-          description: 'Registry, gates humanos e execução com trilha de evidência.',
-        },
-        {
-          href: '/feitos',
-          label: 'Feitos',
-          description: 'Prova pública já publicada. Sem métrica nova nesta resposta.',
-        },
-        {
-          href: '/contato',
-          label: 'Contato / WhatsApp',
-          description: 'Trazer um fluxo e receber escopo e critério de aceite.',
-        },
-      ]}
+      internalLinks={INTERNAL_LINKS}
       datePublished="2026-11-16"
       dateModified="2026-12-07"
     />
   )
 }
+
+const INTERNAL_LINKS = [
+  {
+    href: '/engajamento',
+    label: 'Página de engajamento',
+    description: 'Próximo passo: a oferta contínua com baseline, sistema, métrica e handoff.',
+  },
+  {
+    href: '/answers/automacao-com-ia-preco-fixo',
+    label: 'Automação com IA com preço fixo',
+    description: 'Quando a mesma consultoria cabe num escopo fechado, sem valor publicado.',
+  },
+  {
+    href: '/answers/fractional-vs-consultoria-vs-agencia',
+    label: 'Fractional, consultoria, agência ou interno?',
+    description: 'Quatro vias no mesmo eixo, sem preço e sem cliente.',
+  },
+  {
+    href: '/feitos/plataformas-automacao-ia',
+    label: 'Plataformas para automação e execução com IA',
+    description: 'Feito público: registry, gates, scheduler e handoff numa esteira.',
+  },
+  {
+    href: '/blog/automacao-com-n8n-brasil',
+    label: 'Automação com n8n no Brasil',
+    description: 'Arquitetura, evidência e human gates para workflow em produção.',
+  },
+  {
+    href: '/ai-search',
+    label: 'Hub de respostas',
+    description: 'Índice dos briefs. A rota /answers redireciona para esta página.',
+  },
+  {
+    href: '/atuacao',
+    label: 'Atuação',
+    description: 'Pilares: AI Operating Model, ServiceNow, AgentOps e estratégia.',
+  },
+  {
+    href: '/answers/o-que-e-fractional-ai-automation-officer',
+    label: 'O que é Fractional AI Automation Officer?',
+    description: 'Definição citável da oferta: resultado mensurável, handoff e evidência auditável.',
+  },
+  {
+    href: '/answers/como-medir-resultado-de-ia-operacional',
+    label: 'Como medir resultado de IA operacional',
+    description: 'Baseline, métrica e evidência AgentOps, sem número inventado.',
+  },
+  {
+    href: '/answers/o-que-e-agentops',
+    label: 'O que é AgentOps?',
+    description: 'Registry, gates humanos e execução com trilha de evidência.',
+  },
+  {
+    href: '/feitos',
+    label: 'Feitos',
+    description: 'Prova pública já publicada. Sem métrica nova nesta resposta.',
+  },
+  {
+    href: '/contato',
+    label: 'Contato / WhatsApp',
+    description: 'Trazer um fluxo e receber escopo e critério de aceite.',
+  },
+]

@@ -171,10 +171,11 @@ test('public training copy never leaks private commercial claims', () => {
 test('training copy mirrors the home measurable-outcomes claim', () => {
   assert.match(TREINAMENTOS_COPY.pt.header.lead, /CSDM, CMDB e Service Graph/)
   assert.match(TREINAMENTOS_COPY.pt.header.lead, /sob medida/)
-  assert.match(TREINAMENTOS_COPY.pt.header.lead, /automações mensuráveis, não horas soltas/)
+  assert.match(TREINAMENTOS_COPY.pt.header.lead, /automações mensuráveis com evidência auditável/)
   assert.match(TREINAMENTOS_COPY.en.header.lead, /CSDM, CMDB and Service Graph/)
   assert.match(TREINAMENTOS_COPY.en.header.lead, /team-specific/)
-  assert.match(TREINAMENTOS_COPY.en.header.lead, /measurable outcomes and automations, not loose hours/)
+  assert.match(TREINAMENTOS_COPY.en.header.lead, /measurable outcomes and automations with auditable evidence/)
+  assert.doesNotMatch(JSON.stringify(TREINAMENTOS_COPY), /horas soltas|not loose hours/i)
   assert.match(TREINAMENTOS_COPY.pt.final.p, /resultado mensurável/)
   assert.match(TREINAMENTOS_COPY.en.final.p, /measurable outcome/)
 })

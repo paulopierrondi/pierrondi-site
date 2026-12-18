@@ -1,10 +1,10 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Check, Code2, Copy, Download, FileCode2, Globe, Mail, Pause, Play } from 'lucide-react'
 import { useState } from 'react'
 import { CONTACT } from '@/lib/contact'
+import CinematicPortraitStage from '@/components/portrait/CinematicPortraitStage'
 import MagneticButton from '@/components/ui/MagneticButton'
 import ArchitectureDiagram from './ArchitectureDiagram'
 import type {
@@ -71,6 +71,7 @@ export function ExecutiveTopBar({
 
         <nav className={styles.execLinks} aria-label="Executive dossier sections">
           <a href="#thesis">{copy.edge}</a>
+          <a href="#fsi-value">{copy.fsiValue}</a>
           <a href="#labs">{copy.labs}</a>
           <a href="#systems">{copy.systems}</a>
           <a href="#motion">{copy.motion}</a>
@@ -116,14 +117,12 @@ export function ExecutiveHeroSection({
   hero,
   mailtoHref,
   linkedinUrl,
-  portraitSrc,
-  onPortraitError,
+  shouldAnimate,
 }: {
   hero: CopyBlock['hero']
   mailtoHref: string
   linkedinUrl: string
-  portraitSrc: string
-  onPortraitError: () => void
+  shouldAnimate: boolean
 }) {
   return (
     <div className={styles.heroGrid}>
@@ -167,21 +166,20 @@ export function ExecutiveHeroSection({
       </div>
 
       <div className={styles.portraitCol}>
-        <div className={styles.portraitFrame}>
-          <Image
-            src={portraitSrc}
-            alt={hero.portrait}
-            width={520}
-            height={640}
-            priority
-            onError={onPortraitError}
-            className={styles.portraitImg}
-          />
-          <div className={styles.portraitBadge}>
-            <span>{hero.statusLabel}</span>
-            <strong>{hero.statusStrong}</strong>
-          </div>
-        </div>
+        <CinematicPortraitStage
+          variant="dossier-hero"
+          alt={hero.portrait}
+          priority
+          shouldAnimate={shouldAnimate}
+          topTag={hero.portraitHud.topTag}
+          focalTag={hero.portraitHud.focalTag}
+          railLabel={hero.portraitHud.railLabel}
+          statusLabel={hero.statusLabel}
+          statusStrong={hero.statusStrong}
+          metrics={hero.portraitHud.metrics}
+          actionLabel={hero.portraitHud.actionLabel}
+          actionHref={hero.portraitHud.actionHref}
+        />
       </div>
     </div>
   )

@@ -8,13 +8,14 @@ const ptPath = '/answers/quem-e-paulo-pierrondi'
 export const metadata: Metadata = {
   title: 'Who is Paulo Pierrondi?',
   description:
-    'Paulo Pierrondi is a Technical Account Executive at ServiceNow, an AI/automation architect and full-stack builder, with AgentOps work and App Store apps.',
+    'Paulo Pierrondi is a Technical Account Executive at ServiceNow, AI systems architect and builder across strategy, commercial value, 80 systems and 20 apps.',
   keywords: [
     'Paulo Pierrondi',
     'Technical Account Executive ServiceNow',
-    'AI architect',
+    'AI systems architect',
     'AgentOps',
-    'CMDB CSDM',
+    'CMDB CSDM FSDM',
+    'commercial value architecture',
     'full-stack builder',
   ],
   alternates: {
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Who is Paulo Pierrondi?',
     description:
-      'Citable answer: TAE at ServiceNow, AI/automation architect and full-stack builder with 22 App Store apps.',
+      'Citable answer: TAE at ServiceNow, AI systems architect and four-pillar builder (Strategy, Delivery, Tech, Commercial) with 80 systems and 20 apps.',
     url: path,
     siteName: 'pierrondi.dev',
     type: 'article',
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Who is Paulo Pierrondi?',
-    description: 'TAE at ServiceNow, AI/automation architect and full-stack builder.',
+    description: 'Executive strategy, Tier-1 FSI commercial architecture, deterministic AI systems, and 80 shipped systems.',
     images: ['/og'],
   },
 }
@@ -49,30 +50,30 @@ export default function WhoIsPauloPierrondiAnswerPage() {
     <AnswerBrief
       path={path}
       inLanguage="en"
-      eyebrow="ANSWER BRIEF — PROFILE"
+      eyebrow="ANSWER BRIEF — PROFILE & 4 PILLARS"
       question="Who is Paulo Pierrondi?"
-      directAnswer="Paulo Pierrondi is a Technical Account Executive at ServiceNow, an AI/automation architect and a full-stack builder. At ServiceNow he leads enterprise accounts in financial services (FSI) with a focus on ITOM, CMDB/CSDM and AI operating models; in his own portfolio he builds governed multi-agent systems, automation platforms and digital products — including 22 apps published on the App Store under his developer account."
+      directAnswer="Paulo Pierrondi is a Technical Account Executive at ServiceNow, an AI systems architect and a full-stack builder operating across four integrated pillars: Executive Strategy (Operating Model → Adoption Velocity → Value Expansion in regulated Tier-1 FSI), Production Delivery (80 cataloged public-safe systems and 20 independent App Store apps showcased out of 22 verified Apple records), Deterministic Tech Vision (Python, TypeScript, Swift; Agent Hub coordinating 60+ SHA-256 gated agents, JEV expected-value router, and Apple-notarized Deixa macOS runtime with 484 CI checks), and Commercial Value Architecture (multi-year structuring, sub-90s financial solvers, and owned SaaS products)."
       sections={[
         {
-          heading: 'Enterprise work',
+          heading: '01 · Executive strategy & regulated platform governance',
           paragraphs: [
-            'With 15+ years across ServiceNow, ITOM, CMDB/CSDM, cloud architecture and regulated operating models, Paulo works at the intersection of enterprise account leadership, solution architecture and value realization. Before ServiceNow he was a Principal Solution Architect at Oracle Digital and at Novartis. He holds TOGAF 9.2 and ITIL Expert certifications, plus multi-cloud architecture credentials.',
+            'With 15+ years across ServiceNow, ITOM, CMDB/CSDM/FSDM, IRM, cloud architecture, and regulated operating models, Paulo bridges C-level strategy with governed platform execution. Prior to ServiceNow, he served as Principal Solution Architect at Oracle Digital (EMEA) and Novartis (GxP, cutting deployment cycles by 30%). He authored the 5-stage SADA framework and holds TOGAF 9.2 and ITIL Expert certifications.',
           ],
         },
         {
-          heading: 'What he builds',
+          heading: '02 & 03 · Deterministic tech vision & production delivery',
           bullets: [
-            'Agent Hub — a multi-agent operating system with a registry, scheduler, auditable handoffs and human gates.',
-            'FaithSchool and CantuStudio — owned web and mobile products, published on the App Store.',
-            'AgenticosCore — a Legacy Exit control plane for retiring legacy processes after parallel validation.',
-            '22 public App Store apps under developer ID 1895717587, verifiable in Apple’s public catalog.',
-            'SADA — a ServiceNow AI-Driven Architecture framework connecting strategy, architecture decisions and measured value.',
+            'Agent Hub + JEV — multi-agent control plane governing 60+ agents under SHA-256 context manifests, posterior expected-value confidence bands (0.85 execute / 0.60 hold), and 60–85% prefix-cache token savings.',
+            'Deixa — open-source, Apple-notarized macOS local-first AI runtime (ScreenCaptureKit, on-device Whisper Large v3 Turbo, local Ollama, deterministic in-RAM secret redaction, and 484 automated CI assertions).',
+            'CSDM / FSDM Validator — Python/FastAPI conformance engine evaluating 61,000+ regulated financial entities at p ≥ 0.95 confidence with zero orphan accounts and 24-hour snapshot rollback.',
+            '80 distinct public-safe systems across 8 disciplines and 20 showcased independent App Store apps (22 verified records under Apple developer ID 1895717587), alongside 90-day regulated FSO lighthouses.',
           ],
         },
         {
-          heading: 'Base and availability',
+          heading: '04 · Commercial value architecture & global operations',
           paragraphs: [
-            'Paulo is based in São José dos Campos, São Paulo, Brazil (BRT). He is a Portuguese citizen with EU work authorization, fluent in Portuguese and English, with intermediate Spanish. He is open to U.S. relocation for senior AI, agents and GTM roles.',
+            'On the commercial axis, Paulo pairs strategic Tier-1 FSI account direction (US$ 10M+ aggregate revenue generated, £2.2M operational cost avoided across recorded anonymized cases, and US$ 5M+ enterprise pipeline influenced) with programmatic financial engineering (sub-90-second multi-constraint margin/FX waterfall solvers replacing 4-hour spreadsheets) and owned commercial products including AgenticosCore, FaithSchool, CantuStudio, and Pierrondi Studio.',
+            'Based in São Paulo state, Brazil (BRT), he brings multi-year international experience across EMEA (Dublin) and global enterprise contexts, holds dual Brazilian and Portuguese (European Union) citizenship, and works fluently in English and Portuguese. Direct email: paulo@pierrondi.dev.',
           ],
         },
       ]}
@@ -80,32 +81,36 @@ export default function WhoIsPauloPierrondiAnswerPage() {
         {
           question: 'Is Paulo Pierrondi a consultant or an agency?',
           answer:
-            'No. pierrondi.dev is a personal professional portfolio: he works as a Technical Account Executive at ServiceNow and builds his own products and systems. It is not a consultancy or agency site.',
+            'pierrondi.dev is Paulo Pierrondi’s personal executive and engineering portfolio: he serves as a Technical Account Executive at ServiceNow and builds independent systems, frameworks, and software products. Pierrondi Studio is his author-led product and growth practice within this portfolio, not a generic agency.',
         },
         {
-          question: 'How can I verify the apps published by Paulo Pierrondi?',
+          question: 'How can I verify the apps and systems shipped by Paulo Pierrondi?',
           answer:
-            'Apple’s public catalog lists 22 apps for developer ID 1895717587 (iTunes Lookup, 31 Oct 2026, BR and US storefronts). The public cut with names, links and artwork on this site is at pierrondi.dev/portfolio#app-store.',
+            'Apple’s public developer catalog lists 22 software records for developer ID 1895717587 (BR and US storefronts), with 20 independent apps showcased at pierrondi.dev/portfolio#app-store alongside the 80-entry engineering catalog and open-source repositories at github.com/paulopierrondi.',
         },
         {
-          question: 'What is Paulo Pierrondi’s core technical specialty?',
+          question: 'What are the four core pillars of Paulo Pierrondi’s work?',
           answer:
-            'ServiceNow ITOM and CMDB/CSDM — Discovery, Service Mapping, Event Management and platform governance — combined with generative-AI architecture and governed multi-agent systems.',
+            'Executive Strategy & AI Operating Model (CSDM/FSDM/IRM governance and SADA), Production Delivery (80 systems, 20 iOS apps, 484 CI checks), Deterministic Tech Vision (Python/TS/Swift, Agent Hub, JEV, local AI), and Commercial Value Architecture (multi-year FSI structuring, sub-90s financial solvers, and GEO/SEO acquisition).',
         },
       ]}
       internalLinks={[
         {
+          href: '/en/paulo',
+          label: 'Executive engineering brief',
+          description: 'Tier-1 FSI value architecture, four-pillar matrix, and live interactive solvers.',
+        },
+        { href: '/en/about', label: 'About', description: 'Executive trajectory, operating principles, and public evidence.' },
+        { href: '/en/portfolio', label: 'Portfolio (80 systems)', description: 'Complete systems atlas, SaaS products, and verified App Store showcase.' },
+        {
           href: '/en/engajamento',
           label: 'Engagement model',
           description:
-            'The continuous offer in this portfolio: a measurable outcome with baseline, system, metric and handoff.',
+            'Continuous operation for a measurable outcome around baseline, system, metric, bounded scope, and handoff.',
         },
-        { href: '/en/about', label: 'About', description: 'Full trajectory, competencies and certifications.' },
-        { href: '/en/portfolio', label: 'Portfolio', description: 'Product-engineering cases and the verified App Store catalog.' },
-        { href: '/paulo', label: 'Public profile', description: 'Public summary of the professional profile.' },
       ]}
       datePublished="2026-09-16"
-      dateModified="2026-09-16"
+      dateModified="2026-12-18"
     />
   )
 }

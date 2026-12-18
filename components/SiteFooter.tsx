@@ -34,8 +34,8 @@ const footerCopy: Record<HomeLang, {
     headlinePrefix: 'IA que vira',
     headlineAccent: 'execução governada.',
     contactHref: '/contato',
-    primaryCta: 'Chamar Paulo no WhatsApp',
-    secondaryCta: 'Enviar email',
+    primaryCta: 'paulo@pierrondi.dev',
+    secondaryCta: 'Dossiê Executivo (/paulo)',
     navHead: 'Navegação',
     navLinks: [
       { label: 'Início', href: '/' },
@@ -51,12 +51,12 @@ const footerCopy: Record<HomeLang, {
     ],
     workHead: 'Atuação',
     workLinks: [
-      { label: 'AI Operating Model', href: '/atuacao#operating-model' },
-      { label: 'ServiceNow & IA', href: '/atuacao#servicenow' },
-      { label: 'AgentOps', href: '/atuacao#agentops' },
+      { label: '01 · Estratégia & Operating Model', href: '/atuacao#operating-model' },
+      { label: '02 · Entrega em Produção', href: '/atuacao#servicenow' },
+      { label: '03 · Visão Tech & AgentOps', href: '/atuacao#agentops' },
+      { label: '04 · Visão Comercial & Valor', href: '/atuacao#lideranca' },
       { label: 'Treinamentos', href: '/treinamentos' },
       { label: 'AI Search Index', href: '/ai-search' },
-      { label: 'Estratégia', href: '/atuacao#lideranca' },
     ],
     productHead: 'Sites',
     productLinks: [
@@ -96,13 +96,13 @@ const footerCopy: Record<HomeLang, {
     ],
     workHead: 'Work',
     workLinks: [
-      { label: 'AI Operating Model', href: '/en/atuacao#operating-model' },
-      { label: 'ServiceNow & AI', href: '/en/atuacao#servicenow' },
-      { label: 'AgentOps', href: '/en/atuacao#agentops' },
+      { label: '01 · Strategy & Operating Model', href: '/en/atuacao#operating-model' },
+      { label: '02 · Production Delivery', href: '/en/atuacao#servicenow' },
+      { label: '03 · Tech Vision & AgentOps', href: '/en/atuacao#agentops' },
+      { label: '04 · Commercial & Value Vision', href: '/en/atuacao#lideranca' },
       { label: 'Training', href: '/en/treinamentos' },
       { label: 'AI Search Index', href: '/ai-search' },
       { label: 'Answer briefs', href: '/en/answers' },
-      { label: 'Strategy', href: '/en/atuacao#lideranca' },
     ],
     productHead: 'Sites',
     productLinks: [
@@ -220,11 +220,11 @@ export default function SiteFooter() {
               ) : (
                 <>
                   <a href={`mailto:${CONTACT.email}`} className={styles.btnPrimary}>
-                    {CONTACT.email} <span aria-hidden="true">→</span>
+                    {copy.primaryCta} <span aria-hidden="true">→</span>
                   </a>
-                  <a href={whatsappHref} target="_blank" rel="noreferrer" className={styles.btnGhost}>
-                    WhatsApp <span aria-hidden="true">↗</span>
-                  </a>
+                  <Link href="/paulo" className={styles.btnGhost}>
+                    {copy.secondaryCta} <span aria-hidden="true">→</span>
+                  </Link>
                 </>
               )}
             </div>

@@ -131,7 +131,7 @@ function IdentitySystem({
     <AboutReveal as="aside" className={styles.identitySystem} delay={0.12}>
       <div className={styles.portraitFrame}>
         <Image
-          src="/assets/paulo-pierrondi-executive-neural.jpg"
+          src="/assets/paulo-pierrondi-cinematic-fsi.webp"
           alt="Paulo Pierrondi"
           fill
           sizes="(max-width: 820px) 88vw, 430px"

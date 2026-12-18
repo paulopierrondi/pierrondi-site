@@ -93,11 +93,20 @@ function SkillCard({ category, cardVariants, badgeVariants }: SkillCardProps) {
   })
 
   return (
-    <motion.article className={styles.card} variants={cardVariants} tabIndex={0}>
+    <motion.article className={styles.card} variants={cardVariants} tabIndex={0} data-four-pillar-card>
+      {(category.kicker || category.kpiBadge) && (
+        <div className={styles.cardMeta}>
+          {category.kicker && <span className={styles.kicker}>{category.kicker}</span>}
+          {category.kpiBadge && <span className={styles.kpiBadge}>{category.kpiBadge}</span>}
+        </div>
+      )}
+
       <div className={styles.cardHeader}>
         {icon}
         <h3 className={styles.title}>{category.title}</h3>
       </div>
+
+      {category.summary && <p className={styles.summary}>{category.summary}</p>}
 
       <ul className={styles.badges}>
         {category.skills.map((skill: SkillItem) => (

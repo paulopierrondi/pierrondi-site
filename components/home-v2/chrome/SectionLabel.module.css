@@ -1,17 +1,24 @@
 .label {
   position: fixed;
   left: var(--hv2-section-pad-x);
-  bottom: 32px;
+  bottom: 16px;
   z-index: var(--hv2-z-indicators);
   display: none;
   align-items: center;
   gap: var(--hv2-space-3);
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(10, 8, 6, 0.96);
+  border: 1px solid rgba(245, 207, 159, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
   font-family: var(--hv2-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hv2-text-muted);
-  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 .rule {

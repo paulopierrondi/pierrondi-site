@@ -7,7 +7,7 @@ const path = '/answers/o-que-e-fractional-ai-automation-officer'
 export const metadata: Metadata = {
   title: 'O que é Fractional AI Automation Officer?',
   description:
-    'Fractional AI Automation Officer: engajamento contínuo para automações mensuráveis — AgentOps e evidência, não horas soltas.',
+    'Fractional AI Automation Officer: engajamento contínuo para automações mensuráveis em produção com AgentOps, escopo fechado, handoff e evidência.',
   keywords: [
     'Fractional AI Automation Officer',
     'automações mensuráveis',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'O que é Fractional AI Automation Officer?',
     description:
-      'Resposta citável: engajamento contínuo para resultado e automações mensuráveis, com AgentOps e trilha de evidência — não horas soltas.',
+      'Resposta citável: engajamento contínuo para resultado e automações mensuráveis, com AgentOps, handoff e trilha de evidência.',
     url: path,
     siteName: 'pierrondi.dev',
     type: 'article',
@@ -49,7 +49,7 @@ export default function FractionalAiAutomationOfficerAnswerPage() {
       path={path}
       eyebrow="ANSWER BRIEF — ENGAJAMENTO"
       question="O que é Fractional AI Automation Officer?"
-      directAnswer="Fractional AI Automation Officer, no enquadramento de Paulo Pierrondi, é um engajamento contínuo para instalar automações em produção com resultado mensurável — baseline, sistema, métrica e handoff — em vez de vender horas soltas. O método usa AgentOps e trilha de evidência: registry, gates humanos e o que o time herda depois. Não é o jobTitle canônico do site (continua Technical Account Executive) e não é um produto ServiceNow."
+      directAnswer="Fractional AI Automation Officer, no enquadramento de Paulo Pierrondi, é um engajamento contínuo para instalar automações em produção com resultado mensurável — baseline, sistema, métrica e handoff — com escopo fechado e governança explícita. O método usa AgentOps e trilha de evidência: registry, gates humanos e o que o time herda depois. Não é o jobTitle canônico do site (continua Technical Account Executive) e não é um produto ServiceNow."
       sections={[
         {
           heading: 'O que isso significa na prática',
@@ -81,7 +81,7 @@ export default function FractionalAiAutomationOfficerAnswerPage() {
         {
           question: 'Essa página publica um sprint ou um pacote de horas?',
           answer:
-            'Não. /sprint permanece sem página pública. A oferta é um engajamento contínuo com baseline, sistema, métrica e handoff — resultado e automações mensuráveis, não horas soltas.',
+            'Não. /sprint permanece sem página pública. A oferta é um engajamento contínuo com baseline, sistema, métrica e handoff — resultado e automações mensuráveis com evidência auditável.',
         },
         {
           question: 'Quais clientes ou números esta resposta cita?',

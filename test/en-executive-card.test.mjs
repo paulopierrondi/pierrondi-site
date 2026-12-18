@@ -16,6 +16,10 @@ const [
   experience,
   partsModule,
   dataModule,
+  portraitStageModule,
+  fsiValueModule,
+  homeProofModule,
+  homeAboutStageModule,
   nextConfig,
   sitemap,
   llmsTxt,
@@ -26,11 +30,15 @@ const [
   read('app/paulo/PauloPortfolioExperience.tsx'),
   read('app/paulo/PauloPortfolioParts.tsx'),
   read('app/paulo/paulo-portfolio-data.ts'),
+  read('components/portrait/CinematicPortraitStage.tsx'),
+  read('components/fsi/FsiValueArchitectureSection.tsx'),
+  read('components/home-v2/sections/ProofSection.tsx'),
+  read('components/home-v2/sections/AboutFsiAuthorityStage.tsx'),
   read('next.config.ts'),
   read('app/sitemap.ts'),
   read('public/llms.txt'),
 ])
-const combinedPublicPaulo = `${experience}\n${partsModule}\n${dataModule}`
+const combinedPublicPaulo = `${experience}\n${partsModule}\n${dataModule}\n${portraitStageModule}\n${fsiValueModule}`
 
 test('custom domain email paulo@pierrondi.dev replaces public gmail identity', () => {
   assert.equal(CONTACT.email, 'paulo@pierrondi.dev')
@@ -91,8 +99,26 @@ test('executive dossier includes scroll logo reconstruction, magnetic buttons, l
   assert.doesNotMatch(dataModule, /\/en\/feitos|\/feitos|\/en\/answers|\/answers/)
 
   // Public dossier guardrails: no confidential employer/client internals or public job-seeking flags.
-  assert.doesNotMatch(combinedPublicPaulo, /Bradesco|Susquehanna|Dynamics|Power BI|Surf quote/i)
+  assert.doesNotMatch(combinedPublicPaulo, /Bradesco|TD Bank|Susquehanna|Dynamics|Power BI|Surf quote/i)
   assert.doesNotMatch(combinedPublicPaulo, /open to relocation|looking for a job|seeking employment/i)
+})
+
+test('cinematic 4:5 portrait stage and Tier-1 FSI Value Architecture appear on both HomeV2 and Paulo dossier', () => {
+  assert.match(portraitStageModule, /paulo-pierrondi-cinematic-fsi\.webp/)
+  assert.match(portraitStageModule, /useHydratedReducedMotion/)
+  assert.match(partsModule, /<CinematicPortraitStage/)
+  assert.match(experience, /<FsiValueArchitectureSection/)
+  assert.match(experience, /id="fsi-value"/)
+  assert.match(fsiValueModule, /role="tablist"/)
+
+  assert.match(homeProofModule, /paulo-pierrondi-cinematic-fsi\.webp/)
+  assert.match(homeProofModule, /data-fsi-executive-spotlight/)
+  assert.match(homeAboutStageModule, /<CinematicPortraitStage/)
+  assert.match(homeAboutStageModule, /variant="home-fsi-stage"/)
+  assert.equal(COPY.en.about.fsiValueStages.length, 4)
+  assert.equal(COPY.pt.about.fsiValueStages.length, 4)
+  assert.equal(COPY.en.proof.fsiSpotlight.pillars.length, 4)
+  assert.equal(COPY.pt.proof.fsiSpotlight.pillars.length, 4)
 })
 
 test('English home and English portfolio never drop visitors onto PT-only or internal routes', () => {

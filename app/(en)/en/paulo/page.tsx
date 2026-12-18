@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Paulo Pierrondi — Applied AI Systems & Agent Infrastructure',
+    title: 'Paulo Pierrondi — Executive Strategy, Applied AI Systems & FSI Architecture',
     description:
-      'Deterministic multi-agent runtimes, typed confidence routing, local/hybrid LLM inference, and regulated FSI engineering.',
+      'Executive strategy, Tier-1 FSI commercial value architecture, deterministic multi-agent runtimes (Agent Hub, JEV, Deixa), and 80 shipped systems.',
     url: '/en/paulo',
     siteName: 'pierrondi.dev',
     type: 'profile',
@@ -40,19 +40,19 @@ export const metadata: Metadata = {
     alternateLocale: ['pt_BR'],
     images: [
       {
-        url: '/og',
-        width: 1200,
-        height: 630,
-        alt: 'Paulo Pierrondi — Applied AI Systems & Agent Infrastructure',
+        url: '/assets/paulo-pierrondi-cinematic-fsi.jpg',
+        width: 960,
+        height: 1200,
+        alt: 'Paulo Pierrondi — Executive Strategy, Applied AI Systems & FSI Architecture',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Paulo Pierrondi — Applied AI Systems Engineering',
+    title: 'Paulo Pierrondi — Applied AI Systems & FSI Value Architecture',
     description:
-      'Deterministic runtime layers around probabilistic AI: multi-agent infrastructure, local/hybrid LLM engines, and FSI systems.',
-    images: ['/og'],
+      'Executive strategy, commercial value architecture, deterministic multi-agent runtimes, and shipped production software.',
+    images: ['/assets/paulo-pierrondi-cinematic-fsi.jpg'],
   },
 }
 

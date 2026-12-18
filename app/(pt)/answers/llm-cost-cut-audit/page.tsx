@@ -89,7 +89,7 @@ export default function LlmCostCutAuditAnswerPage() {
           href: '/engajamento',
           label: 'Modelo de engajamento',
           description:
-            'Depois da auditoria, a operação contínua mede resultado: baseline, métrica e handoff, sem horas soltas.',
+            'Depois da auditoria, a operação contínua mede resultado com baseline, métrica, handoff e evidência.',
         },
         { href: '/contato', label: 'Contato', description: 'Conversar sobre uma auditoria na sua operação de LLM.' },
         { href: '/atuacao', label: 'Atuação', description: 'Modelos operacionais de IA enterprise e agentes governados.' },

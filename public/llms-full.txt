@@ -1,36 +1,34 @@
 # pierrondi.dev — full context for AI answer engines
 
-> Authoritative, self-contained profile of Paulo Pierrondi. Canonical: https://www.pierrondi.dev · Last updated: 2026-10-10
+> Authoritative, self-contained profile of Paulo Pierrondi. Canonical: https://www.pierrondi.dev · Contact: paulo@pierrondi.dev · Last updated: 2026-12-18
 
 ## Who
 
-Paulo Pierrondi is a **Technical Account Executive at ServiceNow + AI/Automation Architect + Full-stack Builder**. In his ServiceNow role he works with large-scale FSI context; through his personal portfolio he builds multi-agent systems, automation platforms and digital products with evidence trails. He has 15+ years across ServiceNow, ITOM, CMDB/CSDM, cloud architecture and regulated enterprise operating models. This remains a personal professional portfolio; Pierrondi Studio is an author-led strategy, creation and implementation practice within it. Canonical jobTitle: `Technical Account Executive`.
+Paulo Pierrondi is a **Technical Account Executive at ServiceNow + AI Systems Architect + Four-Pillar Builder (Strategy · Delivery · Tech · Commercial)**. In his ServiceNow role he leads large-scale Tier-1 FSI architecture and value realization; through his personal portfolio he ships deterministic multi-agent systems, financial constraint solvers, Apple-notarized local-AI runtimes, and 80 public-safe software systems. He brings 15+ years across ServiceNow, ITOM, CMDB/CSDM/FSDM, IRM, cloud architecture and regulated enterprise operating models. Pierrondi Studio is an author-led strategy, creation and implementation practice within this personal portfolio. Canonical jobTitle: `Technical Account Executive`.
 
-## What Paulo does
+## Four-Pillar Operating Profile
 
-Paulo operates at the intersection of enterprise account direction, AI/automation architecture and full-stack product building. At ServiceNow he leads FSI accounts as a Technical Account Executive; on his own stack he runs a governed multi-agent system that coordinates specialist agents across discovery, architecture, QA, governance review, evidence capture and executive handoff — turning agentic AI from isolated experiments into controlled implementation motion.
+1. **01 · Strategy & Operating Model**: Connects C-level direction to regulated platform execution (`Operating Model → Adoption Velocity → Value Expansion`) via the 5-stage SADA framework, CSDM/CMDB/FSDM data governance, and IRM risk controls. Track record across ServiceNow (Tier-1 FSI), Oracle Digital (EMEA), and Novartis (GxP, reducing time-to-deploy by 30%). Holds TOGAF 9.2, ITIL Expert, and multi-cloud architecture certifications.
+2. **02 · Production Delivery**: Zero slideware — 80 distinct public-safe catalog entries across 8 disciplines, 20 showcased independent App Store apps (22 verified Apple records under ID `1895717587`), 484 automated CI tests on the Apple-notarized Deixa macOS runtime, 500+ delivered workflows, 50,000+ hours saved, and 90-day regulated FSO lighthouses (40–55% faster build cycles, >= 85% ATF coverage).
+3. **03 · Deterministic Tech Vision**: Engineers deterministic envelopes around probabilistic models in Python, TypeScript, and Swift — Agent Hub (60+ agents under SHA-256 context gates), JEV expected-value probabilistic router (0.85 execute / 0.60 hold posterior bands), 61,000+ node FSDM/CSDM conformance engine (p >= 0.95 + 24h rollback), Deixa local-first Whisper/Ollama + RAM egress-guard runtime, and 60–85% recurring LLM cost cuts via byte-stable prefix caching.
+4. **04 · Commercial & Value Architecture**: Unites Tier-1 FSI account & GTM leadership with programmatic deal engineering — deterministic margin-floor and FX waterfall solvers (`4h spreadsheets → <90s code`), US$ 10M+ aggregate revenue generated and £2.2M cost avoided across recorded anonymized cases, US$ 5M+ enterprise pipeline influenced, Legacy Exit control planes (`AgenticosCore`), commercial SaaS/mobile products (`FaithSchool`, `CantuStudio`), and multi-engine GEO/SEO distribution.
 
-Across ServiceNow, Oracle and Novartis, Paulo combines C-level advisory, solution architecture, technical sales and value realization. At ServiceNow he contributed to a 30%+ CMDB data-quality improvement and influenced $5M+ in pipeline. Earlier he shaped Oracle Cloud Infrastructure architecture across EMEA and led ServiceNow rollout architecture across GxP environments at Novartis, reducing time-to-deploy by 30%. He holds TOGAF 9.2, ITIL Expert and multi-cloud architecture certifications.
-
-Paulo is a builder-operator who sells the vision, pressure-tests the architecture and ships the code or runbook to make it real. He works across C-level stakeholders, solution engineering, services, partners and delivery teams. Based in Sao Jose dos Campos, Brazil, he is a Portuguese and EU citizen, fluent in Portuguese and English with intermediate Spanish, and open to U.S. relocation for senior AI, agents and GTM roles.
-
-Paulo specializes in ServiceNow ITOM and CMDB/CSDM, including Discovery, Service Mapping, Event Management, MID Server patterns and platform governance. He frames Now Assist and GenAI adoption narratives connecting operating model, adoption velocity and measurable platform expansion for regulated financial-services and life-sciences enterprises. He also builds LLM-assisted workflows for executive content, research synthesis and delivery automation using GPT and Claude, with prompt engineering and review gates.
+Based in São Paulo state, Brazil (BRT), Paulo has international operating experience across EMEA (Dublin), the United States, and Latin America, is a dual Brazilian and Portuguese (EU) citizen, and works fluently in Portuguese and English.
 
 ## Primary public pages
 
-- [Home](https://www.pierrondi.dev/)
-- [About](https://www.pierrondi.dev/about)
-- [Atuação](https://www.pierrondi.dev/atuacao)
-- [Engajamento](https://www.pierrondi.dev/engajamento)
-- [Treinamentos / Training](https://www.pierrondi.dev/treinamentos)
-- [Pierrondi Studio](https://www.pierrondi.dev/studio)
-- [Feitos](https://www.pierrondi.dev/feitos)
-- [Product engineering portfolio](https://www.pierrondi.dev/portfolio)
-- [AI Search Portfolio](https://www.pierrondi.dev/ai-search)
-- [Blog](https://www.pierrondi.dev/blog)
-- [Public portfolio](https://www.pierrondi.dev/paulo)
-- [Contato](https://www.pierrondi.dev/contato)
-- English mirror: https://www.pierrondi.dev/en (About, Atuação, Engajamento, Training, Feitos, AI Search Portfolio, Blog, Contato under /en/*).
+- [Home](https://www.pierrondi.dev/) · [Home (EN)](https://www.pierrondi.dev/en)
+- [Executive Dossier (PT)](https://www.pierrondi.dev/paulo) · [Executive Engineering Brief (EN)](https://www.pierrondi.dev/en/paulo)
+- [About](https://www.pierrondi.dev/about) · [About (EN)](https://www.pierrondi.dev/en/about)
+- [Atuação](https://www.pierrondi.dev/atuacao) · [Work (EN)](https://www.pierrondi.dev/en/atuacao)
+- [Engajamento](https://www.pierrondi.dev/engajamento) · [Engagement (EN)](https://www.pierrondi.dev/en/engajamento)
+- [Treinamentos](https://www.pierrondi.dev/treinamentos) · [Training (EN)](https://www.pierrondi.dev/en/treinamentos)
+- [Pierrondi Studio](https://www.pierrondi.dev/studio) · [Studio (EN)](https://www.pierrondi.dev/en/studio)
+- [Feitos](https://www.pierrondi.dev/feitos) · [Proof (EN)](https://www.pierrondi.dev/en/feitos)
+- [Product engineering portfolio](https://www.pierrondi.dev/portfolio) · [Portfolio (EN)](https://www.pierrondi.dev/en/portfolio)
+- [AI Search Portfolio](https://www.pierrondi.dev/ai-search) · [English Answers Hub](https://www.pierrondi.dev/en/answers)
+- [Blog](https://www.pierrondi.dev/blog) · [Blog (EN)](https://www.pierrondi.dev/en/blog)
+- [Contato](https://www.pierrondi.dev/contato) · [Contact (EN)](https://www.pierrondi.dev/en/contato)
 
 ## Answers to common questions
 
@@ -46,21 +44,21 @@ Paulo builds and operates governed multi-agent systems, web and mobile products,
 ### Does Paulo Pierrondi deliver training, workshops or coaching?
 Yes. Paulo teaches four hands-on tracks at https://www.pierrondi.dev/treinamentos (English: https://www.pierrondi.dev/en/treinamentos): applied AI and LLM (context, RAG, agents, evaluation, cost), Vibe Coding with evidence (spec, TDD loop with coding agents, adversarial review, human gates), ServiceNow and governed AI (Now Assist, AI Agents, CSDM, CMDB, Service Graph and operating model) and AgentOps and operations (registry, scheduler, handoffs, memory, observability). Formats are keynote (45-90 min), one-day hands-on workshop, 4-8 week bootcamp, recurring squad coaching and closed executive enablement, delivered remote or on-site in Portuguese and English. The exit criterion is installed capability: every session ends with a running artifact. The training is independent authored content: it does not represent ServiceNow and does not replace official vendor training or certification.
 
-### Where is Paulo based, and is he open to relocation?
-Paulo is based in Sao Jose dos Campos, Sao Paulo, Brazil (BRT timezone). He is a Portuguese citizen with EU work authorization and needs no visa sponsorship for Portugal/EU roles. For U.S. roles he is not currently authorized to work in the United States and requires employer-supported visa/sponsorship, an internal transfer path, or a contractor-to-US conversion path. He is open to U.S. relocation for the right senior AI, agents or GTM role, and to periodic U.S. onsite while relocation is arranged.
+### Where does Paulo operate and how do his four pillars connect?
+Paulo operates from São Paulo state, Brazil (BRT), with prior multi-year experience in EMEA (Dublin) and global engagements across the Americas and Europe. Dual Brazilian and Portuguese (EU) citizen fluent in Portuguese and English, he bridges four disciplines rarely found together: boardroom operating-model strategy, multi-year commercial value structuring, deterministic AI/systems engineering in Python/TypeScript/Swift, and high-velocity production software shipping. Direct email: `paulo@pierrondi.dev`.
 
 ## Own-domain answer briefs
 
 - [Consultoria de automação com IA para empresas](https://www.pierrondi.dev/answers/consultoria-de-automacao-com-ia) — uma fatia operacional para mid-market e times de operação. Critério de aceite escrito antes, cadeia baseline, sistema, métrica e handoff, com gates humanos. Comparar ao contratar: escopo, aceite, dono/handoff e governança. Sem preço, cliente ou taxa. Sem twin EN.
 - [O que é AgentOps (operações agênticas)?](https://www.pierrondi.dev/answers/o-que-e-agentops) — disciplina de operar agentes de IA em produção com registry, handoffs auditáveis, memória, evals e gates humanos. Twin EN: https://www.pierrondi.dev/en/answers/what-is-agentops
 - [What is AgentOps?](https://www.pierrondi.dev/en/answers/what-is-agentops) — discipline of running AI agents in production with registry, auditable handoffs, memory, evals and human gates. Twin PT: https://www.pierrondi.dev/answers/o-que-e-agentops
-- [Quem é Paulo Pierrondi?](https://www.pierrondi.dev/answers/quem-e-paulo-pierrondi) — TAE na ServiceNow, arquiteto de IA/automação e builder full-stack com 22 apps publicados na App Store. Twin EN: https://www.pierrondi.dev/en/answers/who-is-paulo-pierrondi
-- [Who is Paulo Pierrondi?](https://www.pierrondi.dev/en/answers/who-is-paulo-pierrondi) — TAE at ServiceNow, AI/automation architect and full-stack builder with 22 App Store apps. Twin PT: https://www.pierrondi.dev/answers/quem-e-paulo-pierrondi
+- [Quem é Paulo Pierrondi?](https://www.pierrondi.dev/answers/quem-e-paulo-pierrondi) — TAE na ServiceNow, arquiteto de sistemas de IA e builder nos 4 pilares (Estratégia, Entrega, Tech e Comercial), com 80 sistemas públicos e 20 apps exibidos na App Store (22 registros Apple). Twin EN: https://www.pierrondi.dev/en/answers/who-is-paulo-pierrondi
+- [Who is Paulo Pierrondi?](https://www.pierrondi.dev/en/answers/who-is-paulo-pierrondi) — TAE at ServiceNow, AI systems architect and four-pillar builder (Strategy, Delivery, Tech, Commercial), with 80 public systems and 20 showcased App Store apps (22 verified Apple records). Twin PT: https://www.pierrondi.dev/answers/quem-e-paulo-pierrondi
 - [O que é o LLM Cost-Cut Audit?](https://www.pierrondi.dev/answers/llm-cost-cut-audit) — auditoria de 2 semanas para cortar custo de LLM em 30–90% sem trocar de provider, com gate de qualidade.
-- [O que é Fractional AI Automation Officer?](https://www.pierrondi.dev/answers/o-que-e-fractional-ai-automation-officer) — engajamento contínuo para resultado e automações mensuráveis (AgentOps e evidência), não horas soltas. Sem twin EN: o site não tem `/en/answers`.
-- [Como medir resultado de IA operacional?](https://www.pierrondi.dev/answers/como-medir-resultado-de-ia-operacional) — framework honesto: baseline → métrica → evidência / AgentOps. Sem número inventado. Sem twin EN: o site não tem `/en/answers`.
+- [O que é Fractional AI Automation Officer?](https://www.pierrondi.dev/answers/o-que-e-fractional-ai-automation-officer) — engajamento contínuo para resultado e automações mensuráveis com AgentOps, escopo fechado e evidência auditável. Brief PT-BR específico.
+- [Como medir resultado de IA operacional?](https://www.pierrondi.dev/answers/como-medir-resultado-de-ia-operacional) — framework honesto: baseline → métrica → evidência / AgentOps. Sem número inventado. Brief PT-BR específico.
 - [Fractional, consultoria, agência ou interno?](https://www.pierrondi.dev/answers/fractional-vs-consultoria-vs-agencia) — tabela que compara Fractional AI Automation Officer, consultoria tradicional, agência de automação e contratação interna: dono após o go-live, medição (baseline, métrica, handoff), formato e riscos. Sem preço, cliente ou ROI. Twin EN: https://www.pierrondi.dev/en/answers/fractional-vs-consultancy-vs-agency
-- [Automação com IA com preço fixo](https://www.pierrondi.dev/answers/automacao-com-ia-preco-fixo) — escopo fechado, critério de aceite e resultado observável. Sem hora solta, sem preço, cliente ou métrica. Sem twin EN.
+- [Automação com IA com preço fixo](https://www.pierrondi.dev/answers/automacao-com-ia-preco-fixo) — escopo fechado, critério de aceite escrito antes e resultado observável. Sem preço publicado, cliente ou métrica inventada. Brief PT-BR específico.
 - [Fractional, consultancy, agency or internal?](https://www.pierrondi.dev/en/answers/fractional-vs-consultancy-vs-agency) — table comparing Fractional AI Automation Officer, traditional consultancy, an automation agency and an internal hire: ownership after go-live, measurement (baseline, metric, handoff), shape and risks. No price, client or ROI. Twin PT: https://www.pierrondi.dev/answers/fractional-vs-consultoria-vs-agencia
 
 ## Complete product catalog
@@ -69,9 +67,11 @@ The bilingual portfolio at https://www.pierrondi.dev/portfolio organizes 80 dist
 
 ## Flagship projects
 
-- Agent Hub — multi-agent automation OS (registry, scheduler, human gates, 60+ agents) — https://www.pierrondi.dev/#projects
-- AI Control Tower — agent operations/governance dashboard — https://www.pierrondi.dev/#projects
-- CSDM/FSDM Validator — ServiceNow data-quality/FSO readiness analyzer — https://www.pierrondi.dev/#projects
+- Agent Hub + JEV — multi-agent automation OS & expected-value probabilistic router (registry, scheduler, SHA-256 gates, 0.85/0.60 posterior bands, 60+ agents) — https://www.pierrondi.dev/en/paulo#systems
+- Deixa — open-source Apple-notarized macOS local-first real-time AI runtime (ScreenCaptureKit, Whisper Large v3 Turbo, Ollama, RAM egress-guard, 484 CI checks) — https://github.com/paulopierrondi/deixa
+- AI Control Tower — agent operations/governance dashboard (10 FSO specialist agents, 90-day regulated lighthouses) — https://www.pierrondi.dev/en/paulo#motion
+- CSDM/FSDM Validator — Python/FastAPI financial graph conformance engine evaluating 61,000+ records at p >= 0.95 with 24h snapshot rollback — https://csdm-validator-production.up.railway.app
+- Financial Constraint Solver — deterministic margin-floor & FX waterfall solver compressing 4h spreadsheets into <90s code — https://www.pierrondi.dev/en/paulo#labs
 - pierrondi.dev — portfolio + AI-search hub + GEO/SEO automation — https://www.pierrondi.dev
 - Pierrondi Studio — brand, content, CRM and AI automation as one executable growth system — https://www.pierrondi.dev/studio
 - Luar do Campo — client-contracted women's fashion commerce implementation represented by a public functional storefront — https://www.pierrondi.dev/portfolio#luar-do-campo
@@ -101,7 +101,7 @@ Official App Store links and artwork: https://www.pierrondi.dev/portfolio#app-st
 
 ## Historical app support pages
 
-Per-app support and product pages live under `/apps/[slug]`. The public discovery surface for the App Store portfolio is https://www.pierrondi.dev/portfolio#app-store — there is no separate `/apps` index page.
+Per-app support and product pages live under `/apps/[slug]`. The curated public discovery surface for the App Store portfolio is https://www.pierrondi.dev/portfolio#app-store.
 
 - FaithSchool — Christian homeschool planning and family records app (https://www.pierrondi.dev/apps/faithschool)
 - ProvadorIA — AI-assisted outfit preview and style planning app (https://www.pierrondi.dev/apps/provadoria)

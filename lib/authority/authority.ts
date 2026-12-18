@@ -102,7 +102,7 @@ export const profilePageMainEntity = {
   '@type': 'Person',
   name: 'Paulo Pierrondi',
   url: SITE_URL,
-  image: `${SITE_URL}/og`,
+  image: `${SITE_URL}/assets/paulo-pierrondi-cinematic-fsi.jpg`,
   sameAs: [...OFFICIAL_SAME_AS],
   disambiguatingDescription:
     'Official website of Paulo Pierrondi at https://www.pierrondi.dev — Technical Account Executive at ServiceNow. Distinct from freelance marketplace listings.',

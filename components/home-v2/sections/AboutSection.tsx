@@ -5,6 +5,7 @@ import { motion, useInView, animate, type Variants } from 'framer-motion'
 import { useHydratedReducedMotion } from '@/lib/use-hydrated-reduced-motion'
 import { SectionProps } from '../types'
 import { COPY } from '../copy'
+import { AboutPortraitColumn, FsiValueMatrixBlock } from './AboutFsiAuthorityStage'
 import styles from './AboutSection.module.css'
 
 interface ParsedStat {
@@ -81,20 +82,6 @@ function BioParagraph({ text }: { text: string }) {
   )
 }
 
-function TestimonialAvatar({ name }: { name: string }) {
-  const initials = useMemo(() => {
-    return name
-      .split(' ')
-      .filter((part) => part.length > 0)
-      .map((part) => part.charAt(0))
-      .join('')
-      .slice(0, 2)
-      .toUpperCase()
-  }, [name])
-
-  return <div className={styles.testimonialAvatar}>{initials}</div>
-}
-
 export default function AboutSection({ lang }: SectionProps) {
   const ref = useRef<HTMLElement>(null)
   const statsRef = useRef<HTMLDListElement>(null)
@@ -105,7 +92,6 @@ export default function AboutSection({ lang }: SectionProps) {
   const copy = COPY[lang]
   const about = copy.about
   const sectionMeta = copy.sections.find((section) => section.id === 'about')
-  const hasTestimonials = about.testimonials.length > 0
 
   const containerVariants = useMemo<Variants>(
     () => ({
@@ -118,7 +104,7 @@ export default function AboutSection({ lang }: SectionProps) {
         },
       },
     }),
-    [reducedMotion]
+    [reducedMotion],
   )
 
   const itemVariants = useMemo<Variants>(
@@ -133,7 +119,7 @@ export default function AboutSection({ lang }: SectionProps) {
         },
       },
     }),
-    [reducedMotion]
+    [reducedMotion],
   )
 
   return (
@@ -153,8 +139,12 @@ export default function AboutSection({ lang }: SectionProps) {
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
       >
-        <div className={hasTestimonials ? styles.grid : styles.gridSingle}>
+        <div className={styles.grid}>
           <div className={styles.leftColumn}>
+            <motion.p className={styles.eyebrow} variants={itemVariants}>
+              {about.eyebrow}
+            </motion.p>
+
             <motion.h2 className={styles.heading} variants={itemVariants}>
               <span className={styles.headingPrompt}>$ </span>
               {about.heading}
@@ -167,6 +157,12 @@ export default function AboutSection({ lang }: SectionProps) {
                 </motion.p>
               ))}
             </div>
+
+            <FsiValueMatrixBlock
+              heading={about.fsiMatrixHeading}
+              stages={about.fsiValueStages}
+              itemVariants={itemVariants}
+            />
 
             <motion.dl ref={statsRef} className={styles.statsGrid} variants={itemVariants}>
               {about.stats.map((stat, index) => (
@@ -184,29 +180,7 @@ export default function AboutSection({ lang }: SectionProps) {
             </motion.dl>
           </div>
 
-          {hasTestimonials && (
-            <aside className={styles.rightColumn}>
-              <div className={styles.testimonialsStack}>
-                {about.testimonials.map((testimonial, index) => (
-                  <motion.blockquote
-                    key={index}
-                    className={styles.testimonialCard}
-                    variants={itemVariants}
-                  >
-                    <p className={styles.testimonialQuote}>{testimonial.quote}</p>
-                    <div className={styles.testimonialDivider} />
-                    <footer className={styles.testimonialFooter}>
-                      <TestimonialAvatar name={testimonial.author} />
-                      <div>
-                        <cite className={styles.testimonialAuthor}>{testimonial.author}</cite>
-                        <p className={styles.testimonialRole}>{testimonial.role}</p>
-                      </div>
-                    </footer>
-                  </motion.blockquote>
-                ))}
-              </div>
-            </aside>
-          )}
+          <AboutPortraitColumn hud={about.portraitHud} itemVariants={itemVariants} />
         </div>
       </motion.div>
     </section>
