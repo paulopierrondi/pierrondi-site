@@ -111,9 +111,14 @@ export default function ComoMedirResultadoDeIaOperacionalAnswerPage() {
           label: 'Contato / WhatsApp',
           description: 'Conversar com contexto, ou começar direto no WhatsApp do site.',
         },
+        {
+          href: '/blog/medir-valor-ia-operacional',
+          label: 'Como medir valor em IA operacional',
+          description: 'Valor aparece em resolução, tempo, qualidade, risco reduzido e capacidade de escala.',
+        },
       ]}
       datePublished="2026-09-14"
-      dateModified="2026-09-14"
+      dateModified="2026-12-18"
     />
   )
 }
