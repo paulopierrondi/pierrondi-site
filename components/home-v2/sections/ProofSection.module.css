@@ -1,4 +1,4 @@
-/* Compact Evidence Ledger bridge between hero and portfolio. */
+/* Compact Evidence Ledger + Tier-1 FSI Executive Spotlight bridge between hero and portfolio. */
 
 .root {
   scroll-margin-top: var(--hv2-nav-height);
@@ -8,7 +8,8 @@
   padding: clamp(48px, 7vh, 72px) var(--hv2-section-pad-x);
   border-block: 1px solid rgba(245, 207, 159, 0.12);
   background:
-    linear-gradient(180deg, rgba(7, 6, 5, 0.92), rgba(10, 9, 8, 0.98)),
+    radial-gradient(56% 52% at 14% 24%, rgba(240, 166, 107, 0.08), transparent 72%),
+    linear-gradient(180deg, rgba(7, 6, 5, 0.94), rgba(10, 9, 8, 0.98)),
     repeating-linear-gradient(
       0deg,
       transparent,
@@ -68,6 +69,216 @@
   font-family: var(--hv2-font-body);
   font-size: 0.875rem;
   line-height: 1.55;
+}
+
+/* Tier-1 FSI Executive Value Spotlight */
+.fsiSpotlight {
+  margin-bottom: 24px;
+  padding: clamp(20px, 2.6vw, 30px);
+  border-radius: 18px;
+  border: 1px solid rgba(240, 166, 107, 0.3);
+  background:
+    radial-gradient(64% 80% at 8% 12%, rgba(240, 166, 107, 0.11), transparent 68%),
+    linear-gradient(155deg, rgba(18, 14, 11, 0.96), rgba(9, 8, 6, 0.96));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 34px);
+  align-items: center;
+}
+
+.fsiIdentityCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fsiPortraitCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fsiPortraitThumb {
+  position: relative;
+  width: 96px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #070605;
+  border: 1px solid rgba(240, 166, 107, 0.44);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(240, 166, 107, 0.18);
+}
+
+.fsiPortraitImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.fsiPortraitRim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(245, 207, 159, 0.14) 0%, transparent 28%, rgba(7, 6, 5, 0.55) 100%);
+}
+
+.fsiIdentityText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fsiBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  font-family: var(--hv2-font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hv2-accent-copper);
+}
+
+.fsiPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16c456;
+  box-shadow: 0 0 8px #16c456;
+}
+
+.fsiTitle {
+  margin: 0;
+  font-family: var(--hv2-font-display);
+  font-size: clamp(1.125rem, 1.85vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--hv2-text-primary);
+}
+
+.fsiRoleTag {
+  font-family: var(--hv2-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hv2-accent-champagne);
+}
+
+.fsiThesis {
+  margin: 0;
+  font-family: var(--hv2-font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--hv2-text-secondary);
+}
+
+.fsiActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fsiActionPrimary,
+.fsiActionSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--hv2-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.fsiActionPrimary {
+  background: rgba(240, 166, 107, 0.16);
+  border: 1px solid rgba(240, 166, 107, 0.48);
+  color: var(--hv2-text-primary);
+}
+
+.fsiActionPrimary:hover,
+.fsiActionPrimary:focus-visible {
+  background: rgba(240, 166, 107, 0.28);
+  border-color: var(--hv2-accent-copper);
+  outline: 2px solid var(--hv2-accent-copper);
+  outline-offset: 2px;
+}
+
+.fsiActionSecondary {
+  background: rgba(247, 241, 232, 0.04);
+  border: 1px solid rgba(245, 207, 159, 0.18);
+  color: var(--hv2-accent-champagne);
+}
+
+.fsiActionSecondary:hover,
+.fsiActionSecondary:focus-visible {
+  border-color: var(--hv2-accent-champagne);
+  color: var(--hv2-text-primary);
+  outline: 2px solid var(--hv2-accent-copper);
+  outline-offset: 2px;
+}
+
+.fsiActionPrimary svg,
+.fsiActionSecondary svg {
+  width: 14px;
+  height: 14px;
+}
+
+.fsiPillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fsiPillarCard {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(10, 8, 6, 0.86);
+  border: 1px solid rgba(245, 207, 159, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fsiPillarStage {
+  font-family: var(--hv2-font-mono);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hv2-accent-champagne);
+}
+
+.fsiPillarMetric {
+  font-family: var(--hv2-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--hv2-accent-copper);
+  font-variant-numeric: tabular-nums;
+}
+
+.fsiPillarDetail {
+  margin: 0;
+  font-family: var(--hv2-font-body);
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--hv2-text-secondary);
 }
 
 .grid {
@@ -154,7 +365,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 22px;
+  min-height: 44px;
+  margin-top: 18px;
   color: var(--hv2-accent-copper);
   font-family: var(--hv2-font-mono);
   font-size: 0.6875rem;
@@ -174,18 +386,32 @@
   color: var(--hv2-accent-champagne);
 }
 
+@media (max-width: 1023px) {
+  .fsiSpotlight {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 767px) {
   .root {
     padding: 40px 20px;
   }
 
   .titleRow,
-  .grid {
+  .grid,
+  .fsiPillarsGrid {
     grid-template-columns: 1fr;
   }
 
   .titleRow h2 {
     max-width: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .fsiPortraitCard {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 

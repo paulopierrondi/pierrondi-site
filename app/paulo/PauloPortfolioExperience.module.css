@@ -45,14 +45,14 @@
 }
 
 .execBar {
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
   min-height: 58px;
-  padding: 6px clamp(16px, 3vw, 32px);
+  padding: 6px clamp(16px, 2.6vw, 32px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .execBrand {
@@ -158,7 +158,7 @@
 
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(280px, 0.78fr);
+  grid-template-columns: minmax(0, 1.26fr) minmax(320px, 0.86fr);
   gap: clamp(28px, 4vw, 52px);
   align-items: center;
 }
@@ -631,7 +631,7 @@
   outline: none;
 }
 
-@media (max-width: 1380px) {
+@media (max-width: 1520px) {
   .execRoleTag {
     display: none;
   }

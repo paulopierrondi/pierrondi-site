@@ -1,4 +1,5 @@
 import { BrainCircuit, Cpu, Network, ShieldCheck, type LucideIcon } from 'lucide-react'
+import type { FsiValueSectionCopy } from '@/components/fsi/FsiValueArchitectureSection'
 
 export type PauloLang = 'pt' | 'en'
 type NodeColor = 'green' | 'cyan' | 'brass'
@@ -206,6 +207,7 @@ export const PAULO_PORTFOLIO_COPY = {
     topBar: {
       role: 'APPLIED AI & FINANCIAL SYSTEMS ENGINEER',
       edge: 'Why Hire',
+      fsiValue: 'FSI Value',
       labs: 'Live Solvers',
       systems: 'Shipped Code',
       motion: 'Topologies',
@@ -233,10 +235,122 @@ export const PAULO_PORTFOLIO_COPY = {
       ] as const,
       ctaPrimary: 'paulo@pierrondi.dev',
       ctaSecondary: 'Run Live Financial & Risk Solvers',
-      portrait: 'Executive portrait of Paulo Pierrondi',
+      portrait: 'Cinematic executive portrait of Paulo Pierrondi',
       statusLabel: 'ASYMMETRIC BUILDER PROFILE',
       statusStrong: 'Financial domain intuition + hands-on systems code',
+      portraitHud: {
+        topTag: 'TIER-1 FSI · APPLIED AI & SYSTEMS',
+        focalTag: 'FSDM 61K // p ≥ 0.95',
+        railLabel: 'OPERATING MODEL · VELOCITY · EXPANSION',
+        metrics: [
+          { label: 'FSI Graph', value: '61K+ nodes' },
+          { label: 'MTP Solver', value: '4h → <90s' },
+          { label: 'Runtime CI', value: '484 checks' },
+        ],
+        actionLabel: 'Inspect Tier-1 FSI Value Chain',
+        actionHref: '#fsi-value',
+      },
     },
+    fsiValueSection: {
+      chainPill: 'TIER-1 REGULATED FSI // OPERATING MODEL → ADOPTION VELOCITY → VALUE EXPANSION',
+      title: 'How deterministic engineering creates compounding value in Tier-1 FSI.',
+      lead:
+        'Inside regulated financial institutions, raw generative pilots stall at audit, pricing complexity, or inference burn. Select each stage below to inspect how I turn operating-model discipline into production software and measurable economic impact:',
+      portraitAlt: 'Paulo Pierrondi — Tier-1 FSI & AI Systems Architecture',
+      ledgerEyebrow: 'PAULO PIERRONDI · FSI VALUE LEDGER',
+      ledgerRole: 'Anonymized Tier-1 Financial Services Architecture & Code',
+      solverCtaLabel: 'Stress-Test Live Financial & JEV Solvers',
+      stages: [
+        {
+          id: 'graph-foundation',
+          index: '01',
+          phase: 'OPERATING MODEL',
+          shortTitle: '61K+ FSDM / CSDM Graph Foundation',
+          kpiBadge: 'p ≥ 0.95',
+          headline: 'Eliminating structural data drift before granting agent autonomy.',
+          bottleneckLabel: 'INSTITUTIONAL BOTTLENECK',
+          bottleneckBody:
+            'Autonomous agents deployed over fragmented financial data graphs hallucinate ownership, break Segregation of Duties (SoD), and fail regulatory audit.',
+          deterministicLabel: 'DETERMINISTIC ARCHITECTURE SHIPPED',
+          deterministicBody:
+            'Declarative Python/FastAPI conformance engine validating 61,000+ regulated graph entities with >= 0.95 remediation confidence, zero orphan accounts, and 24-hour snapshot rollback.',
+          contractLabel: 'RUNTIME INVARIANT // GRAPH_CONFORMANCE_GATE',
+          contractCode: `FsdmDataGraph(entities=61_000+) -> RuleEvaluator(min_confidence=0.95, orphan_accounts=0) -> ReversibleSnapshot(ttl="24h")`,
+          kpis: [
+            ['Regulated entities evaluated', '61,000+'],
+            ['Remediation confidence floor', '>= 0.95'],
+            ['Orphan account tolerance', '0'],
+          ],
+          outcomeNote: 'Result: auditable single source of context enabling safe multi-agent execution.',
+        },
+        {
+          id: 'risk-pricing-bounds',
+          index: '02',
+          phase: 'RISK & FINANCIAL BOUNDS',
+          shortTitle: 'Deterministic MTP, FX & IRM Envelopes',
+          kpiBadge: '4h → <90s',
+          headline: 'Replacing fragile 4-hour spreadsheet waterfalls with exact constraint code.',
+          bottleneckLabel: 'INSTITUTIONAL BOTTLENECK',
+          bottleneckBody:
+            'Multi-year institutional restructurings rely on multi-tab spreadsheets where Minimum Threshold Pricing (MTP), FX buffers, and approval tiers drift under time pressure.',
+          deterministicLabel: 'DETERMINISTIC ARCHITECTURE SHIPPED',
+          deterministicBody:
+            'Programmatic multi-constraint waterfall solver paired with IRM policy contracts and JEV posterior confidence bands (0.85 execute / 0.60 hold / rule fallback).',
+          contractLabel: 'RUNTIME INVARIANT // FINANCIAL_AND_RISK_ENVELOPE',
+          contractCode: `LedgerBaseline + Constraints(MTP, FX, SoD) -> WaterfallSolver(<5ms) -> JevRiskGate(band_a=0.85, band_b=0.60) -> ImmutableAuditPayload`,
+          kpis: [
+            ['Financial modeling cycle', '4h → <90s'],
+            ['Blind unguarded automation', '0%'],
+            ['Posterior execute threshold', 'p >= 0.85'],
+          ],
+          outcomeNote: 'Result: institutional deal & risk precision in seconds with deterministic floor protection.',
+        },
+        {
+          id: 'agentic-velocity',
+          index: '03',
+          phase: 'ADOPTION VELOCITY',
+          shortTitle: 'Build-vs-Runtime 90-Day FSO Lighthouses',
+          kpiBadge: '40–55% faster',
+          headline: 'Compressing 32–64 week bank delivery cycles into 90-day governed lighthouses.',
+          bottleneckLabel: 'INSTITUTIONAL BOTTLENECK',
+          bottleneckBody:
+            'Bank-scale FSO programs consume 8,000–18,000 hours where 50–65% of engineering throughput is bottlenecked on manual mappings, test authoring, and compliance packs.',
+          deterministicLabel: 'DETERMINISTIC ARCHITECTURE SHIPPED',
+          deterministicBody:
+            'Strict two-lane operating model: Build-time coding agents author deterministic FSDM mappings, IRM rules, and ATF tests (>= 85% coverage), while 10 Runtime specialist agents govern disputes and claims.',
+          contractLabel: 'RUNTIME INVARIANT // DUAL_LANE_AGENT_VELOCITY',
+          contractCode: `BuildLane(Coders -> FSDM + IRM + ATF_85pct) ==> PromotionGate ==> RuntimeLane(10_FSO_Agents -> Disputes · Claims · Evidence)`,
+          kpis: [
+            ['Regulated lighthouse window', '90 days'],
+            ['Build-cycle compression', '40–55%'],
+            ['Automated ATF test floor', '>= 85%'],
+          ],
+          outcomeNote: 'Result: repeatable production adoption velocity without sacrificing regulatory control.',
+        },
+        {
+          id: 'value-expansion',
+          index: '04',
+          phase: 'VALUE EXPANSION',
+          shortTitle: 'Unit Economics & Multi-Year Scale',
+          kpiBadge: '-60–85% cost',
+          headline: 'Turning governed production telemetry into sustainable economic expansion.',
+          bottleneckLabel: 'INSTITUTIONAL BOTTLENECK',
+          bottleneckBody:
+            'Unoptimized enterprise LLM workloads suffer runaway token burn and lack attribution connecting agent actions to hard operational ROI.',
+          deterministicLabel: 'DETERMINISTIC ARCHITECTURE SHIPPED',
+          deterministicBody:
+            'Byte-stable prefix prompt caching, local-first/frontier hybrid routing, and 100% traced action ledgers tying governed workflow throughput directly to multi-year platform expansion.',
+          contractLabel: 'RUNTIME INVARIANT // UNIT_ECONOMICS_LEDGER',
+          contractCode: `StablePrefixCache(hit_ratio="60-85%") + HybridTierRouter(Local | Frontier) -> ActionLedger(traceability="100%") -> CompoundingFsiValue`,
+          kpis: [
+            ['Recurring LLM token savings', '60–85%'],
+            ['Auditable runtime actions', '100%'],
+            ['Governed background agents', '60+'],
+          ],
+          outcomeNote: 'Result: predictable inference unit-economics that scale across mission-critical FSI lines.',
+        },
+      ],
+    } as FsiValueSectionCopy,
     edgeSection: {
       title: 'Why high-signal engineering teams hire this profile.',
       lead:
@@ -485,6 +599,7 @@ export const PAULO_PORTFOLIO_COPY = {
     topBar: {
       role: 'ENGENHARIA DE SISTEMAS DE IA & ARQUITETURA FSI',
       edge: 'Diferencial',
+      fsiValue: 'Valor FSI',
       labs: 'Simuladores',
       systems: 'Sistemas',
       motion: 'Topologias',
@@ -512,10 +627,122 @@ export const PAULO_PORTFOLIO_COPY = {
       ] as const,
       ctaPrimary: 'paulo@pierrondi.dev',
       ctaSecondary: 'Testar Solvers Interativos',
-      portrait: 'Retrato executivo de Paulo Pierrondi',
+      portrait: 'Retrato executivo cinematográfico de Paulo Pierrondi',
       statusLabel: 'PERFIL ASSIMÉTRICO DE ENGENHARIA',
       statusStrong: 'Domínio financeiro real + execução profunda em código',
+      portraitHud: {
+        topTag: 'TIER-1 FSI · APPLIED AI & SYSTEMS',
+        focalTag: 'FSDM 61K // p ≥ 0.95',
+        railLabel: 'OPERATING MODEL · VELOCITY · EXPANSION',
+        metrics: [
+          { label: 'Grafo FSI', value: '61K+ nós' },
+          { label: 'Solver MTP', value: '4h → <90s' },
+          { label: 'Testes CI', value: '484 checks' },
+        ],
+        actionLabel: 'Inspecionar Cadeia de Valor FSI',
+        actionHref: '#fsi-value',
+      },
     },
+    fsiValueSection: {
+      chainPill: 'TIER-1 REGULATED FSI // OPERATING MODEL → VELOCIDADE DE ADOÇÃO → EXPANSÃO DE VALOR',
+      title: 'Como engenharia determinística gera valor composto em instituições financeiras Tier-1.',
+      lead:
+        'Em bancos e operações reguladas, pilotos de IA generativa travam em auditoria, complexidade contratual ou explosão de custo. Selecione cada estágio para inspecionar como conecto operating model, código determinístico e expansão econômica auditável:',
+      portraitAlt: 'Paulo Pierrondi — Arquitetura de Valor Tier-1 FSI & Sistemas de IA',
+      ledgerEyebrow: 'PAULO PIERRONDI · LEDGER DE VALOR FSI',
+      ledgerRole: 'Arquitetura & Código em Serviços Financeiros Tier-1 (Anonimizado)',
+      solverCtaLabel: 'Testar Solvers Financeiro & JEV Abaixo',
+      stages: [
+        {
+          id: 'graph-foundation',
+          index: '01',
+          phase: 'OPERATING MODEL',
+          shortTitle: 'Fundação de Grafo FSDM / CSDM 61K+',
+          kpiBadge: 'p ≥ 0.95',
+          headline: 'Eliminando deriva estrutural de dados antes de conceder autonomia a agentes.',
+          bottleneckLabel: 'GARGALO INSTITUCIONAL',
+          bottleneckBody:
+            'Agentes operando sobre grafos CMDB/FSDM fragmentados alucinam dependências, violam Segregação de Funções (SoD) e reprovam em comitês de risco e auditoria.',
+          deterministicLabel: 'ARQUITETURA DETERMINÍSTICA ENTREGUE',
+          deterministicBody:
+            'Engine declarativa em Python/FastAPI avaliando 61.000+ entidades financeiras com confiança >= 0.95, zero contas órfãs e snapshot reversível de 24 horas.',
+          contractLabel: 'INVARIANTE DE RUNTIME // GRAPH_CONFORMANCE_GATE',
+          contractCode: `FsdmDataGraph(entities=61_000+) -> RuleEvaluator(min_confidence=0.95, orphan_accounts=0) -> ReversibleSnapshot(ttl="24h")`,
+          kpis: [
+            ['Entidades reguladas avaliadas', '61.000+'],
+            ['Limiar mínimo de remediação', '>= 0.95'],
+            ['Tolerância a contas órfãs', '0'],
+          ],
+          outcomeNote: 'Resultado: base única e auditável de contexto que destrava execução multi-agente segura.',
+        },
+        {
+          id: 'risk-pricing-bounds',
+          index: '02',
+          phase: 'RISK & FINANCIAL BOUNDS',
+          shortTitle: 'Envelopes Determinísticos MTP, FX & IRM',
+          kpiBadge: '4h → <90s',
+          headline: 'Substituindo cascatas manuais de 4 horas em planilhas por código exato.',
+          bottleneckLabel: 'GARGALO INSTITUCIONAL',
+          bottleneckBody:
+            'Estruturações institucionais multi-ano dependem de planilhas frágeis onde pisos MTP, corredores cambiais e matrizes de alçada sofrem deriva sob pressão.',
+          deterministicLabel: 'ARQUITETURA DETERMINÍSTICA ENTREGUE',
+          deterministicBody:
+            'Solver programático multi-restrição acoplado a contratos IRM e bandas posteriores JEV (0.85 executa / 0.60 retém / fallback determinístico).',
+          contractLabel: 'INVARIANTE DE RUNTIME // FINANCIAL_AND_RISK_ENVELOPE',
+          contractCode: `LedgerBaseline + Constraints(MTP, FX, SoD) -> WaterfallSolver(<5ms) -> JevRiskGate(band_a=0.85, band_b=0.60) -> ImmutableAuditPayload`,
+          kpis: [
+            ['Ciclo de modelagem financeira', '4h → <90s'],
+            ['Automação cega fora de política', '0%'],
+            ['Banda de execução autônoma', 'p >= 0.85'],
+          ],
+          outcomeNote: 'Resultado: precisão contratual e proteção de piso em segundos com trilha imutável.',
+        },
+        {
+          id: 'agentic-velocity',
+          index: '03',
+          phase: 'ADOPTION VELOCITY',
+          shortTitle: 'Velocidade Build-vs-Runtime em 90 Dias',
+          kpiBadge: '40–55% menor',
+          headline: 'Comprimindo ciclos bancários de 32–64 semanas em lighthouses governados de 90 dias.',
+          bottleneckLabel: 'GARGALO INSTITUCIONAL',
+          bottleneckBody:
+            'Programas FSO tradicionais consomem 8.000–18.000 horas, com 50–65% do esforço travado em mapeamentos manuais, criação de testes e pacotes regulatórios.',
+          deterministicLabel: 'ARQUITETURA DETERMINÍSTICA ENTREGUE',
+          deterministicBody:
+            'Separação estrita em duas vias: agentes Build-time geram mapeamentos FSDM, regras IRM e suítes ATF (>= 85%), enquanto 10 agentes Runtime operam disputas, claims e risco.',
+          contractLabel: 'INVARIANTE DE RUNTIME // DUAL_LANE_AGENT_VELOCITY',
+          contractCode: `BuildLane(Coders -> FSDM + IRM + ATF_85pct) ==> PromotionGate ==> RuntimeLane(10_FSO_Agents -> Disputes · Claims · Evidence)`,
+          kpis: [
+            ['Janela de lighthouse regulado', '90 dias'],
+            ['Compressão do ciclo de build', '40–55%'],
+            ['Cobertura automatizada ATF', '>= 85%'],
+          ],
+          outcomeNote: 'Resultado: velocidade real de adoção em produção sem abrir mão de conformidade.',
+        },
+        {
+          id: 'value-expansion',
+          index: '04',
+          phase: 'VALUE EXPANSION',
+          shortTitle: 'Economia de Tokens & Escala Multi-Ano',
+          kpiBadge: '-60–85% custo',
+          headline: 'Convertendo telemetria governada de produção em expansão econômica sustentável.',
+          bottleneckLabel: 'GARGALO INSTITUCIONAL',
+          bottleneckBody:
+            'Cargas enterprise de LLM sem arquitetura de custo sofrem explosão de gasto de tokens e não conseguem provar ROI auditável para expansão.',
+          deterministicLabel: 'ARQUITETURA DETERMINÍSTICA ENTREGUE',
+          deterministicBody:
+            'Prefix prompt caching byte-estável, roteamento híbrido local/frontier e ledger com 100% de rastreabilidade conectando throughput operacional à expansão multi-ano.',
+          contractLabel: 'INVARIANTE DE RUNTIME // UNIT_ECONOMICS_LEDGER',
+          contractCode: `StablePrefixCache(hit_ratio="60-85%") + HybridTierRouter(Local | Frontier) -> ActionLedger(traceability="100%") -> CompoundingFsiValue`,
+          kpis: [
+            ['Compressão recorrente de tokens', '60–85%'],
+            ['Ações de runtime auditáveis', '100%'],
+            ['Agentes especializados governados', '60+'],
+          ],
+          outcomeNote: 'Resultado: unit-economics previsível que sustenta escala institucional contínua.',
+        },
+      ],
+    } as FsiValueSectionCopy,
     edgeSection: {
       title: 'A assimetria rara entre arquitetura institucional e código em produção.',
       lead:

@@ -43,12 +43,32 @@ export interface HeroCopy {
   badges: string[]
 }
 
+export interface ProofFsiPillar {
+  stage: string
+  metric: string
+  detail: string
+}
+
+export interface ProofFsiSpotlight {
+  badge: string
+  title: string
+  thesis: string
+  portraitAlt: string
+  roleTag: string
+  pillars: ProofFsiPillar[]
+  deepDiveLabel: string
+  deepDiveHref: string
+  dossierLabel: string
+  dossierHref: string
+}
+
 export interface ProofCopy {
   eyebrow: string
   heading: string
   lead: string
   ledgerLabel: string
   cta: CTA
+  fsiSpotlight: ProofFsiSpotlight
 }
 
 export type MockupKind = 'code' | 'terminal' | 'dashboard'
@@ -106,10 +126,34 @@ export interface Testimonial {
   role: string
 }
 
+export interface AboutFsiValueStage {
+  index: string
+  phase: string
+  title: string
+  metric: string
+  mechanism: string
+}
+
+export interface AboutPortraitHud {
+  alt: string
+  topTag: string
+  focalTag: string
+  railLabel: string
+  statusLabel: string
+  statusStrong: string
+  metrics: { label: string; value: string }[]
+  actionLabel: string
+  actionHref: string
+}
+
 export interface AboutCopy {
+  eyebrow: string
   heading: string
   /** Bio paragraphs (2-3), broad positioning: full-stack + AI/automation architect + enterprise account director */
   bio: string[]
+  fsiMatrixHeading: string
+  fsiValueStages: AboutFsiValueStage[]
+  portraitHud: AboutPortraitHud
   stats: AboutStat[]
   testimonials: Testimonial[]
 }

@@ -1,14 +1,14 @@
 .section {
   position: relative;
   width: 100%;
-  height: 100%;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   background:
-    radial-gradient(circle at 84% 30%, rgba(245, 207, 159, 0.055), transparent 30%),
-    linear-gradient(180deg, rgba(7, 6, 5, 0.28), rgba(16, 13, 10, 0.38));
+    radial-gradient(circle at 82% 28%, rgba(240, 166, 107, 0.09), transparent 36%),
+    radial-gradient(circle at 16% 78%, rgba(88, 227, 155, 0.05), transparent 34%),
+    linear-gradient(180deg, rgba(7, 6, 5, 0.34), rgba(16, 13, 10, 0.52));
 }
 
 .inner {
@@ -16,10 +16,8 @@
   max-width: var(--hv2-container-max);
   margin-inline: auto;
   padding-inline: var(--hv2-section-pad-x);
-  padding-top: var(--hv2-nav-height);
-  padding-bottom: var(--hv2-space-6);
-  height: 100%;
-  overflow-y: auto;
+  padding-top: calc(var(--hv2-nav-height) + 22px);
+  padding-bottom: 78px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -27,12 +25,7 @@
 
 .sectionLabel,
 .sectionIndicator {
-  position: absolute;
-  font-family: var(--hv2-font-mono);
-  font-size: 0.75rem;
-  color: var(--hv2-text-muted);
-  z-index: var(--hv2-z-indicators);
-  pointer-events: none;
+  display: none;
 }
 
 .sectionLabel {
@@ -55,40 +48,47 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--hv2-space-8);
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: start;
   width: 100%;
-}
-
-.gridSingle {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--hv2-space-8);
-  align-items: start;
-  width: 100%;
-  max-width: 760px;
-  margin-inline: auto;
 }
 
 .leftColumn {
   display: flex;
   flex-direction: column;
-  gap: var(--hv2-space-6);
+  gap: 14px;
+  min-width: 0;
 }
 
 .rightColumn {
   display: flex;
   flex-direction: column;
-  gap: var(--hv2-space-5);
+  justify-content: center;
+  min-width: 0;
+}
+
+.portraitStickyWrap {
+  position: sticky;
+  top: calc(var(--hv2-nav-height) + 28px);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--hv2-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--hv2-accent-copper);
 }
 
 .heading {
   font-family: var(--hv2-font-display);
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--hv2-text-primary);
   margin: 0;
 }
@@ -100,201 +100,187 @@
 .bio {
   display: flex;
   flex-direction: column;
-  gap: var(--hv2-space-4);
+  gap: 9px;
 }
 
 .bioParagraph {
   font-family: var(--hv2-font-body);
-  font-size: 1rem;
+  font-size: 0.925rem;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.58;
   color: var(--hv2-text-secondary);
   margin: 0;
-  max-width: 560px;
+  max-width: 65ch;
 }
 
 .bioParagraph strong,
 .bioStrong {
-  color: var(--hv2-accent-green);
+  color: var(--hv2-accent-champagne);
   font-weight: 600;
+}
+
+/* 4-Stage Tier-1 FSI Value Matrix */
+.fsiMatrixWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.fsiMatrixHeading {
+  margin: 0;
+  font-family: var(--hv2-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hv2-accent-champagne);
+}
+
+.fsiStagesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fsiStageCard {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background:
+    linear-gradient(150deg, rgba(240, 166, 107, 0.065), transparent 55%),
+    rgba(13, 11, 8, 0.86);
+  border: 1px solid rgba(245, 207, 159, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.fsiStageCard:hover {
+  border-color: rgba(240, 166, 107, 0.45);
+  transform: translateY(-2px);
+}
+
+.fsiStageTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fsiStagePhase {
+  font-family: var(--hv2-font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hv2-accent-copper);
+}
+
+.fsiStageMetric {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(22, 196, 86, 0.11);
+  border: 1px solid rgba(22, 196, 86, 0.34);
+  font-family: var(--hv2-font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #6ce79a;
+  font-variant-numeric: tabular-nums;
+}
+
+.fsiStageTitle {
+  margin: 0;
+  font-family: var(--hv2-font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.26;
+  color: var(--hv2-text-primary);
+}
+
+.fsiStageBody {
+  margin: 0;
+  font-family: var(--hv2-font-body);
+  font-size: 0.8125rem;
+  line-height: 1.54;
+  color: var(--hv2-text-secondary);
 }
 
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--hv2-space-5);
-  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 4px 0 0;
 }
 
 .statCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   background:
-    linear-gradient(145deg, rgba(245, 207, 159, 0.04), transparent 52%),
-    rgba(16, 13, 10, 0.78);
+    linear-gradient(145deg, rgba(245, 207, 159, 0.045), transparent 52%),
+    rgba(16, 13, 10, 0.82);
   border: 1px solid var(--hv2-border-default);
   border-radius: 12px;
-  padding: var(--hv2-card-padding);
-  text-align: center;
+  padding: 14px 15px;
   transition:
     background var(--hv2-dur-normal) var(--hv2-ease-default),
     border-color var(--hv2-dur-normal) var(--hv2-ease-default),
-    transform var(--hv2-dur-normal) var(--hv2-ease-default),
-    box-shadow var(--hv2-dur-normal) var(--hv2-ease-default);
+    transform var(--hv2-dur-normal) var(--hv2-ease-default);
 }
 
 .statCard:hover {
   background: var(--hv2-bg-surface);
   border-color: var(--hv2-accent-green);
-  transform: translateY(-4px);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28), 0 0 32px var(--hv2-accent-copper-glow);
+  transform: translateY(-3px);
 }
 
 .statValue {
   font-family: var(--hv2-font-display);
-  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--hv2-accent-green);
-  margin: 0 0 var(--hv2-space-2);
+  margin: 0 0 6px;
+  font-variant-numeric: tabular-nums;
 }
 
 .statLabel {
   font-family: var(--hv2-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--hv2-text-muted);
   margin: 0;
 }
 
-.testimonialsStack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--hv2-space-5);
-}
-
-.testimonialCard {
-  position: relative;
-  background:
-    linear-gradient(145deg, rgba(245, 207, 159, 0.045), transparent 55%),
-    rgba(16, 13, 10, 0.82);
-  border: 1px solid var(--hv2-border-default);
-  border-radius: 12px;
-  padding: var(--hv2-card-padding);
-  margin: 0;
-  overflow: hidden;
-  transition:
-    border-color var(--hv2-dur-normal) var(--hv2-ease-default),
-    box-shadow var(--hv2-dur-normal) var(--hv2-ease-default),
-    transform var(--hv2-dur-normal) var(--hv2-ease-expo-out);
-}
-
-.testimonialCard:hover {
-  border-color: var(--hv2-accent-amber);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24), 0 0 30px var(--hv2-accent-champagne-soft);
-  transform: translateY(-3px);
-}
-
-.testimonialCard::before {
-  content: '"';
-  position: absolute;
-  top: var(--hv2-space-2);
-  left: var(--hv2-space-4);
-  font-family: var(--hv2-font-display);
-  font-size: 4rem;
-  font-weight: 700;
-  line-height: 1;
-  color: rgba(245, 207, 159, 0.12);
-  pointer-events: none;
-}
-
-.testimonialQuote {
-  font-family: var(--hv2-font-body);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.7;
-  font-style: italic;
-  color: var(--hv2-text-secondary);
-  margin: 0 0 var(--hv2-space-5);
-  position: relative;
-  z-index: 1;
-}
-
-.testimonialDivider {
-  width: 32px;
-  height: 2px;
-  background: var(--hv2-accent-amber);
-  border-radius: 1px;
-  margin-bottom: var(--hv2-space-4);
-}
-
-.testimonialFooter {
-  display: flex;
-  align-items: center;
-  gap: var(--hv2-space-3);
-}
-
-.testimonialAvatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    var(--hv2-accent-amber) 0%,
-    var(--hv2-accent-amber-dim) 100%
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--hv2-font-body);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--hv2-bg-base);
-  flex-shrink: 0;
-}
-
-.testimonialAuthor {
-  font-family: var(--hv2-font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  font-style: normal;
-  color: var(--hv2-text-primary);
-  display: block;
-}
-
-.testimonialRole {
-  font-family: var(--hv2-font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--hv2-text-muted);
-  margin: 0;
-}
-
-@media (max-width: 1279px) {
-  .grid {
-    gap: var(--hv2-space-7);
-  }
-
-  .statsGrid {
-    gap: var(--hv2-space-4);
+@media (min-width: 1024px) {
+  .inner {
+    padding-right: calc(var(--hv2-section-pad-x) + 72px);
   }
 }
 
 @media (max-width: 1023px) {
-  .grid,
-  .gridSingle {
+  .grid {
     grid-template-columns: 1fr;
     gap: var(--hv2-space-6);
   }
 
+  .rightColumn {
+    order: -1;
+  }
+
+  .portraitStickyWrap {
+    position: static;
+  }
+
   .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sectionIndicator {
@@ -304,7 +290,6 @@
 
 @media (max-width: 639px) {
   .inner {
-    justify-content: flex-start;
     padding-top: calc(var(--hv2-nav-height) + var(--hv2-space-4));
   }
 
@@ -312,21 +297,13 @@
     font-size: 2rem;
   }
 
+  .fsiStagesGrid {
+    grid-template-columns: 1fr;
+  }
+
   .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--hv2-space-3);
-  }
-
-  .statCard {
-    padding: var(--hv2-space-4);
-  }
-
-  .statValue {
-    font-size: 1.75rem;
-  }
-
-  .statLabel {
-    font-size: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .bioParagraph {
@@ -334,8 +311,15 @@
   }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 399px) {
   .statsGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsiStageCard,
+  .statCard {
+    transition: none;
   }
 }
