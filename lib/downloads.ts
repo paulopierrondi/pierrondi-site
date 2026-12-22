@@ -1,7 +1,7 @@
 // Deixa: app macOS de reuniões, sucessor do IAgo e do Meetly (mesmo app, mesma identidade técnica).
 // O destino é fixo e versionado: a rota nunca usa um alvo vindo da requisição.
 export const DEIXA_RELEASE_URL =
-  'https://github.com/paulopierrondi/deixa/releases/download/v0.4.2/Deixa-0.4.2-arm64.dmg'
+  'https://github.com/paulopierrondi/deixa/releases/download/v0.4.3/Deixa-0.4.3-arm64.dmg'
 
 export function redirectToDeixaRelease(): Response {
   return new Response(null, {
