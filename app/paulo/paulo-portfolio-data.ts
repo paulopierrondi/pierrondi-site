@@ -405,7 +405,7 @@ export const PAULO_PORTFOLIO_COPY = {
         {
           id: 'deixa',
           tag: 'OPEN SOURCE · APPLE NOTARIZED',
-          status: 'macOS 15+ · Apple Silicon · v0.4.6',
+          status: 'macOS 15+ · Apple Silicon · v0.4.7',
           title: 'Deixa — Local-First Real-Time AI & Meeting Runtime',
           summary:
             'Native macOS engine combining ScreenCaptureKit and on-device Whisper Large v3 Turbo transcription with an opt-in dual Ollama (local) / DeepSeek inference pipeline.',
@@ -804,7 +804,7 @@ export const PAULO_PORTFOLIO_COPY = {
         {
           id: 'deixa',
           tag: 'OPEN SOURCE · APPLE NOTARIZED',
-          status: 'macOS 15+ · Apple Silicon · v0.4.6',
+          status: 'macOS 15+ · Apple Silicon · v0.4.7',
           title: 'Deixa — Runtime Local-First de IA em Tempo Real',
           summary:
             'Engine nativa macOS combinando ScreenCaptureKit e transcrição local Whisper Large v3 Turbo com pipeline dual Ollama (local) / DeepSeek sob opt-in.',
