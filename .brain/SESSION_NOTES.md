@@ -1,3 +1,13 @@
+# Sessão 2026-12-18 — measurement answer links back to the essay (draft)
+
+- Draft only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
+- Branch `cursor/medicao-answer-essay-link-f55a` from `origin/main` (`e150606`).
+- `/answers/como-medir-resultado-de-ia-operacional` keeps the existing four related links and adds `/blog/medir-valor-ia-operacional` ("Como medir valor em IA operacional"). The essay already calls this answer "o método citável". Title, meta description, H1, canonical and schema type stay. `dateModified` is `2026-12-18`. Did not edit `app/blog/posts.ts`, the blog hub, home, paulo, footer, portfolio, treinamentos or `/sprint`.
+- Verified: `npm run lint` clean, `npx tsc --noEmit` clean, `npm test` 268/268, `npm run build` and `/sprint` absent from the route table. `next start` :3456 — answer 200, self-canonical `https://www.pierrondi.dev/answers/como-medir-resultado-de-ia-operacional`, both URLs in the sitemap, `/sprint` 404, GA4 `G-1CL8PFYY7T` present. Browser: desktop click from the related card to the essay and back; the card is visible at 390px.
+- prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS.md + `.brain` snapshot. cached_tokens: null.
+- Local council: vault agents were not on this machine. Decision was the reciprocal internal link only. Human gate: merge, deploy, IndexNow.
+- Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note this draft. Do not IndexNow or mark shipped until Paulo merges and Railway deploys.
+
 # Sessão 2026-11-23 — merge main into home fractional CTA draft (#86)
 
 - Draft PR #86 only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
