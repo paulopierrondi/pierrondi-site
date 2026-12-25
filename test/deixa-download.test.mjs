@@ -7,7 +7,7 @@ import * as meetly from '../app/downloads/meetly/route.ts'
 import { PORTFOLIO_CATALOG } from '../components/portfolio/portfolio-catalog.ts'
 
 const DEIXA_RELEASE_URL =
-  'https://github.com/paulopierrondi/deixa/releases/download/v0.7.0/Deixa-0.7.0-arm64.dmg'
+  'https://github.com/paulopierrondi/deixa/releases/download/v0.8.1/Deixa-0.8.1-arm64.dmg'
 
 const routes = { deixa, iago, meetly }
 
