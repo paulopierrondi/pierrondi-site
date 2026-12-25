@@ -14,6 +14,7 @@
     "automation:push": "/opt/homebrew/bin/python3 scripts/automation-control-snapshot.py --post",
     "analytics:doctor:agenticoscore": "node scripts/agenticoscore-analytics-doctor.mjs",
     "seo:geo:validate:prod": "node scripts/seo-geo-production-validator.mjs",
+    "seo:geo:daily": "node scripts/seo-geo-daily-audit.mjs",
     "seo:indexability:audit": "node scripts/seo-indexability-audit.mjs",
     "seo:locale:audit": "node --import tsx scripts/seo-locale-audit.mjs",
     "qa:seo:locale": "node scripts/seo-locale-browser-qa.mjs",

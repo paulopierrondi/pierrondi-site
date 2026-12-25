@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# brain-n8n — load Career Ops n8n env + central env, then run the harness.
+# Never prints secret values.
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+  DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd "$(dirname "$SOURCE")" && pwd)"
+SCRIPT="$ROOT/brain-n8n.py"
+N8N_ENV="${CAREER_OPS_N8N_ENV:-$HOME/.config/career-ops-n8n/env}"
+export N8N_USER_FOLDER="${N8N_USER_FOLDER:-$HOME/.n8n-career-ops}"
+export N8N_BIN="${N8N_BIN:-/Users/paulopierrondi/Projects/.tools/n8n/node_modules/.bin/n8n}"
+export N8N_API_BASE_URL="${N8N_API_BASE_URL:-http://127.0.0.1:5678}"
+export N8N_LOCAL_DB_PATH="${N8N_LOCAL_DB_PATH:-$N8N_USER_FOLDER/.n8n/database.sqlite}"
+export PATH="/opt/homebrew/opt/node@22/bin:/Users/paulopierrondi/Projects/.tools/n8n/node_modules/.bin:$PATH"
+
+if [[ -f "$N8N_ENV" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$N8N_ENV"
+  set +a
+fi
+
+PYTHON_BIN="${AGENT_HUB_PYTHON:-/opt/homebrew/bin/python3}"
+if [[ -x /Users/paulopierrondi/.local/bin/brain-env-run ]]; then
+  exec /Users/paulopierrondi/.local/bin/brain-env-run -- "$PYTHON_BIN" "$SCRIPT" "$@"
+fi
+exec "$PYTHON_BIN" "$SCRIPT" "$@"
