@@ -155,6 +155,7 @@ export const posts: Post[] = [
     readTime: '5 min',
     content: `
 <h2>Governança não é o oposto de velocidade</h2>
+<p>Definição: <a href="/answers/o-que-e-agentops">AgentOps</a> opera agentes de IA em produção com registro, handoffs auditáveis e gates humanos obrigatórios para ação irreversível.</p>
 <p>Em ambientes regulados, "deixar o agente decidir tudo" é uma caricatura. O desenho maduro separa sugestão, decisão, execução e auditoria. Cada etapa tem dono, limite e evidência.</p>
 <p>Human gates funcionam quando são específicos. Um gate genérico vira fila manual. Um gate bem desenhado responde: qual risco está sendo controlado, quais dados embasam a decisão, qual SLA existe e o que acontece se o humano não responder.</p>
 
@@ -185,7 +186,7 @@ export const posts: Post[] = [
     content: `
 <h2>O agente não pode ser uma caixa solta</h2>
 <p>Quando vários agentes começam a trabalhar sobre produto, código, operações e conteúdo, a pergunta deixa de ser "o prompt é bom?" e vira "qual é o sistema de controle?".</p>
-<p>Sem registry, ninguém sabe quais agentes existem. Sem handoff, o trabalho some entre sessões. Sem evidência, decisões viram opinião. AgentOps é a disciplina que conecta essas peças.</p>
+<p>Sem registry, ninguém sabe quais agentes existem. Sem handoff, o trabalho some entre sessões. Sem evidência, decisões viram opinião. <a href="/answers/o-que-e-agentops">AgentOps</a> é a disciplina que conecta essas peças.</p>
 
 <h2>O registry define identidade</h2>
 <p>Cada agente precisa ter escopo, dono, permissões, superfície de execução, riscos e stop conditions. Esse inventário evita duplicidade, reduz colisão de responsabilidades e ajuda a decidir quando criar, pausar ou aposentar um agente.</p>

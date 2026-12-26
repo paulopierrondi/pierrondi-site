@@ -1,3 +1,15 @@
+# Sessão 2026-12-15 — PT AgentOps answer cluster links (draft)
+
+- Draft PR only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
+- Branch `cursor/agentops-answer-cluster-links-d327` from `origin/main` (`e8bdcb6`, #103).
+- `/answers/o-que-e-agentops` related links now lead with `/blog/agentops-registry-handoffs-evidencia` and `/blog/governanca-agentes-human-gates`. Title, description, H1, canonical and hreflang (`pt-BR` / `en-US` / `x-default`) stay. Article `dateModified` is `2026-12-15`. FAQPage + Article stay.
+- Registry post links the existing first "AgentOps" sentence to `/answers/o-que-e-agentops`. Governance post adds one "Definição:" line with the same href, because that essay did not say AgentOps. One anchor each. Blog hub, `PageHeader`, `lib/seo/blog-hub.ts`, EN twin, home, `/portfolio`, `/downloads/deixa` and `/treinamentos` were not edited.
+- GSC (sc-domain:pierrondi.dev, read-only, as briefed): 17/11–14/12 page 0 clicks, 23 impressions, position 12.9. 18/10–14/12 page 0 clicks, 43 impressions, position 16.1; query "agentops" 0 clicks, 19 impressions, position 26.7.
+- Verified: `npm test` 261/261, `npm run build` 205 pages and `/sprint` absent. `next start` :3458 — three URLs 200, self-canonical on the answer, both new hrefs 200, sitemap contains the answer and both posts, `/sprint` 404, `G-1CL8PFYY7T` in the HTML of the three URLs. Browser: desktop click-through both ways and 390px related cards, no clip, no new 404.
+- prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS.md + `.brain` snapshot. cached_tokens: null.
+- Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note this draft. Do not IndexNow or mark shipped until Paulo merges and Railway deploys.
+- Local council: vault agents were not on this machine. Decision was the two-way cluster links in the existing related block and post HTML. Human gate: merge and deploy.
+
 # Sessão 2026-11-23 — merge main into home fractional CTA draft (#86)
 
 - Draft PR #86 only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
