@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { verifySessionCookie, CRM_SESSION_COOKIE } from '@/lib/crm/auth'
+import { readStore } from '@/lib/crm/store'
 import CRMShell from '@/app/crm/(app)/CRMShell'
 
 export const dynamic = 'force-dynamic'
@@ -18,5 +19,14 @@ export default async function CRMAppLayout({ children }: { children: React.React
   if (!verifySessionCookie(session)) {
     redirect('/crm/login')
   }
-  return <CRMShell>{children}</CRMShell>
+
+  const store = readStore()
+  const counts = {
+    receivedCount: store.payments.filter((p) => p.status === 'received').length,
+    pendingCount: store.payments.filter((p) => p.status === 'pending' || p.status === 'partial').length,
+    overdueCount: store.payments.filter((p) => p.status === 'overdue').length,
+    openActivitiesCount: store.activities.filter((a) => a.status !== 'done').length,
+  }
+
+  return <CRMShell counts={counts}>{children}</CRMShell>
 }
