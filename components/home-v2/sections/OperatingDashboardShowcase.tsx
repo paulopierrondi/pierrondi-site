@@ -101,7 +101,7 @@ const SHOWCASE_COPY: Record<
     heroDelta: '↑ 100% rastreável',
     heroMetric: '4 camadas',
     heroMeta: 'Contexto · Governança · AgentOps · Evidência',
-    dotDefaultLeft: '24 janelas de execução · passe o cursor para inspecionar',
+    dotDefaultLeft: '24 janelas de execução · toque ou passe o cursor',
     dotDefaultRight: 'Zero caixa-preta',
     subnavTitle: 'Painel Ativo',
     tabSummary: 'Resumo',
@@ -258,7 +258,7 @@ const SHOWCASE_COPY: Record<
     heroDelta: '↑ 100% traceable',
     heroMetric: '4 layers',
     heroMeta: 'Context · Governance · AgentOps · Evidence',
-    dotDefaultLeft: '24 execution windows · hover to inspect',
+    dotDefaultLeft: '24 execution windows · tap or hover to inspect',
     dotDefaultRight: 'Zero black-box',
     subnavTitle: 'Active Board',
     tabSummary: 'Summary',
@@ -608,11 +608,13 @@ export default function OperatingDashboardShowcase({ lang }: { lang: Lang }) {
               <div className={styles.main}>
                 <div className={styles.topbar}>
                   <div className={styles.breadcrumb}>
-                    <span className={styles.breadcrumbSeg}>
-                      <Briefcase size={13} color="#9ca3af" aria-hidden="true" />
-                      <span>{c.breadcrumbRoot}</span>
+                    <span className={styles.breadcrumbRoot}>
+                      <span className={styles.breadcrumbSeg}>
+                        <Briefcase size={13} color="#9ca3af" aria-hidden="true" />
+                        <span>{c.breadcrumbRoot}</span>
+                      </span>
+                      <ChevronRight size={12} color="#d1d5db" aria-hidden="true" />
                     </span>
-                    <ChevronRight size={12} color="#d1d5db" aria-hidden="true" />
                     <span className={`${styles.breadcrumbSeg} ${styles.breadcrumbCurrent}`}>
                       <PieChart size={13} color="#6b7280" aria-hidden="true" />
                       <span>{trackLabel}</span>

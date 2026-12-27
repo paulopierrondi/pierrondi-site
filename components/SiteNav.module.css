@@ -19,7 +19,7 @@
 }
 
 .nav.scrolled {
-  background: rgba(7, 6, 5, 0.78);
+  background: rgba(7, 6, 5, 0.92);
   backdrop-filter: blur(18px) saturate(125%);
   -webkit-backdrop-filter: blur(18px) saturate(125%);
   border-bottom-color: var(--color-hairline);

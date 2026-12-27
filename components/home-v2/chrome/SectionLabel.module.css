@@ -1,20 +1,20 @@
 .label {
   position: fixed;
-  left: var(--hv2-section-pad-x);
-  bottom: 16px;
+  left: 20px;
+  bottom: 14px;
   z-index: var(--hv2-z-indicators);
   display: none;
   align-items: center;
-  gap: var(--hv2-space-3);
-  padding: 6px 13px;
+  gap: var(--hv2-space-2);
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(10, 8, 6, 0.96);
+  background: rgba(10, 8, 6, 0.92);
   border: 1px solid rgba(245, 207, 159, 0.14);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   pointer-events: none;
   font-family: var(--hv2-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hv2-text-muted);
@@ -31,7 +31,7 @@
   color: var(--hv2-text-muted);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1360px) {
   .label {
     display: flex;
   }

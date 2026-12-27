@@ -3,12 +3,13 @@
 .section {
   position: relative;
   z-index: 2;
-  padding: clamp(52px, 7vw, 96px) var(--hv2-section-pad-x, clamp(20px, 5vw, 80px));
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 6vw, 96px);
+  scroll-margin-top: 76px;
   background: transparent;
 }
 
 .inner {
-  max-width: var(--hv2-container-max, 1280px);
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -329,13 +330,13 @@
 }
 
 .topbar {
-  height: 48px;
-  padding: 0 22px;
+  min-height: 48px;
+  padding: 8px 22px;
   border-bottom: 1px solid #f1f2f4;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .breadcrumb {
@@ -344,12 +345,21 @@
   gap: 6px;
   font-size: 12.5px;
   color: #6b7280;
+  min-width: 0;
 }
 
 .breadcrumbSeg {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
+}
+
+.breadcrumbRoot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .breadcrumbCurrent {
@@ -368,6 +378,8 @@
   font-size: 11px;
   font-weight: 500;
   color: #4b5563;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .liveBadgeDot {
@@ -414,7 +426,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
 }
 
 .heroKicker {
@@ -424,6 +437,7 @@
   font-size: 12.5px;
   font-weight: 500;
   color: #374151;
+  white-space: nowrap;
 }
 
 .heroOrangeIcon {
@@ -443,6 +457,7 @@
   font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .heroMetric {
@@ -562,6 +577,7 @@
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
+  white-space: nowrap;
   transition: color 0.14s;
 }
 
@@ -754,6 +770,36 @@
     padding: 16px;
   }
   .topbar {
-    padding: 0 16px;
+    padding: 10px 14px;
+  }
+  .stageOuter {
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .canvasMat {
+    padding: 8px;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .breadcrumbRoot {
+    display: none;
+  }
+  .subnav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .subnavDivider {
+    display: none;
+  }
+  .dotFoot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .dotGrid {
+    gap: 2.5px;
   }
 }
