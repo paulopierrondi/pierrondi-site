@@ -1,7 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { isValidAdminToken, createSessionCookieValue, CRM_SESSION_COOKIE } from '@/lib/crm/auth'
+import {
+  isValidAdminToken,
+  createSessionCookieValue,
+  parseSessionCookie,
+  getAdminEmail,
+  CRM_SESSION_COOKIE,
+} from '@/lib/crm/auth'
+import { isGoogleOAuthConfigured } from '@/lib/crm/google-oauth'
 
 export const runtime = 'nodejs'
+
+export async function GET(req: NextRequest) {
+  const session = parseSessionCookie(req.cookies.get(CRM_SESSION_COOKIE)?.value)
+  return NextResponse.json({
+    authenticated: session !== null,
+    googleConfigured: isGoogleOAuthConfigured(),
+    adminEmail: getAdminEmail(),
+    user: session,
+  })
+}
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}))
@@ -12,7 +29,7 @@ export async function POST(req: NextRequest) {
   }
 
   const res = NextResponse.json({ ok: true })
-  res.cookies.set(CRM_SESSION_COOKIE, createSessionCookieValue(), {
+  res.cookies.set(CRM_SESSION_COOKIE, createSessionCookieValue({ provider: 'token' }), {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
