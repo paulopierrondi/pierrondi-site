@@ -6,9 +6,9 @@ import { TREINAMENTOS_COPY } from '@/app/treinamentos/treinamentos-content'
 import { buildTrainingSchema } from '@/app/treinamentos/training-schema'
 
 export const metadata: Metadata = {
-  title: 'Treinamentos em IA, Vibe Coding e ServiceNow',
+  title: 'Treinamento ServiceNow sob medida e CSDM',
   description:
-    'Treinamentos e mentoria com Paulo Pierrondi em IA aplicada, LLM, Vibe Coding, ServiceNow e AgentOps — hands-on, com foco em valor e capacidade instalada.',
+    'Treinamento ServiceNow sob medida, hands-on: CSDM, CMDB e Service Graph para Now Assist e AI Agents, com exercícios no problema real do seu time.',
   alternates: {
     canonical: '/treinamentos',
     languages: {
@@ -18,13 +18,21 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Treinamentos | pierrondi.dev',
-    description: 'IA aplicada, Vibe Coding, ServiceNow e AgentOps: treinamento hands-on que instala capacidade no time.',
+    title: 'Treinamento ServiceNow sob medida e CSDM | pierrondi.dev',
+    description:
+      'Treinamento ServiceNow sob medida, hands-on: CSDM, CMDB e Service Graph para Now Assist e AI Agents, com exercícios no problema real do seu time.',
     url: '/treinamentos',
     siteName: 'pierrondi.dev',
     type: 'website',
     locale: 'pt_BR',
     images: [{ url: '/og', width: 1200, height: 630, alt: 'Treinamentos em IA, coding e ServiceNow com Paulo Pierrondi' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Treinamento ServiceNow sob medida e CSDM | pierrondi.dev',
+    description:
+      'Treinamento ServiceNow sob medida, hands-on: CSDM, CMDB e Service Graph para Now Assist e AI Agents, com exercícios no problema real do seu time.',
+    images: ['/og'],
   },
 }
 

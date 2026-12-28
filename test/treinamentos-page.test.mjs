@@ -96,11 +96,11 @@ test('training titles carry the query terms instead of a bare label', async () =
     read('app/(en)/en/treinamentos/page.tsx'),
   ])
 
-  assert.match(ptPage, /title: 'Treinamentos em IA, Vibe Coding e ServiceNow'/)
+  assert.match(ptPage, /title: 'Treinamento ServiceNow sob medida e CSDM'/)
   assert.match(enPage, /title: 'Training in AI, Vibe Coding and ServiceNow'/)
 
   // Rendered as `%s | pierrondi.dev`; keep the full title inside the SERP budget.
-  for (const title of ['Treinamentos em IA, Vibe Coding e ServiceNow', 'Training in AI, Vibe Coding and ServiceNow']) {
+  for (const title of ['Treinamento ServiceNow sob medida e CSDM', 'Training in AI, Vibe Coding and ServiceNow']) {
     assert.ok(`${title} | pierrondi.dev`.length <= 62, `title too long: ${title}`)
   }
 
@@ -108,6 +108,23 @@ test('training titles carry the query terms instead of a bare label', async () =
     const description = source.match(/description:\s*\n?\s*'([^']+)'/)[1]
     assert.ok(description.length >= 120 && description.length <= 160, `description length off: ${description.length}`)
   }
+})
+
+test('PT training metadata targets ServiceNow sob medida and CSDM', async () => {
+  const ptPage = await read('app/(pt)/treinamentos/page.tsx')
+  const description =
+    'Treinamento ServiceNow sob medida, hands-on: CSDM, CMDB e Service Graph para Now Assist e AI Agents, com exercícios no problema real do seu time.'
+
+  assert.match(ptPage, /title: 'Treinamento ServiceNow sob medida e CSDM'/)
+  assert.match(ptPage, /description:\s*\n?\s*'Treinamento ServiceNow sob medida, hands-on:/)
+  assert.ok(ptPage.includes('sob medida'))
+  assert.match(ptPage, /openGraph:\s*\{[\s\S]*?title:\s*'Treinamento ServiceNow sob medida e CSDM \| pierrondi\.dev'/)
+  assert.match(
+    ptPage,
+    /twitter:\s*\{[\s\S]*?card:\s*'summary_large_image'[\s\S]*?title:\s*'Treinamento ServiceNow sob medida e CSDM \| pierrondi\.dev'[\s\S]*?description:\s*\n?\s*'Treinamento ServiceNow sob medida, hands-on: CSDM, CMDB e Service Graph para Now Assist e AI Agents, com exercícios no problema real do seu time\.'/,
+  )
+  assert.ok(ptPage.includes(description))
+  assert.doesNotMatch(ptPage, /\/sprint/)
 })
 
 test('the language switcher maps both training routes explicitly', async () => {
