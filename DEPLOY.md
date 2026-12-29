@@ -116,10 +116,9 @@ railway service                                       # interactive picker
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) roda em todo push/PR pra main:
-- `npm ci`
-- `npm run lint`
-- `npx tsc --noEmit`
-- `npm run build`
+- `npm ci`, só quando `package-lock.json` muda; senão usa o `node_modules` guardado
+- ao mesmo tempo: `npm run lint`, `npm test` e `npx tsc --noEmit` seguido de `npm run build`
+- `local-build-check`: sobe o build acima e confere as páginas de `/apps`
 
 Railway não tem CI integrado próprio — o gate de qualidade é o GitHub Actions. **Atenção: o deploy NÃO é automático.** O service não está linkado ao GitHub (ver seção Re-deploy): merge em `main` não muda produção até alguém rodar `bash scripts/redeploy.sh` (`railway up`) manualmente, com aprovação explícita do Paulo.
 
