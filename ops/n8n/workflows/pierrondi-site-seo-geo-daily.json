@@ -1,0 +1,114 @@
+{
+  "id": "pierrondi-site-seo-geo-daily",
+  "name": "pierrondi.dev — SEO/GEO daily (validator + Ollama local)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "45 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "schedule-daily-0945",
+      "name": "Daily 09:45 BRT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pierrondi-site-seo-geo-daily",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-manual",
+      "name": "Manual webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        520
+      ],
+      "webhookId": "pierrondi-site-seo-geo-daily"
+    },
+    {
+      "parameters": {
+        "command": "cd /Users/paulopierrondi/Projects/pierrondi-site && AGENT_HUB_LINEAR_ISSUE=AGE-3071 /Users/paulopierrondi/.local/bin/brain-env-run -- /Users/paulopierrondi/agents-hub/scripts/agent-job-runner.sh --automation pierrondi-site-seo-geo --surface n8n --risk report_only --cwd /Users/paulopierrondi/Projects/pierrondi-site --log /Users/paulopierrondi/agents-hub/logs/agent-jobs/pierrondi-site-seo-geo.log --task \"n8n SEO/GEO daily audit, validator plus Ollama local second opinion\" -- /opt/homebrew/bin/node /Users/paulopierrondi/Projects/pierrondi-site/scripts/seo-geo-daily-audit.mjs"
+      },
+      "id": "run-seo-geo-daily",
+      "name": "Run SEO/GEO audit",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        540,
+        300
+      ],
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Daily 09:45 BRT": {
+      "main": [
+        [
+          {
+            "node": "Run SEO/GEO audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual webhook": {
+      "main": [
+        [
+          {
+            "node": "Run SEO/GEO audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Sao_Paulo",
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "pierrondi-site-seo-geo-daily-v2",
+  "meta": {
+    "agentHubControlPlane": true,
+    "humanGatesPreserved": true,
+    "readOnlySeoGeoAudit": true,
+    "llm": "ollama:llama3.1:8b",
+    "llmPolicy": "llm_global_plan v2 automation route (Ollama local first; interactive-only coders never scheduled)",
+    "forbidsApiKey": true,
+    "importsAsInactiveByDefault": true,
+    "note": "Primary trigger is n8n. LLM runs on local Ollama over loopback; no cloud LLM, no API keys. Activate in the n8n UI after import."
+  },
+  "tags": [
+    {
+      "name": "agent-hub"
+    },
+    {
+      "name": "daily"
+    },
+    {
+      "name": "seo-geo"
+    },
+    {
+      "name": "pierrondi-site"
+    },
+    {
+      "name": "ollama"
+    }
+  ]
+}

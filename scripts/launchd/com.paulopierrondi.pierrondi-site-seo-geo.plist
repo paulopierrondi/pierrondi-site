@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.paulopierrondi.pierrondi-site-seo-geo</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/paulopierrondi/agents-hub/scripts/agent-job-runner.sh</string>
+		<string>--automation</string>
+		<string>pierrondi-site-seo-geo</string>
+		<string>--surface</string>
+		<string>LaunchAgent</string>
+		<string>--risk</string>
+		<string>report_only</string>
+		<string>--cwd</string>
+		<string>/Users/paulopierrondi/Projects/pierrondi-site</string>
+		<string>--log</string>
+		<string>/Users/paulopierrondi/agents-hub/logs/agent-jobs/pierrondi-site-seo-geo.log</string>
+		<string>--task</string>
+		<string>pierrondi-site SEO/GEO daily audit, validator plus Ollama local second opinion</string>
+		<string>--</string>
+		<string>/usr/bin/env</string>
+		<string>node</string>
+		<string>/Users/paulopierrondi/Projects/pierrondi-site/scripts/seo-geo-daily-audit.mjs</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/paulopierrondi/Projects/pierrondi-site</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/Users/paulopierrondi/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>OBSIDIAN_SECOND_BRAIN</key>
+		<string>/Users/paulopierrondi/Documents/Obsidian Vault</string>
+		<key>HOME</key>
+		<string>/Users/paulopierrondi</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>9</integer>
+		<key>Minute</key>
+		<integer>45</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>/tmp/pierrondi-site-seo-geo.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/pierrondi-site-seo-geo.err.log</string>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>Disabled</key>
+	<true/>
+</dict>
+</plist>

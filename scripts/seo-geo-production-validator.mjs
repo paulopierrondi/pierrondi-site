@@ -267,20 +267,20 @@ async function agenticoscoreChecks() {
 }
 
 async function cantuChecks() {
-  const commercialTargets = [
-    '/gerar-arranjo-satb',
-    '/planos',
-    '/musicxml-harmonization',
-    '/harmonizar-melodia-online',
-    '/kit-de-ensaio',
-  ]
+  // Each language links its own tools on purpose: AGE-3237 (2026-09-05) took the
+  // PT links out of the EN pages and AGE-5278 (2026-12-02) took the EN links out
+  // of the PT pages. Pricing follows the language too: /planos and /en/pricing.
+  const commercialTargetsByLang = {
+    pt: ['/gerar-arranjo-satb', '/planos', '/harmonizacao-musicxml', '/harmonizar-melodia-online', '/kit-de-ensaio'],
+    en: ['/satb-arranger', '/en/pricing', '/musicxml-harmonization', '/choir-rehearsal-tracks'],
+  }
   const aiVisitedPages = [
-    '/',
-    '/arranjos',
-    '/best-choral-arranging-software-2026',
-    '/finale-alternative',
-    '/hymn-arranger',
-    '/llms.txt',
+    { route: '/', lang: 'pt' },
+    { route: '/arranjos', lang: 'pt' },
+    { route: '/best-choral-arranging-software-2026', lang: 'en' },
+    { route: '/finale-alternative', lang: 'en' },
+    { route: '/hymn-arranger', lang: 'en' },
+    { route: '/llms.txt', lang: 'pt' },
   ]
   const checks = [
     await statusCheck({ id: 'cantu-root-200', product: 'CantuStudio', area: 'seo_endpoint', url: 'https://cantustudio.app/', expectedStatus: 200, contentTypeIncludes: 'text/html' }),
@@ -306,13 +306,13 @@ async function cantuChecks() {
       mustNotInclude: ['https://cantustudio.app/satb/how-great-thou-art'],
     }),
   ]
-  for (const route of aiVisitedPages) {
+  for (const { route, lang } of aiVisitedPages) {
     checks.push(await bodyCheck({
       id: `cantu-commercial-links-${route.replace(/[^a-z0-9]+/gi, '-') || 'root'}`,
       product: 'CantuStudio',
       area: 'ai_crawler_commercial_links',
       url: `https://cantustudio.app${route}`,
-      mustInclude: commercialTargets,
+      mustInclude: commercialTargetsByLang[lang],
     }))
   }
   return checks
@@ -323,7 +323,9 @@ async function faithChecks() {
     await statusCheck({ id: 'faith-root-200', product: 'FaithSchool', area: 'seo_endpoint', url: 'https://faithschool.app/', expectedStatus: 200, contentTypeIncludes: 'text/html' }),
     await statusCheck({ id: 'faith-sitemap-200', product: 'FaithSchool', area: 'seo_endpoint', url: 'https://faithschool.app/sitemap.xml', expectedStatus: 200 }),
     await statusCheck({ id: 'faith-answers-200', product: 'FaithSchool', area: 'geo_endpoint', url: 'https://faithschool.app/answers/', expectedStatus: 200, contentTypeIncludes: 'text/html' }),
-    await statusCheck({ id: 'faith-ai-search-200', product: 'FaithSchool', area: 'geo_endpoint', url: 'https://faithschool.app/ai-search/', expectedStatus: 200, contentTypeIncludes: 'text/html' }),
+    // AGE-4296 (2026-12-11) made /geo/ the single owner of the AI-search intent.
+    await redirectCheck({ id: 'faith-ai-search-owner-redirect', product: 'FaithSchool', area: 'geo_endpoint', url: 'https://faithschool.app/ai-search/', expectedStatus: 308, expectedLocation: '/geo/' }),
+    await statusCheck({ id: 'faith-geo-200', product: 'FaithSchool', area: 'geo_endpoint', url: 'https://faithschool.app/geo/', expectedStatus: 200, contentTypeIncludes: 'text/html' }),
   ]
 }
 
