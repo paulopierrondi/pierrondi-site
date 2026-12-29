@@ -4,6 +4,20 @@ import test from 'node:test'
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8')
 
+test('fonts ship with the project, so a build never depends on Google Fonts', async () => {
+  const sources = await Promise.all(['components/SiteRootDocument.tsx', 'components/home-v2/fonts.ts'].map(read))
+
+  for (const source of sources) {
+    assert.doesNotMatch(source, /next\/font\/google/)
+    assert.match(source, /next\/font\/local/)
+  }
+  for (const font of ['space-grotesk', 'inter', 'jetbrains-mono']) {
+    const file = await readFile(new URL(`../app/fonts/${font}-latin.woff2`, import.meta.url))
+    assert.equal(file.subarray(0, 4).toString('latin1'), 'wOF2')
+    assert.match(await read(`app/fonts/${font}-OFL.txt`), /SIL OPEN FONT LICENSE/i)
+  }
+})
+
 test('semantic font tokens resolve through distinct next/font loader variables', async () => {
   const [layout, globals] = await Promise.all([read('components/SiteRootDocument.tsx'), read('app/globals.css')])
 
