@@ -74,7 +74,9 @@ Resultado esperado: todas 200, `/api/contact` retorna `{"ok":true}`.
 
 ## Re-deploy
 
-⚠ **Service não está linkado ao GitHub auto-deploy.** Toda mudança no `main` exige `railway up` manual.
+⚠ **Merge na `main` publica produção sozinho.** O Railway está ligado ao GitHub e publica a cada commit novo na `main` (conferido em 29/12/2026). Se o build falhar, a versão anterior continua no ar. Pedido de merge é pedido de publicação.
+
+Para acompanhar: `railway deployment list` ou a lista de deployments do GitHub. A publicação manual abaixo continua disponível, com aprovação do Paulo.
 
 ```bash
 # Tudo-em-um (build + up + smoke poll)
@@ -84,8 +86,6 @@ bash scripts/redeploy.sh
 railway login                 # abre browser → autoriza → continua
 bash scripts/redeploy.sh
 ```
-
-Para habilitar auto-deploy via GitHub: Railway dashboard → service `pierrondi-site` → Settings → Source → Connect GitHub Repo → `paulopierrondi/pierrondi-site` → branch `main`. Uma vez feito, `git push origin main` deploya sozinho.
 
 ## Comandos úteis
 
@@ -120,7 +120,7 @@ GitHub Actions (`.github/workflows/ci.yml`) roda em todo push/PR pra main:
 - ao mesmo tempo: `npm run lint`, `npm test` e `npx tsc --noEmit` seguido de `npm run build`
 - `local-build-check`: sobe o build acima e confere as páginas de `/apps`
 
-Railway não tem CI integrado próprio — o gate de qualidade é o GitHub Actions. **Atenção: o deploy NÃO é automático.** O service não está linkado ao GitHub (ver seção Re-deploy): merge em `main` não muda produção até alguém rodar `bash scripts/redeploy.sh` (`railway up`) manualmente, com aprovação explícita do Paulo.
+O gate de qualidade é o GitHub Actions: `build` e `local-build-check` são obrigatórios para o merge, e o merge publica (ver Re-deploy).
 
 ## Pendências de rede
 
