@@ -6,27 +6,98 @@ on:
   pull_request:
     branches: [main]
 
+# Commit novo no mesmo PR cancela a rodada anterior; na main todas terminam.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - run: npm ci
+      - name: Restore installed dependencies
+        id: deps
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node_modules-${{ runner.os }}-node20-${{ hashFiles('package-lock.json') }}
 
-      - name: Lint
-        run: npm run lint
+      - name: Install dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: npm ci
 
-      - name: Type check
-        run: npx tsc --noEmit
+      # Native GitHub Actions syntax: the group runs at once and the next step waits for all of it.
+      - parallel:
+          - name: Lint
+            run: npm run lint
+          - name: Test
+            run: npm test
+          # One after the other: tsc reads .next/types, which the build rewrites.
+          - name: Type check and build
+            run: npx tsc --noEmit && npm run build
 
-      - name: Test
-        run: npm test
+      - name: Share the build with local-build-check
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: |
+            .next
+            !.next/cache
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
 
-      - name: Build
-        run: npm run build
+  # Verify every /apps/[slug] in the catalog renders 200 (and unknown slug 404) on the
+  # build above. Runs on every PR and push to main, regardless of which paths changed:
+  # the iOS App Factory Catalog Contract is a hard gate. Required check: keep this name.
+  local-build-check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Restore installed dependencies
+        id: deps
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node_modules-${{ runner.os }}-node20-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
+
+      - name: Start Next server and run check
+        run: |
+          PORT=3000 npm run start &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          set +e
+          TARGET_URL=http://localhost:3000 node scripts/check-apps-urls.mjs
+          STATUS=$?
+          set -e
+          kill $SERVER_PID 2>/dev/null || true
+          exit $STATUS
