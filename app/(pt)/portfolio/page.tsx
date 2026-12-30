@@ -5,16 +5,17 @@ import { PORTFOLIO_CATALOG, resolvePortfolioHref } from '@/components/portfolio/
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Portfólio de produtos, Studio e sistemas',
+  title: 'Portfólio de Paulo Pierrondi: apps e IA',
   description:
-    'PropTech, produtos, apps, IA, Multi-LLM, automação, commerce e sistemas — com navegação rápida, status honesto e evidência pública.',
+    'Veja o portfólio de Paulo Pierrondi: CantuStudio, FaithSchool, apps publicados, sistemas de IA e automações, com cases e evidências públicas.',
   alternates: {
     canonical: '/portfolio',
     languages: { 'pt-BR': '/portfolio', 'en-US': '/en/portfolio', 'x-default': '/portfolio' },
   },
   openGraph: {
-    title: 'Portfólio de produtos, Studio e sistemas',
-    description: 'Meta Busca Parceiros, produtos, apps, sistemas, Multi-LLM e integrações levados da estratégia à implementação.',
+    title: 'Portfólio de Paulo Pierrondi: apps e IA | pierrondi.dev',
+    description:
+      'Veja o portfólio de Paulo Pierrondi: CantuStudio, FaithSchool, apps publicados, sistemas de IA e automações, com cases e evidências públicas.',
     url: '/portfolio',
     siteName: 'pierrondi.dev',
     type: 'website',
@@ -24,8 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Portfólio de IA, apps e sistemas | Paulo Pierrondi',
-    description: 'PropTech, produtos, apps publicados, sistemas, automação, WordPress/Elementor e operações Multi-LLM.',
+    title: 'Portfólio de Paulo Pierrondi: apps e IA | pierrondi.dev',
+    description:
+      'Veja o portfólio de Paulo Pierrondi: CantuStudio, FaithSchool, apps publicados, sistemas de IA e automações, com cases e evidências públicas.',
     images: ['/og'],
   },
 }
