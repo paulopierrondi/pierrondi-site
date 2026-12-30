@@ -1,3 +1,15 @@
+# Sessão 2026-12-14 — PT /blog hub schema and title (draft)
+
+- Draft only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.
+- Branch `cursor/blog-hub-schema-4d32` from `origin/main` (`cdc5625`). Did not touch open PR #101 (`ops/n8n/*`) or the portfolio catalog.
+- `/blog` emits a `Blog` JSON-LD node (`url`, `name`, `description`, `inLanguage: pt-BR`) with `blogPost` and an `ItemList` of the 7 posts already in `app/blog/posts.ts` (real slug, title, `datePublished`). Author/publisher/isPartOf reference `https://www.pierrondi.dev/#person`, `#organization`, and `#website`. `/en/blog` still shares `BlogContent` and was left without this schema.
+- Document title is `IA enterprise, ServiceNow e AgentOps | pierrondi.dev` (52 chars). Meta description is 147 chars and points training queries at `/treinamentos`. Canonical `/blog` and hreflang pt-BR / en-US / x-default are unchanged. H1 stays `Notas sobre IA enterprise.`
+- Intro under the H1 links `ServiceNow como camada de orquestração de IA` to `/blog/servicenow-como-plataforma-de-orquestracao` and `treinamentos` to `/treinamentos`. No new price, client, or metric. `PageHeader` `lead` now accepts a React node; link color applies only when a lead contains an anchor.
+- Verified: `npm run lint` clean, `npx tsc --noEmit` clean, `npm test` 262/262, `npm run build` 205 static pages and `/sprint` absent. `next start` :3458 — `/blog` 200, `/en/blog` 200, `/sprint` 404, `/treinamentos` 200. Headless Chrome: self-canonical `https://www.pierrondi.dev/blog`, GA4 `G-1CL8PFYY7T`, Blog JSON-LD parses with ItemList `numberOfItems` 7. Intro clicks land on the ServiceNow essay and `/treinamentos`. EN hub has no `Blog` node.
+- prompt_cache.strategy: `cli-prefix-layout`. prefix_version: repo AGENTS.md + `.brain` snapshot. cached_tokens: null.
+- Local council: vault agents were not on this machine. Decision was PT-only Blog schema plus the training split in the intro. Human gate: merge and Railway deploy.
+- Suggested Obsidian/Linear: on `02_Projects/pierrondi-site` / AGE-1486, note this draft. Do not IndexNow or mark shipped until Paulo merges and Railway deploys.
+
 # Sessão 2026-11-23 — merge main into home fractional CTA draft (#86)
 
 - Draft PR #86 only. Do not merge. Do not mark ready. Deploy stays human-gated. Paulo merges. IndexNow was not submitted.

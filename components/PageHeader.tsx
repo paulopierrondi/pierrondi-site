@@ -4,7 +4,7 @@ import styles from './PageHeader.module.css'
 interface PageHeaderProps {
   eyebrow: string
   title: React.ReactNode
-  lead: string
+  lead: React.ReactNode
   chips?: string[]
   /** Optional product/app logo rendered above the title. */
   icon?: React.ReactNode

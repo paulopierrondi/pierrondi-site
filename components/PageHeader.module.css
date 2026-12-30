@@ -84,6 +84,16 @@
   color: var(--color-body-strong);
 }
 
+.lead a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.lead a:hover {
+  color: var(--color-ink);
+}
+
 .chips {
   margin-top: 34px;
   display: flex;
