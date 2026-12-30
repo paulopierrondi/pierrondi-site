@@ -178,7 +178,7 @@ test('shortened document titles stay within 60 once the brand suffix is applied'
     'Pierrondi Studio — brand, content and AI',
     'AI Search Portfolio — delivery evidence',
     'Design Vault — componentes e sistemas',
-    'Portfólio de produtos, Studio e sistemas',
+    'Portfólio de Paulo Pierrondi: apps e IA',
     'Products, Studio and systems portfolio',
     'Dados, trabalhos e provas de execução',
     'Profile, work and execution proof',
@@ -260,4 +260,30 @@ test('static metadata descriptions stay inside the 120–160 convention', async 
       `${file} should follow 120–160 (got ${row.length})`,
     )
   }
+})
+
+test('PT /portfolio metadata names Paulo Pierrondi and keeps apps e IA in the SERP title', async () => {
+  const page = await read('app/(pt)/portfolio/page.tsx')
+  const title = 'Portfólio de Paulo Pierrondi: apps e IA'
+  const rendered = `${title}${TITLE_SUFFIX}`
+  const description =
+    'Veja o portfólio de Paulo Pierrondi: CantuStudio, FaithSchool, apps publicados, sistemas de IA e automações, com cases e evidências públicas.'
+
+  assert.equal(page.includes(`title: '${title}'`), true)
+  assert.ok(rendered.length <= DOCUMENT_TITLE_MAX, `rendered title is ${rendered.length}: ${rendered}`)
+  assert.equal(firstMetadataDescription(page), description)
+  assert.ok(
+    description.length >= META_DESCRIPTION_MIN && description.length <= META_DESCRIPTION_MAX,
+    `description is ${description.length}`,
+  )
+  assert.match(
+    page,
+    /openGraph:\s*\{[\s\S]*?title:\s*'Portfólio de Paulo Pierrondi: apps e IA \| pierrondi\.dev'[\s\S]*?description:\s*\n?\s*'Veja o portfólio de Paulo Pierrondi: CantuStudio, FaithSchool, apps publicados, sistemas de IA e automações, com cases e evidências públicas\.'/,
+  )
+  assert.match(
+    page,
+    /twitter:\s*\{[\s\S]*?title:\s*'Portfólio de Paulo Pierrondi: apps e IA \| pierrondi\.dev'[\s\S]*?description:\s*\n?\s*'Veja o portfólio de Paulo Pierrondi: CantuStudio, FaithSchool, apps publicados, sistemas de IA e automações, com cases e evidências públicas\.'/,
+  )
+  assert.match(page, /canonical:\s*'\/portfolio'/)
+  assert.doesNotMatch(page, /\/sprint/)
 })
