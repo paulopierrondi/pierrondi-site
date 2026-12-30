@@ -89,6 +89,18 @@ export default function AgentopsAnswerPage() {
       ]}
       internalLinks={[
         {
+          href: '/blog/agentops-registry-handoffs-evidencia',
+          label: 'AgentOps precisa de registry, handoff e evidência',
+          description:
+            'Operar agentes em produção exige saber quem roda, com qual escopo, em qual estado e com qual evidência.',
+        },
+        {
+          href: '/blog/governanca-agentes-human-gates',
+          label: 'Human gates são arquitetura, não burocracia',
+          description:
+            'Um gate específico responde qual risco controla, quais dados embasam a decisão, qual SLA existe e o que acontece se o humano não responder.',
+        },
+        {
           href: '/engajamento',
           label: 'Modelo de engajamento',
           description:
@@ -99,7 +111,7 @@ export default function AgentopsAnswerPage() {
         { href: '/blog', label: 'Blog', description: 'Ensaios técnicos sobre IA agêntica, ServiceNow e GEO/SEO.' },
       ]}
       datePublished="2026-07-19"
-      dateModified="2026-07-19"
+      dateModified="2026-12-15"
     />
   )
 }
