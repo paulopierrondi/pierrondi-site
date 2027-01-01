@@ -6,9 +6,9 @@ const path = '/answers/fractional-vs-consultoria-vs-agencia'
 const enPath = '/en/answers/fractional-vs-consultancy-vs-agency'
 
 export const metadata: Metadata = {
-  title: 'Fractional, consultoria, agência ou interno?',
+  title: 'Fractional, consultoria ou agência de IA?',
   description:
-    'Compara, em tabela, Fractional, consultoria, agência e contratação interna: dono após o go-live, medição, formato e risco. Sem preço.',
+    'Compare Fractional AI Automation Officer, consultoria, agência e contratação interna: quem opera após o go-live, como medir resultados e quais riscos.',
   keywords: [
     'Fractional AI Automation Officer',
     'consultoria tradicional',
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Fractional, consultoria, agência ou interno?',
+    title: 'Fractional, consultoria ou agência de IA? | pierrondi.dev',
     description:
-      'Quatro vias para automação de IA em produção: quem fica com o sistema, como medir e quais riscos. Sem preço, cliente ou ROI.',
+      'Compare Fractional AI Automation Officer, consultoria, agência e contratação interna: quem opera após o go-live, como medir resultados e quais riscos.',
     url: path,
     siteName: 'pierrondi.dev',
     type: 'article',
@@ -46,8 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fractional, consultoria, agência ou interno?',
-    description: 'Dono após o go-live, medição e risco — sem preço nem ROI inventado.',
+    title: 'Fractional, consultoria ou agência de IA? | pierrondi.dev',
+    description:
+      'Compare Fractional AI Automation Officer, consultoria, agência e contratação interna: quem opera após o go-live, como medir resultados e quais riscos.',
     images: ['/og'],
   },
 }
